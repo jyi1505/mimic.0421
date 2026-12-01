@@ -1290,6 +1290,29 @@ body.intro-on,body.booting{background:#050a1c!important}
 .cv.m u{width:25px;height:25px;margin:-12.5px 0 0 -12.5px;transform:translate(var(--x),var(--y));opacity:.8;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .cv .ck{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:900;font-size:18px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 @media (max-width:640px){.mrc{min-height:76px}.cv{width:36px;height:36px}.cv.e u,.cv.o u{width:16px;height:16px;margin:-8px 0 0 -8px}.cv.e u:nth-child(1),.cv.o u:nth-child(1){transform:translate(0,-7.5px)}.cv.e u:nth-child(2),.cv.o u:nth-child(2){transform:translate(0,7.5px)}.cv.e u:nth-child(3),.cv.o u:nth-child(3){transform:translate(-7.5px,0)}.cv.e u:nth-child(4),.cv.o u:nth-child(4){transform:translate(7.5px,0)}.cv.m u{width:20px;height:20px;margin:-10px 0 0 -10px}.cv .ck{font-size:14px}.pwc small{display:none}.pbar b{font-size:11px}.pbar{padding:0 5px}}
+
+/* ---- v50: 1년 블록 편집 · 저장/취소 · 귀여운 안내 ---- */
+.ygb{grid-auto-rows:76px!important}
+.hintc{display:flex;align-items:center;gap:9px;margin:8px 16px 4px;padding:9px 14px;border-radius:14px;background:linear-gradient(135deg,#f3f6ff,#eaf5ff);border:1.5px dashed #c3d3f6;color:#4a5b8f;font-size:13px;font-weight:700;line-height:1.45}
+.hintc .e{font-size:18px;flex:none}
+.hintc.in{margin:0}
+.ppn.hintc{margin:8px 0 0}
+.ppsn{display:inline-block;background:#f3f6ff;border:1.5px dashed #c3d3f6;color:#4a5b8f;border-radius:12px;padding:6px 12px;font-weight:700;font-size:12.5px}
+.dpe{background:linear-gradient(135deg,#f3f6ff,#eaf5ff)!important;border:1.5px dashed #c3d3f6;color:#4a5b8f!important;font-weight:700;font-size:13.5px}
+.yge{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.yge button{border:1.5px solid #cfd9f3;background:#f6f8ff;color:#2f4bd0;border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+.yge button.on{background:#14226b;border-color:#14226b;color:#fff}
+.psv{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:18px;background:linear-gradient(135deg,#fff7e0,#ffeec2);border:1.5px solid #f3c969;padding:12px 14px;box-shadow:0 12px 26px rgba(180,120,0,.22)}
+.psv div{flex:1;min-width:190px;display:grid;gap:2px}.psv b{font-size:15px;color:#7a4a00}.psv span{font-size:12.5px;font-weight:700;color:#8a6420}
+.psv button{border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer}
+.psv .no{background:#fff;color:#8a6420;border:1.5px solid #ecc977}.psv .ok{background:#14226b;color:#fff}
+.vplan.ed .ygbar{touch-action:none;cursor:grab;outline:2px dashed rgba(255,255,255,.85);outline-offset:-4px}
+.vplan.ed .ygscroll{touch-action:pan-y}
+.ygbar.drag{cursor:grabbing;z-index:5;filter:brightness(1.08);box-shadow:0 10px 22px rgba(20,30,70,.35)}
+.ygbar .rz{position:absolute;top:0;bottom:0;width:24px;display:block}
+.ygbar .rz.l{left:0}.ygbar .rz.r{right:0}
+.ygbar .rz::after{content:"";position:absolute;top:50%;width:5px;height:34px;margin-top:-17px;border-radius:99px;background:rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ygbar .rz.l::after{left:7px}.ygbar .rz.r::after{right:7px}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -2519,7 +2542,7 @@ const SJC={'국어':'#e5484d','영어':'#12a150','수학':'#2f6bff','통과':'#f
 const sjc = s => SJC[s]||'#6b7aa8';
 function ppSumH(g,tj){
   const m={}; for(let i=0;i<144;i++){ if((+g[i])&2 && tj[i]!=='.'){ const k=SUBJ_ORDER[+tj[i]]; if(k) m[k]=(m[k]||0)+10; } }
-  const ks=SUBJ_ORDER.filter(k=>m[k]); if(!ks.length) return '<span class="ppsn">실제로 칠한 시간이 과목별로 여기에 모여요</span>';
+  const ks=SUBJ_ORDER.filter(k=>m[k]); if(!ks.length) return '<span class="ppsn">⏱ 실제로 칠한 시간이 과목별로 여기에 모일 거야!</span>';
   return ks.map(k=>`<span style="--c:${sjc(k)}"><i></i>${esc(sl(k))} <b>${Math.floor(m[k]/60)?Math.floor(m[k]/60)+'h ':''}${m[k]%60?m[k]%60+'m':''}</b></span>`).join('');
 }
 function planJ(D){ if(D.tjp&&D.tjp.length===144) return D.tjp; const g=(D.tg&&D.tg.length===144)?D.tg:'0'.repeat(144), j=(D.tj&&D.tj.length===144)?D.tj:'.'.repeat(144); let o=''; for(let i=0;i<144;i++) o+=((+g[i])&1)?j[i]:'.'; return o; }
@@ -2546,7 +2569,7 @@ function renderDay(){
   const right=`<div class="ppR">
     <div class="ppT"><div class="ppTl">PLANNED TIME</div><div class="ppTv" id="ppPT">${ppHM(pm)}</div><div class="ppTl">ACTUAL TIME</div><div class="ppTv a" id="ppAT">${ppHM(am)}</div></div>
     <div class="ppj">${SUBJ_ORDER.map(sj=>`<button data-pj="${sj}" class="${ui.pj===sj?'on':''}" style="--c:${sjc(sj)}"><i></i>${esc(sl(sj))}</button>`).join('')}</div>
-    ${grid}<div class="ppsum" id="ppSum">${ppSumH(tg,tj)}</div><p class="ppn">과목을 고른 뒤 손가락으로 쓸어서 칠해요 · 왼쪽은 계획, 오른쪽은 실제로 공부한 시간이에요 · 칠한 칸을 다시 누르면 지워져요</p></div>`;
+    ${grid}<div class="ppsum" id="ppSum">${ppSumH(tg,tj)}</div><p class="ppn hintc"><span class="e">👆</span><span>과목 고르고 손가락으로 쓱쓱 칠해봐! 왼쪽은 계획, 오른쪽은 실제로 공부한 시간이야. 칠한 칸을 다시 누르면 지워져 ✨</span></p></div>`;
   /* 왼쪽: 헤더 + 할 일 */
   const ROWS=Math.max(12,T.length+1);
   let rows='';
@@ -2568,7 +2591,7 @@ function renderDay(){
   const quick=`<details class="ppq"${(!T.length)?' open':''}><summary>⚡ 빠르게 추가 · 메가맥 추천</summary>
     ${chipsA?`<div class="dpl">진행 중인 강좌</div><div class="dpcs">${chipsA}</div>`:''}
     ${chipsB?`<div class="dpl">메가맥 추천 · 지금 시기에 맞는 강좌</div><div class="dpcs">${chipsB}</div>`:''}
-    ${(!chipsA&&!chipsB)?`<div class="dpe">강좌를 담고 상태를 "진행 중"으로 바꾸면 여기서 한 번에 추가할 수 있어요.</div>`:''}</details>`;
+    ${(!chipsA&&!chipsB)?`<div class="dpe">📚 강좌를 담고 상태를 "진행 중"으로 바꾸면, 여기서 한 번에 추가할 수 있어!</div>`:''}</details>`;
   const left=`<div class="ppL">
     <div class="ppH"><button class="ppn1" data-dd="-1" aria-label="이전 날">‹</button><div class="ppd"><span><small>MONTH</small><b>${d.getMonth()+1}</b></span><span><small>DAY</small><b>${d.getDate()}</b><em>${WD[d.getDay()]}</em></span></div><button class="ppn1" data-dd="1" aria-label="다음 날">›</button></div>
     <div class="ppD"><b>D-${dd}</b><span>${isToday?'오늘':(k<today?'지난 날':'다가오는 날')}${isToday?'':' · <button class="ppt" data-dtoday="1">오늘로</button>'}</span></div>
@@ -2602,7 +2625,7 @@ function renderMonth(){
   /* --- 선택한 날 --- */
   const sd=fromYmd(sk), ST=peekDay(sk).tasks;
   const panel=`<div class="mcSh"><b>${m+1}월 ${sd.getDate()}일 <small>${WD[sd.getDay()]}요일</small></b><button data-copen="1">하루 플래너 열기 ›</button></div>`+
-    (ST.length?`<ul class="mcSl">${ST.map(x=>`<li class="${x.done?'dn':''}" style="--c:${x.sj?sjc(x.sj):'#aab3d0'}"><button class="mck" data-mk="${x.id}">${x.done?'✓':''}</button><span>${x.sj?`<em>${esc(sl(x.sj))}</em>`:''}${esc(x.t)}</span></li>`).join('')}</ul>`:`<div class="dpe">이 날은 아직 할 일이 없어요. 위 버튼으로 하루 플래너를 열어 적어보세요.</div>`);
+    (ST.length?`<ul class="mcSl">${ST.map(x=>`<li class="${x.done?'dn':''}" style="--c:${x.sj?sjc(x.sj):'#aab3d0'}"><button class="mck" data-mk="${x.id}">${x.done?'✓':''}</button><span>${x.sj?`<em>${esc(sl(x.sj))}</em>`:''}${esc(x.t)}</span></li>`).join('')}</ul>`:`<div class="dpe">📝 이 날은 아직 할 일이 없어! 위 버튼으로 하루 플래너를 열어서 적어봐.</div>`);
   const panelHtml=`<section class="mcS">${panel}</section>`;
   /* --- 계획 달력: 칸 안에 막대 --- */
   const idx=monIdx(y,m), inPlan=idx>=0&&idx<=11;
@@ -2629,16 +2652,16 @@ function renderMonth(){
     wk+=`<div class="pw"><div class="pwd">${dcs}</div>${lanes.length?`<div class="pwb" style="grid-template-rows:repeat(${lanes.length},26px)">${bars}</div>`:'<div class="pwb e"></div>'}</div>`;
   }
   const stages=[...new Set(items.map(it=>it.st))];
-  const planNote=!inPlan?`<div class="dpe">1년 계획 기간(2026.12 ~ 2027.11) 밖의 달이에요.</div>`:(!items.length?`<div class="dpe">이 달에 맞는 강좌가 없어요. 강좌를 담거나 1년 탭에서 계획을 확인해보세요.</div>`:'');
+  const planNote=!inPlan?`<div class="dpe">🗓 1년 계획 기간(2026.12 ~ 2027.11) 밖의 달이야.</div>`:(!items.length?`<div class="dpe">📚 이 달에 맞는 강좌가 없어! 강좌를 담거나 1년 탭에서 계획을 확인해봐.</div>`:'');
   const G=P().goals[ym]||[], gd=G.filter(x=>x.done).length;
-  const gl=G.length?`<ul class="mcSl">${G.map(x=>`<li class="${x.done?'dn':''}" style="--c:#2456f5"><button class="mck" data-gk="${x.id}">${x.done?'✓':''}</button><span>${esc(x.t)}</span><button class="mcx" data-gdel="${x.id}">✕</button></li>`).join('')}</ul>`:`<div class="dpe">이번 달 목표를 적어보세요. (예: 수분감 미적분 완강)</div>`;
+  const gl=G.length?`<ul class="mcSl">${G.map(x=>`<li class="${x.done?'dn':''}" style="--c:#2456f5"><button class="mck" data-gk="${x.id}">${x.done?'✓':''}</button><span>${esc(x.t)}</span><button class="mcx" data-gdel="${x.id}">✕</button></li>`).join('')}</ul>`:`<div class="dpe">🎯 이번 달 목표를 적어봐! (예: 수분감 미적분 완강)</div>`;
   const ev=MON_EVENT[m+1]?`<span class="mev">📌 ${MON_EVENT[m+1]}</span>`:'';
   const wdh=`<div class="mcw">${WD.map((w,i)=>`<span class="${i===0?'su':i===6?'sa':''}">${w}</span>`).join('')}</div>`;
   $('main').innerHTML=`<div class="vmon">
     <section class="mcH"><div class="dpn"><button data-mm="-1" aria-label="이전 달">‹</button><div><b>${y}년 ${m+1}월</b><small>${ev}${items.length?`이번 달 강좌 ${items.length}개`:'이번 달 계획 없음'}</small></div><button data-mm="1" aria-label="다음 달">›</button></div></section>
-    <section class="mcP"><h4>🗓 ${m+1}월 계획 달력 <small>막대 = 그 기간에 들을 강좌</small></h4>${wdh}<div class="pwk">${wk}</div>${planNote}
+    <section class="mcP"><h4>🗓 ${m+1}월 계획 달력 <small>막대 = 이 기간에 들을 강좌야</small></h4>${wdh}<div class="pwk">${wk}</div>${planNote}
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}</div></section>
-    <section class="mcC"><h4>✅ ${m+1}월 공부 기록 <small>${totT?`체크한 할 일 ${totD}/${totT} · 공부한 날 ${active}일`:'체크한 과목이 색으로 쌓여요'}</small></h4>${wdh}<div class="mcg mrg">${cells}</div>
+    <section class="mcC"><h4>✅ ${m+1}월 공부 기록 <small>${totT?`체크한 할 일 ${totD}/${totT} · 공부한 날 ${active}일`:'체크한 과목이 색으로 쌓여!'}</small></h4>${wdh}<div class="mcg mrg">${cells}</div>
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}<span class="mcl2">✓ = 그날 할 일 모두 완료</span></div></section>
     ${panelHtml}
     <section class="mcG"><h4>🎯 ${m+1}월 목표 <small>${G.length?`${gd}/${G.length}`:''}</small></h4>${gl}
@@ -2658,17 +2681,17 @@ function planCtl(){
     const tip=q2==='few'?'공부 시간이 적으니 N제·실모 양은 줄이고, 기출을 한 번 더 돌리는 쪽을 추천해요. 주말에 몰아서 복습 시간을 확보하세요.':q2==='many'?'공부 시간이 충분해요. 개념→기출 이후 N제·실모 비중을 늘리고, 하루에 오답 정리 시간을 꼭 따로 잡으세요.':'공부 시간이 적당해요. 평일엔 강의+복습, 주말엔 기출·N제로 한 주를 마무리하는 리듬을 추천해요.';
     result=`<div class="prs"><div><b>메가맥 추천 · ${PRESETS[k].n}</b><p>${esc(PRESETS[k].d)}</p><p class="tip">💡 ${esc(tip)}</p></div><button data-pm="${k}">이 계획으로 적용</button></div>`;
   }
-  const edit = mode==='custom' ? `<div class="pedit"><div class="pet">단계별 시작·끝 달을 직접 정하세요</div>`+PLAN_STAGES.map(s=>{
+  const edit = mode==='custom' ? `<div class="pedit"><div class="pet">단계별로 시작·끝 달을 골라줘 🗓</div>`+PLAN_STAGES.map(s=>{
     const o=(sel)=>PLAN_MON.map((mn,i)=>`<option value="${i}"${i===sel?' selected':''}>${mn}</option>`).join('');
     return `<div class="per" style="--c:${STAGE_COL[s]}"><b>${esc(s)}</b><select data-pa="${s}">${o(PLAN[s].a)}</select><span>~</span><select data-pb="${s}">${o(PLAN[s].b)}</select></div>`;
   }).join('')+`<button class="prst" data-pm="bal">기본값으로 되돌리기</button></div>` : '';
   return `<section class="pctl"><h3>⚙ 내 계획 정하기<button class="pcl" data-ctl="1">닫기</button></h3>
-    <p class="pcs">계획은 내가 정하는 거예요. 추천을 적용하거나, 직접 달을 바꿔도 돼요.</p>
+    <p class="hintc in"><span class="e">💡</span><span>계획은 내가 정하는 거야! 추천을 적용해도 되고, 직접 달을 바꿔도 돼 ✏️</span></p>
     <div class="pmcs">${chips}</div>${edit}
     <div class="pqz"><h4>🤖 메가맥 추천 받기</h4>
       <div class="pql">지금 실력은?</div><div class="pmcs">${L.map(([k,n,s])=>`<button class="pmc${q1===k?' on':''}" data-q1="${k}">${n}<small>${s}</small></button>`).join('')}</div>
       <div class="pql">하루 공부 가능 시간은?</div><div class="pmcs">${T.map(([k,n])=>`<button class="pmc${q2===k?' on':''}" data-q2="${k}">${n}</button>`).join('')}</div>
-      ${result||'<div class="dpe">두 가지를 고르면 추천이 나와요.</div>'}</div></section>`;
+      ${result||'<p class="hintc in"><span class="e">🎯</span><span>두 가지만 골라줘, 딱 맞는 추천을 보여줄게!</span></p>'}</div></section>`;
 }
 
 /* 이벤트 */
@@ -2695,16 +2718,19 @@ function planCtl(){
     if(b=t.closest('[data-gdel]')){ const ym=ui.mon.y+'-'+pad2(ui.mon.m+1); P().goals[ym]=(P().goals[ym]||[]).filter(z=>z.id!==b.dataset.gdel); rerender(); return; }
     if(b=t.closest('[data-ge]')){ const ym=ui.mon.y+'-'+pad2(ui.mon.m+1); const x=(P().goals[ym]||[]).find(z=>z.id===b.dataset.ge); if(x){ const v=prompt('목표 수정',x.t); if(v&&v.trim()){ x.t=v.trim(); rerender(); } } return; }
     if(t.closest('[data-gaddrec]')){ const {y,m}=ui.mon, ym=y+'-'+pad2(m+1), idx=monIdx(y,m), act=activeStages(idx); const G=(P().goals[ym]=P().goals[ym]||[]); SUBJ_ORDER.forEach(s=>bySubj(s).forEach(c=>{ if(c.status!=='완료' && act.includes(stageOf(c))){ const tx=`${sl(s)} · ${c.name} 진도 나가기`; if(!G.some(z=>z.t===tx)) G.push({id:tid(),t:tx,done:false}); } })); rerender(); return; }
-    if(b=t.closest('[data-pm]')){ const k=b.dataset.pm, p=P(); if(k==='custom'&&p.mode!=='custom'){ effPlan(); p.plan={}; PLAN_STAGES.forEach(s=>p.plan[s]=[PLAN[s].a,PLAN[s].b]); } p.mode=k; rerender(); return; }
+    if(b=t.closest('[data-pm]')){ snapPlan(); const k=b.dataset.pm, p=P(); if(k==='custom'&&p.mode!=='custom'){ effPlan(); p.plan={}; PLAN_STAGES.forEach(s=>p.plan[s]=[PLAN[s].a,PLAN[s].b]); } p.mode=k; render(); return; }
     if(t.closest('[data-ctl]')){ ui.ctl=!ui.ctl; render(); return; }
+    if(b=t.closest('[data-psv]')){ if(b.dataset.psv==='ok'){ ui.snap=null; save(); toast('저장했어 ✅'); } else { restorePlan(); toast('취소했어, 원래 계획 그대로야'); } render(); return; }
+    if(t.closest('[data-pedit]')){ ui.pedit=!ui.pedit; render(); return; }
+    if(t.closest('[data-pauto]')){ snapPlan(); P().cpos={}; render(); return; }
     if(b=t.closest('[data-q1]')){ ui.q1=b.dataset.q1; render(); return; }
     if(b=t.closest('[data-q2]')){ ui.q2=b.dataset.q2; render(); return; }
   });
   M.addEventListener('change',e=>{
     const s=e.target; if(!s.matches||!s.matches('[data-pa],[data-pb]')) return;
-    const st=s.dataset.pa||s.dataset.pb, p=P(); p.plan[st]=p.plan[st]||[PLAN[st].a,PLAN[st].b];
+    snapPlan(); const st=s.dataset.pa||s.dataset.pb, p=P(); p.plan[st]=p.plan[st]||[PLAN[st].a,PLAN[st].b];
     if(s.dataset.pa) p.plan[st][0]=+s.value; else p.plan[st][1]=+s.value;
-    p.mode='custom'; save(); render();
+    p.mode='custom'; render();
   });
   M.addEventListener('change',e=>{
     const el=e.target; if(!el.matches) return;
@@ -2758,6 +2784,34 @@ function planCtl(){
     if(ch) sums(); e.preventDefault();
   });
   const end=e=>{ if(!st) return; sums(); save(); st=null; };
+  M.addEventListener('pointerup',end); M.addEventListener('pointercancel',end);
+})();
+
+/* ----- 1년 계획 블록 옮기기·늘리기 (한 달 단위) ----- */
+(function(){
+  const M=$('main'); let d=null;
+  M.addEventListener('pointerdown',e=>{
+    if(!ui.pedit) return; const bar=e.target.closest&&e.target.closest('.ygbar[data-cid]'); if(!bar) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    const yg=M.querySelector('.yg'); const mw=parseFloat(getComputedStyle(yg).getPropertyValue('--mw'))||250;
+    let s0=+bar.dataset.s, e0=+bar.dataset.e; s0=Math.round(s0/2)*2; e0=Math.max(s0+2,Math.round(e0/2)*2);
+    const z=e.target.closest('.rz'); const mode=z?(z.classList.contains('l')?'l':'r'):'m';
+    d={bar,cid:bar.dataset.cid,x0:e.clientX,mw,s0,e0,mode,ns:s0,ne:e0,id:e.pointerId};
+    try{ bar.setPointerCapture(e.pointerId); }catch(_){}
+    bar.classList.add('drag'); e.preventDefault();
+  });
+  M.addEventListener('pointermove',e=>{
+    if(!d||e.pointerId!==d.id) return;
+    const dm=Math.round((e.clientX-d.x0)/d.mw); let ns=d.s0, ne=d.e0, len=d.e0-d.s0;
+    if(d.mode==='m'){ ns=Math.max(0,Math.min(24-len,d.s0+2*dm)); ne=ns+len; }
+    else if(d.mode==='l'){ ns=Math.max(0,Math.min(d.e0-2,d.s0+2*dm)); }
+    else { ne=Math.max(d.s0+2,Math.min(24,d.e0+2*dm)); }
+    d.ns=ns; d.ne=ne; d.bar.style.gridColumn=(ns+1)+'/'+(ne+1); e.preventDefault();
+  });
+  const end=e=>{
+    if(!d) return; const x=d; d=null; x.bar.classList.remove('drag');
+    if(x.ns!==+x.bar.dataset.s||x.ne!==+x.bar.dataset.e){ snapPlan(); const p=P(); p.cpos=p.cpos||{}; p.cpos[x.cid]=[x.ns,x.ne]; render(); }
+  };
   M.addEventListener('pointerup',end); M.addEventListener('pointercancel',end);
 })();
 
@@ -2817,6 +2871,7 @@ function setView(v){
   try{ setView0(v); }catch(err){ try{ toast('오류: '+(err&&err.message||err)); }catch(_){} console.error(err); }
 }
 function setView0(v){
+  if(ui.snap&&v!=='plan'){ restorePlan(); try{ toast('저장 안 해서 원래 계획 그대로야'); }catch(_){} }
   ui.view=v; document.body.dataset.view=v;
   if(v!=='list'){ ui.tab='전체'; ui.q=''; ui.st='전체'; const q=$('q'); if(q) q.value=''; }
   document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
@@ -2875,14 +2930,20 @@ function renderSummary(){
   $('main').innerHTML = `<div class="vsum">${top}<div class="sgrid">${cards}</div>${cta}</div>`;
 }
 
+const PART_RE=/^(.*) · (화법과 언어|독서와 작문|문학|대수|미적분Ⅰ|확률과 통계)$/;
 function planSlots(subj, stage){
-  const list = bySubj(subj).filter(c=>stageOf(c)===stage), p = PLAN[stage];
-  const A = p.a*2, U = (p.b-p.a+1)*2, k = list.length;
-  return list.map((c,i)=>{
-    const s = A+Math.floor(i*U/k); let e = A+Math.floor((i+1)*U/k); if(e<=s) e=s+1;
-    return {c, s, e};
+  const list = bySubj(subj).filter(c=>stageOf(c)===stage), p = PLAN[stage], cp = P().cpos||{};
+  const A = p.a*2, U = (p.b-p.a+1)*2, groups=[], gi={};
+  list.forEach(c=>{ const m=c.name.match(PART_RE), key=m?(c.teacher+'|'+m[1]):c.id; if(gi[key]===undefined){ gi[key]=groups.length; groups.push([]); } groups[gi[key]].push(c); });
+  const k=groups.length, out=[];
+  groups.forEach((g,i)=>{
+    const s0=A+Math.floor(i*U/k); let e0=A+Math.floor((i+1)*U/k); if(e0<=s0) e0=s0+1;
+    g.forEach(c=>{ const o=cp[c.id]; out.push({c, s:o?o[0]:s0, e:o?o[1]:e0, man:!!o}); });
   });
+  return out;
 }
+function snapPlan(){ if(ui.snap) return; const p=P(); ui.snap=JSON.stringify({mode:p.mode,plan:p.plan||{},cpos:p.cpos||{}}); }
+function restorePlan(){ if(!ui.snap) return; const p=P(), o=JSON.parse(ui.snap); p.mode=o.mode; p.plan=o.plan; p.cpos=o.cpos; ui.snap=null; effPlan(); }
 function renderPlan(){
   effPlan();
   const now=planNow(), showNow=now.idx>=0&&now.idx<=11;
@@ -2897,15 +2958,17 @@ function renderPlan(){
     const slots=[]; stages.forEach(st=>planSlots(sj,st).forEach(x=>slots.push({st,...x})));
     slots.sort((p1,q1)=>p1.s-q1.s||p1.e-q1.e||PLAN_STAGES.indexOf(p1.st)-PLAN_STAGES.indexOf(q1.st));
     const lanes=[]; slots.forEach(it=>{ let L=lanes.findIndex(e=>e<=it.s); if(L<0){ L=lanes.length; lanes.push(0); } lanes[L]=it.e; it.l=L; });
-    const bars=slots.map(({st,c,s:a2,e:b2,l})=>`<div class="ygbar${c.status==='완료'?' dn':''}" title="${esc(c.name)}" style="--c:${STAGE_COL[st]};grid-column:${a2+1}/${b2+1};grid-row:${l+1}"><b>${esc(c.name)}</b><small>${esc(st)}${c.teacher?' · '+esc(c.teacher):''}</small><i style="width:${c.progress||0}%"></i></div>`).join('');
+    const bars=slots.map(({st,c,s:a2,e:b2,l,man})=>`<div class="ygbar${c.status==='완료'?' dn':''}${man?' man':''}" data-cid="${c.id}" data-s="${a2}" data-e="${b2}" title="${esc(c.name)}" style="--c:${STAGE_COL[st]};grid-column:${a2+1}/${b2+1};grid-row:${l+1}"><b>${esc(c.name)}</b><small>${esc(st)}${c.teacher?' · '+esc(c.teacher):''}</small><i style="width:${c.progress||0}%"></i>${ui.pedit?'<u class="rz l"></u><u class="rz r"></u>':''}</div>`).join('');
     body+=`<div class="ygs" style="--sc:${col}"><div class="ygn"><b>${esc(sl(sj))}</b><small>${list.length}강좌</small></div><div class="ygb">${bars}</div></div>`;
   });
-  $('main').innerHTML=`<div class="vplan">
+  const hasMan=Object.keys(P().cpos||{}).length>0;
+  const pend=ui.snap?`<section class="psv"><div><b>✏️ 계획을 바꾸는 중이야</b><span>저장하면 이 계획으로 바뀌고, 취소하면 원래대로 돌아가!</span></div><button class="no" data-psv="no">취소하기</button><button class="ok" data-psv="ok">이걸로 저장하기</button></section>`:'';
+  $('main').innerHTML=`<div class="vplan${ui.pedit?' ed':''}">
     <section class="phd"><h2>🗓 2028 수능 · 1년 계획</h2><p>2026.12 → 2027.11 · 내가 고른 강좌를 단계별 시기에 맞춰 배치했어요${missing.length?` · 아직 안 담은 과목: <b>${missing.map(sl).join(' · ')}</b>`:''}</p></section>
-    ${planCtl()}
-    <section class="yg0"><div class="ygl">${legend}</div><div class="ygscroll"><div class="yg" style="--now:${now.pos.toFixed(3)}">
+    ${pend}${planCtl()}
+    <section class="yg0"><div class="yge"><button class="${ui.pedit?'on':''}" data-pedit="1">${ui.pedit?'✅ 다 옮겼어':'✋ 블록 직접 옮기기'}</button>${hasMan?'<button data-pauto="1">↺ 자동 배치로 되돌리기</button>':''}</div><div class="ygl">${legend}</div><div class="ygscroll"><div class="yg" style="--now:${now.pos.toFixed(3)}">
       <div class="ygh"><span></span>${mon}</div>${body}${showNow?'<i class="ygnow"></i>':''}</div></div>
-      <p class="ygt">← 옆으로 밀어서 전체 일정을 볼 수 있어요</p></section></div>`;
+      <p class="hintc"><span class="e">${ui.pedit?'✋':'👉'}</span><span>${ui.pedit?'블록을 잡고 옆으로 끌면 이동, 양쪽 끝을 끌면 길이가 바뀌어! 한 달 단위로 딱딱 맞춰져 ✨':'옆으로 쓱 밀면 전체 일정을 볼 수 있어! 같은 강의 파트는 아래로 차곡차곡 쌓여 있어 📚'}</span></p></section></div>`;
   const sc=$('main').querySelector('.ygscroll'), yg=$('main').querySelector('.yg');
   if(sc&&yg&&showNow){ const mw=parseFloat(getComputedStyle(yg).getPropertyValue('--mw'))||200; sc.scrollLeft=Math.max(0,now.pos*mw-24); }
 }
