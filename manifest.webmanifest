@@ -1,10 +1,11 @@
 {
- "name": "28 수능 인강 커리",
- "short_name": "28 인강 커리",
+ "name": "메가맥 : 인강 관리",
+ "short_name": "메가맥",
  "start_url": "./",
+ "scope": "./",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#4f46e5",
+ "background_color": "#050a1c",
+ "theme_color": "#0a1f7a",
  "lang": "ko",
  "icons": [
   {
