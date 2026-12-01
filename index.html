@@ -1074,7 +1074,16 @@ let ui = {tab:'전체', q:'', st:'전체', open:{}, view:'list', sub:'전체'};
 function load(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY));
-    if(s && Array.isArray(s.courses)) return s;
+    if(s && Array.isArray(s.courses)){
+      const JB=['Ace of Base','프로메테우스 X','기출 마그마','원솔루션 멀티테크닉','퍼펙트 27','딥마인드','스피드러너','토탈리콜'];
+      s.courses.forEach(c=>{
+        if(c.site==='mimac' && c.subject==='수학'){
+          if(c.teacher==='정승제') c.teacher='정상모';
+          if(c.teacher==='김기현' && JB.some(k=>(c.name||'').includes(k))) c.teacher='정병호';
+        }
+      });
+      return s;
+    }
   }catch(e){}
   return {courses: []};
 }
@@ -1704,7 +1713,7 @@ const CAT = {
      ['N제','화룡점정 · 대수','극강 N제'],['N제','화룡점정 · 미적분Ⅰ','극강 N제'],['N제','화룡점정 · 확률과 통계','극강 N제'],
      ['실모','JUST MOCK TEST (1st~5th)','22개정 평가원 출제기조 반영 실전모의고사'],
      ['N제','STOP ERROR! [대수+미적분Ⅰ+확통]','평가원 X 한석원 기출과 N제의 연계']],'필연의 길을 따라 집요하게'],
-   ['김기현',[
+   ['정병호',[
      ['개념','Ace of Base','기본개념 · NEW'],
      ['실전개념','프로메테우스 X','실전개념 · BEST'],
      ['기출','기출 마그마','기출입문'],['기출','원솔루션 멀티테크닉','기출분석'],
@@ -1712,7 +1721,7 @@ const CAT = {
      ['N제','딥마인드','N제'],
      ['실모','스피드러너 모의고사','실전 모의고사 · 6평 대비 / 시즌1,2 · HOT'],
      ['파이널','스피드러너 모의고사 파이널','파이널 시즌1,2 · HOT'],['파이널','원솔루션 멀티테크닉 파이널','파이널'],['파이널','토탈리콜 파이널','파이널']],'스피드러너 · 프로메테우스'],
-   ['정승제',[
+   ['정상모',[
      ['개념','NEW All in One','기본개념 · 기출력 워크북 · 현장강의'],
      ['실전개념','Reborn','워크북 · 현장강의'],
      ['기출','NEW 기출력(力)','기출분석 · 손필기 pdf · 스튜디오강의'],
