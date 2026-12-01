@@ -338,7 +338,8 @@ html{background:var(--bg)}
 
 .fbody{position:relative;z-index:2;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:1.2em 5vw calc(env(safe-area-inset-bottom) + 6.5em);display:flex}
 .fg{--cols:2;display:grid;gap:clamp(14px,2.4vw,30px);margin:auto;width:min(1080px,100%);grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
-@media (min-width:880px) and (min-aspect-ratio:1/1){.fg{--cols:3}.fg.s3{--cols:4}}
+@media (min-width:880px) and (min-aspect-ratio:1/1){.fg{--cols:3}}
+.fg.s3{--cols:2;width:min(760px,100%)}
 .fg.s4{grid-template-columns:repeat(auto-fill,minmax(min(100%,13em),1fr));gap:clamp(10px,1.6vw,18px);align-self:flex-start}
 
 .fit{display:block;border:0;background:none;padding:0;text-align:left;color:#0a1130;cursor:pointer;animation:fpop .62s cubic-bezier(.2,1.2,.3,1) backwards;animation-delay:calc(var(--i) * .07s);-webkit-tap-highlight-color:transparent}
@@ -409,10 +410,10 @@ html{background:var(--bg)}
 #intro .beam,#intro .side,#intro .seam{display:none!important}
 .dirbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .dirbg i{position:absolute;opacity:0;animation:sideIn 1.8s ease-out .35s forwards,dpulse 9s ease-in-out 2.2s infinite alternate}
-.dirbg .dN{left:-15%;right:-15%;top:-32%;height:80%;background:radial-gradient(50% 60% at 50% 42%,rgba(47,107,255,.8),transparent 74%)}
-.dirbg .dW{top:-15%;bottom:-15%;left:-38%;width:80%;background:radial-gradient(55% 52% at 58% 50%,rgba(98,128,255,.62),transparent 74%);animation-delay:.6s,3s}
-.dirbg .dE{top:-15%;bottom:-15%;right:-38%;width:80%;background:radial-gradient(55% 52% at 42% 50%,rgba(18,181,192,.66),transparent 74%);animation-delay:.9s,4s}
-.dirbg .dS{left:-15%;right:-15%;bottom:-32%;height:80%;background:radial-gradient(50% 60% at 50% 58%,rgba(141,162,200,.6),transparent 74%);animation-delay:1.2s,5s}
+.dirbg .dN{left:-15%;right:-15%;top:-32%;height:80%;background:radial-gradient(50% 60% at 50% 42%,rgba(47,107,255,.5),transparent 74%)}
+.dirbg .dW{top:-15%;bottom:-15%;left:-38%;width:80%;background:radial-gradient(55% 52% at 58% 50%,rgba(47,107,255,.78),transparent 74%);animation-delay:.6s,3s}
+.dirbg .dE{top:-15%;bottom:-15%;right:-38%;width:80%;background:radial-gradient(55% 52% at 42% 50%,rgba(108,140,255,.7),transparent 74%);animation-delay:.9s,4s}
+.dirbg .dS{left:-15%;right:-15%;bottom:-32%;height:80%;background:radial-gradient(50% 60% at 50% 58%,rgba(18,181,192,.35),transparent 74%);animation-delay:1.2s,5s}
 @keyframes dpulse{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.07)}}
 .istage .sl{--w:clamp(7rem,min(19vh,13vw),13rem);position:absolute;width:var(--w);height:auto;margin:0;border-radius:1.2rem;opacity:0;animation:slpop .9s cubic-bezier(.2,1.2,.3,1) var(--d) both,slbob 3.6s ease-in-out calc(var(--d) + .9s) infinite!important}
 .istage .sl.dw,.istage .sl.ds{animation:slpop .9s cubic-bezier(.2,1.2,.3,1) var(--d) both,slbob2 4.1s ease-in-out calc(var(--d) + .9s) infinite!important}
@@ -439,13 +440,11 @@ html{background:var(--bg)}
   .istage .ititle{font-size:clamp(2.2rem,min(8.5vh,7vw),7rem)!important}
 }
 @media (max-aspect-ratio:1/1) and (max-width:640px){
-  .istage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto 1fr auto auto}
+  .istage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:1fr auto}
   .istage .sl{--w:clamp(6.5rem,32vw,11rem)}
-  .istage .sl.dn{grid-column:1/3;grid-row:1}
-  .istage .ic{grid-column:1/3;grid-row:2}
-  .istage .sl.dw{grid-column:1;grid-row:3;justify-self:end;margin-right:.5rem}
-  .istage .sl.de{grid-column:2;grid-row:3;justify-self:start;margin-left:.5rem}
-  .istage .sl.ds{grid-column:1/3;grid-row:4;margin-top:1.1rem}
+  .istage .ic{grid-column:1/3;grid-row:1}
+  .istage .sl.dw{grid-column:1;grid-row:2;justify-self:end;margin-right:.5rem}
+  .istage .sl.de{grid-column:2;grid-row:2;justify-self:start;margin-left:.5rem}
   .istage .ititle{font-size:clamp(2rem,9.2vw,4rem)!important}
 }
 
@@ -468,7 +467,7 @@ html{background:var(--bg)}
 <body class="booting intro-on">
 <div id="boot" role="status" aria-label="로딩중"><span class="bln a"></span><span class="bln b"></span>
 <div class="bgl" id="bgA"></div><div class="bgl" id="bgB"></div><div id="bq"></div>
-<div class="bw"><span class="bs"></span><span class="bs s2"></span><span class="bd"></span><img data-src="sites/sq-mega.png" data-n="메가스터디" data-k="#07205f,#2f6bff" alt=""><img data-src="sites/sq-mimac.png" data-n="대성마이맥" data-k="#0a1838,#6c8cff" alt=""><img data-src="sites/sq-etoos.png" data-n="이투스" data-k="#05383e,#12b5c0" alt=""><img data-src="sites/sq-sidae.png" data-n="시대인재" data-k="#0d1424,#8da2c8" alt=""></div>
+<div class="bw"><span class="bs"></span><span class="bs s2"></span><span class="bd"></span><img data-src="sites/sq-mega.png" data-n="메가스터디" data-k="#07205f,#2f6bff" alt=""><img data-src="sites/sq-mimac.png" data-n="대성마이맥" data-k="#0a1838,#6c8cff" alt=""></div>
 <div class="bn" id="bootN"></div>
 <div class="bt"><span class="bl"><b style="--i:0">로</b><b style="--i:1">딩</b><b style="--i:2">중</b></span><i>.</i><i>.</i><i>.</i></div>
 <div class="bm" id="bootM"></div>
@@ -499,12 +498,10 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
 <section id="intro" aria-label="시작화면">
   <div class="dirbg"><i class="dN"></i><i class="dW"></i><i class="dE"></i><i class="dS"></i></div>
   <div id="spark"></div>
-  <div class="wave" style="--wc:#5a9bff;--wd:.5s;left:50%;top:14%"></div><div class="wave" style="--wc:#9db4e8;--wd:1.5s;left:12%;top:50%"></div><div class="wave" style="--wc:#2fe0ea;--wd:2.2s;left:88%;top:50%"></div><div class="wave" style="--wc:#ffffff;--wd:3.0s;left:50%;top:50%"></div>
+  <div class="wave" style="--wc:#5a9bff;--wd:.5s;left:50%;top:20%"></div><div class="wave" style="--wc:#5a9bff;--wd:1.5s;left:12%;top:50%"></div><div class="wave" style="--wc:#9db4e8;--wd:2.2s;left:88%;top:50%"></div><div class="wave" style="--wc:#ffffff;--wd:3.0s;left:50%;top:50%"></div>
   <div class="istage">
-    <img class="sl dn" style="--d:2.4s" src="sites/wd-mega.png" alt="메가스터디">
-    <img class="sl dw" style="--d:2.9s" src="sites/wd-mimac.png" alt="대성마이맥">
-    <img class="sl de" style="--d:3.3s" src="sites/wd-etoos.png" alt="이투스">
-    <img class="sl ds" style="--d:3.7s" src="sites/wd-sidae.png" alt="시대인재">
+    <img class="sl dw" style="--d:2.6s" src="sites/wd-mega.png" alt="메가스터디">
+    <img class="sl de" style="--d:3.2s" src="sites/wd-mimac.png" alt="대성마이맥">
     <div class="ic">
       <img class="lgo" src="logo.png" alt="MEGAMAC">
       <div class="isub">2028학년도 수능 인강 커리</div>
@@ -828,9 +825,7 @@ const SUBJ = {
   '한국사':['한국사','필수 · 20문항 30분','#3d6fd9']};
 const SITES = {
   mega:{n:'메가스터디',img:'sites/wd-mega.png',f1:'#2f6bff',f2:'#07205f',url:'https://www.megastudy.net'},
-  mimac:{n:'대성마이맥',img:'sites/wd-mimac.png',f1:'#6c8cff',f2:'#0a1838',url:'https://www.mimacstudy.com'},
-  etoos:{n:'이투스',img:'sites/wd-etoos.png',f1:'#12b5c0',f2:'#05383e',url:'https://www.etoos.com'},
-  sidae:{n:'시대인재',img:'sites/wd-sidae.png',f1:'#8da2c8',f2:'#0d1424',url:''}};
+  mimac:{n:'대성마이맥',img:'sites/wd-mimac.png',f1:'#6c8cff',f2:'#0a1838',url:'https://www.mimacstudy.com'}};
 /* 사이트 → 과목 → [강사, [[단계, 강좌명, 메모]], 메모]
    2026.12 기준 각 사이트 공지·기사에서 확인된 것만 담았어요. 강좌명이 없는 강사는 이름만 있어요. */
 const CAT = {
@@ -856,22 +851,6 @@ const CAT = {
           ['임정환',[['개념','2028 LIM IT 통합사회 (스튜디오 ver.)'],['개념','2028 LIM IT 통합사회 (현장강의 ver.)']]],
           ['최성주',[['개념','2028 개념 SOS X 문제포착']]],
           ['최여름',[['개념','2028 수능 통합사회 BLZA SUMMER 1. 개념편']]]],
-  '한국사':[]},
- etoos:{
-  '국어':[['박광일',[['개념','22개정 T.EX.T [독서+문학]']]],['김민정'],
-          ['신영균',[['개념','22개정 통합국어 20시간 만에 끝내기']]],['김민경'],['심찬우'],['유현주']],
-  '영어':[['김동하',[['개념','[22개정] New 김동하 입문']]],['주혜연'],['최서아'],['정연'],['김범구']],
-  '수학':[['정승제',[['개념','고1 개념의 神'],['개념','고2 개념의 神']]],
-          ['김동환',[['개념','내신대비부터 수능개념까지 START-UP!']]],
-          ['김성호'],['전인덕',[],'2028 커리큘럼 업로드 예정'],['강윤구']],
-  '통과':[['이규철'],['양서현'],['엄영대'],['홍인왕'],['이승후']],
-  '통사':[['이지영'],['반주원'],['이승헌'],['한세희'],['김미향']],
-  '한국사':[['한세희']]},
- sidae:{
-  '국어':[['심찬우',[],'현장 강의 중심 · 온라인은 이투스']],
-  '영어':[['오렌지']],
-  '수학':[],'통과':[],
-  '통사':[['배인영']],
   '한국사':[]}
 };
 const SUBJ_ORDER = ['국어','영어','수학','통과','통사','한국사'];
@@ -947,7 +926,7 @@ function fRender(){
       return `<button class="fit tc${have?' have':''}" data-v="${i}" style="${floatStyle(i,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}<b class="fnm">${esc(tc[0])}</b><small>${esc(sub)}</small></span></button>`;
     }).join('');
     h2+=`<button class="fit tc add" data-v="add" style="${floatStyle(list.length,t.f1)}"><span class="fin"><b class="fnm">＋ 직접 추가</b><small>목록에 없는 선생님·강좌</small></span></button>`;
-    const note=F.site==='sidae'?'시대인재는 현장 강의 중심이라 온라인 강좌 정보가 적어요. 직접 추가를 써 주세요.':'2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요.';
+    const note='2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요.';
     b.innerHTML=`<div class="fg s4">${h2}<div class="fnote">${note}</div></div>`;
   }
   $('fBack').style.visibility='visible';
