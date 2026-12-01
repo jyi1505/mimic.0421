@@ -931,7 +931,14 @@ body.intro-on::before,body.booting::before{display:none}
 #intro *,#boot *{filter:none!important;mix-blend-mode:normal!important}
 #intro .istage .qz .sl,#intro .lgo{filter:none!important}
 #intro .ic,#intro .ititle,#intro .lgo,#intro .start{will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-#intro .ititle{background:none!important;color:#4aa8ff!important;-webkit-text-fill-color:#4aa8ff!important;-webkit-text-stroke:.012em #fff!important;text-shadow:0 .035em 0 #1a58d8,0 .06em .08em rgba(0,20,90,.45),0 0 .3em rgba(110,180,255,.55)!important}
+#intro .ititle{background:none!important;color:#2f80ff!important;-webkit-text-fill-color:#2f80ff!important;-webkit-text-stroke:.018em #eaf8ff!important;text-shadow:0 0 .05em rgba(255,255,255,.9),0 0 .16em rgba(60,210,255,.95),0 0 .34em rgba(30,140,255,.85),0 0 .6em rgba(20,100,255,.6)!important}
+html:has(body.intro-on),html:has(body.booting),html:has(#flow.on){background:#050a1c!important}
+body.intro-on,body.booting{background:#050a1c!important}
+/* 선생님 카드: 같은 크기·같은 높이로 */
+.fgrid{align-items:stretch!important;grid-auto-rows:1fr}
+.fit.tc{height:100%;display:block;transform:none!important;margin:0!important;min-height:0}
+.fit.tc .fin{height:100%;min-height:11.2em;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:flex-start;transform:none!important}
+.fit.tc.add .fin{justify-content:center}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -2202,6 +2209,19 @@ function renderSide(){
     <div class="spt2">💡 선택 현황에서 빠진 과목을 확인하고, 1년 플랜에서 이번 달 할 일을 확인하세요.</div>`;
   box.querySelectorAll('.sprow').forEach(b=>b.onclick=()=>{ ui.view='list'; document.body.dataset.view='list'; document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x.dataset.v==='list')); ui.tab=b.dataset.tab; ui.sub='전체'; render(); window.scrollTo({top:0}); });
 }
+
+/* 상태바·하단 영역 색: 시작/로딩/강좌고르기 중엔 어두운 색, 메인은 밝은 색 */
+(function(){
+  var tc=document.querySelector('meta[name=theme-color]'), fl=document.getElementById('flow');
+  function sync(){
+    var dark=document.body.classList.contains('intro-on')||document.body.classList.contains('booting')||(fl&&fl.classList.contains('on'));
+    if(tc) tc.setAttribute('content',dark?'#050a1c':'#14226b');
+  }
+  sync();
+  var mo=new MutationObserver(sync);
+  mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(fl) mo.observe(fl,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
