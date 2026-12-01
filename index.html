@@ -227,37 +227,37 @@ body.booting #intro *{animation-play-state:paused!important}
 .ic{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
 .istage .ic{margin:0 -3.2rem;z-index:3}
 .ititle{font-family:var(--intro);font-size:clamp(2.6rem,9vh,6.6rem);line-height:1.04;color:#fff;letter-spacing:.01em;white-space:nowrap;
-  text-shadow:-.28rem 0 1.3rem rgba(60,120,255,.95),.28rem 0 1.3rem rgba(18,200,210,.95),0 0 2.2rem rgba(255,255,255,.55);opacity:0;animation:tboom .9s ease-out 2.8s forwards}
+  text-shadow:-.28rem 0 1.3rem rgba(60,120,255,.95),.28rem 0 1.3rem rgba(18,200,210,.95),0 0 2.2rem rgba(255,255,255,.55);opacity:0;animation:tboom .9s ease-out 2.0s forwards}
 @keyframes tboom{0%{opacity:0;transform:scale(1.9)}55%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(1.6rem)}to{opacity:1;transform:none}}
 .wave{position:absolute;width:9rem;height:9rem;margin:-4.5rem 0 0 -4.5rem;border-radius:50%;border:.3rem solid var(--wc);box-shadow:0 0 3rem var(--wc),inset 0 0 3rem var(--wc);opacity:0;pointer-events:none;animation:wv 1.7s cubic-bezier(.15,.7,.3,1) var(--wd) forwards}
 @keyframes wv{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(10)}}
 .istage{animation:none}
 .start{margin-top:2.6rem;position:relative;padding:1.05rem 3.4rem;font-weight:700;font-size:1.45rem;letter-spacing:.28em;color:#0a1130;transform:skewX(-14deg);
-  background:linear-gradient(180deg,#fff,#dfe7ff);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 2.6rem rgba(160,185,255,.75);opacity:0;animation:risek .8s 3.4s forwards,pulse 2.4s ease-in-out 4.3s infinite}
+  background:linear-gradient(180deg,#fff,#dfe7ff);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 2.6rem rgba(160,185,255,.75);opacity:0;animation:risek .8s 2.5s forwards,pulse 2.4s ease-in-out 3.4s infinite}
 @keyframes risek2{from{opacity:0;transform:translateY(1.6rem)}to{opacity:1;transform:none}}
 @keyframes risek{from{opacity:0;transform:translateY(1.6rem) skewX(-14deg)}to{opacity:1;transform:skewX(-14deg)}}
 .start span{display:inline-block;transform:skewX(14deg);padding-left:.28em}
 .start:active{filter:brightness(.92)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 2.2rem rgba(160,185,255,.6)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 3.8rem rgba(190,205,255,.95)}}
-.team{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;font-family:var(--intro);font-size:1.5rem;letter-spacing:.34em;color:#dfe7ff;opacity:0;animation:rise .8s 3.7s forwards;text-shadow:0 0 1rem rgba(160,185,255,.8)}
+.team{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;font-family:var(--intro);font-size:1.5rem;letter-spacing:.34em;color:#dfe7ff;opacity:0;animation:rise .8s 2.7s forwards;text-shadow:0 0 1rem rgba(160,185,255,.8)}
 @media (prefers-reduced-motion:reduce){#intro *,#intro{animation-duration:.01s!important;animation-delay:0s!important}}
 .icol.R{transform:translateX(-12rem)}
 .icol.L{transform:translateX(.8rem)}
-.isub{font-family:var(--serif);font-weight:800;font-size:clamp(.9rem,2.1vh,1.3rem);letter-spacing:.5em;color:#dfe7ff;margin:0 0 .9rem .5em;opacity:0;animation:rise .7s 2.6s forwards;text-shadow:0 0 1rem rgba(160,185,255,.9)}
+.isub{font-family:var(--serif);font-weight:800;font-size:clamp(.9rem,2.1vh,1.3rem);letter-spacing:.5em;color:#dfe7ff;margin:0 0 .9rem .5em;opacity:0;animation:rise .7s 1.9s forwards;text-shadow:0 0 1rem rgba(160,185,255,.9)}
 .isub::before,.isub::after{content:"";display:inline-block;width:2.6rem;height:1px;background:linear-gradient(90deg,transparent,#fff);vertical-align:middle;margin:0 1rem .15rem 0}
 .isub::after{background:linear-gradient(90deg,#fff,transparent);margin:0 0 .15rem 1rem}
 .ititle{font-family:var(--title);font-weight:400;font-size:clamp(3.4rem,13.5vh,9.4rem);line-height:1;letter-spacing:-.01em;color:#fff;transform:skewX(-9deg);padding:0 .3em;
   -webkit-text-stroke:.012em rgba(10,20,80,.55);
   text-shadow:-.045em 0 0 rgba(60,125,255,.95),.045em 0 0 rgba(140,170,230,.9),0 .05em .08em rgba(0,0,0,.35),0 0 .5em rgba(255,255,255,.55),-.2em 0 .5em rgba(60,120,255,.7),.2em 0 .5em rgba(18,200,210,.7);
-  animation:tboom2 .9s ease-out 2.8s forwards}
+  animation:tboom2 .9s ease-out 2.0s forwards}
 @keyframes tboom2{0%{opacity:0;transform:scale(1.9) skewX(-9deg)}55%{opacity:1;transform:scale(.96) skewX(-9deg)}100%{opacity:1;transform:skewX(-9deg)}}
 .ititle::after{content:"";display:block;height:.07em;margin:.06em .25em 0;border-radius:999px;background:linear-gradient(90deg,rgba(80,140,255,0),#6ea2ff 22%,#fff 50%,#3ad6e0 78%,rgba(18,200,210,0));box-shadow:0 0 .6em rgba(255,255,255,.7);transform:scaleX(0);transform-origin:left;animation:uline .9s ease-out 3.5s forwards}
 @keyframes uline{to{transform:scaleX(1)}}
 .start{transform:none;border-radius:999px;padding:1rem 1.3rem 1rem 3rem;margin-top:2.2rem;display:inline-flex;align-items:center;gap:1.4rem;overflow:hidden;color:#0a1130;font-weight:800;font-size:1.5rem;letter-spacing:.24em;
   background:linear-gradient(135deg,#ffffff 0%,#dbe6ff 55%,#d6f6f8 100%);
   box-shadow:0 0 0 .2rem rgba(255,255,255,.22),0 0 0 .45rem rgba(120,160,255,.22),0 .9rem 2.4rem rgba(0,0,0,.4),0 0 3rem rgba(170,190,255,.65);
-  animation:risek2 .8s 3.4s forwards,pulse2 2.6s ease-in-out 4.3s infinite}
+  animation:risek2 .8s 2.5s forwards,pulse2 2.6s ease-in-out 3.4s infinite}
 .start span{transform:none;padding-left:.24em}
 .start::after{content:"→";flex:none;width:2.9rem;height:2.9rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;letter-spacing:0;color:#fff;background:linear-gradient(135deg,#2a52ff,#12b5c0);box-shadow:0 .2rem .8rem rgba(40,60,200,.5);transition:transform .25s}
 .start::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:sheen 3.4s ease-in-out 5s infinite}
@@ -277,9 +277,9 @@ body.booting #intro *{animation-play-state:paused!important}
 .grow{display:flex;gap:1.2rem;align-items:center;justify-content:center;margin:0 0 1rem}
 .ititle{font-size:clamp(2.6rem,min(15vh,8.3vw),10.6rem)}
 .icol.R{transform:none}
-.howto{margin-top:1.1rem;padding:.55rem 1.4rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:1.02rem;letter-spacing:.04em;animation:risek2 .8s 3.4s both;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.howto{margin-top:1.1rem;padding:.55rem 1.4rem;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:1.02rem;letter-spacing:.04em;animation:risek2 .8s 2.5s both;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .howto:active{background:rgba(255,255,255,.28)}
-.howtip{position:relative;margin-top:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.7rem 1.5rem .75rem;border-radius:1.1rem;background:linear-gradient(135deg,rgba(255,226,120,.22),rgba(255,120,150,.2));border:1.5px solid rgba(255,230,140,.75);box-shadow:0 0 1.6rem rgba(255,210,90,.35),inset 0 0 1rem rgba(255,230,140,.12);color:#fff;text-align:center;animation:risek2 .8s 3.4s both,tipglow 2.2s 4.6s ease-in-out infinite;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.howtip{position:relative;margin-top:1.1rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.7rem 1.5rem .75rem;border-radius:1.1rem;background:linear-gradient(135deg,rgba(255,226,120,.22),rgba(255,120,150,.2));border:1.5px solid rgba(255,230,140,.75);box-shadow:0 0 1.6rem rgba(255,210,90,.35),inset 0 0 1rem rgba(255,230,140,.12);color:#fff;text-align:center;animation:risek2 .8s 2.5s both,tipglow 2.2s 4.6s ease-in-out infinite;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .howtip span{font-size:1.02rem;font-weight:600;opacity:.95}
 .howtip b{font-family:var(--disp);font-size:1.5rem;letter-spacing:.06em;color:#ffe27a;text-shadow:0 0 .5rem #ffd34d,0 0 1.4rem rgba(255,190,60,.8)}
 .howtip i{position:absolute;left:50%;bottom:-.62rem;width:1rem;height:1rem;margin-left:-.5rem;transform:rotate(45deg);background:rgba(255,196,130,.55);border-right:1.5px solid rgba(255,230,140,.75);border-bottom:1.5px solid rgba(255,230,140,.75)}
@@ -296,7 +296,7 @@ body.booting #intro *{animation-play-state:paused!important}
 #intro button{font-family:var(--disp);cursor:pointer}
 .istage{display:flex!important;flex-direction:column;align-items:center;justify-content:center;grid-template-columns:none!important;padding:2rem 4vw 3rem!important}
 .istage .ic{margin:0!important;z-index:3}
-.lgo{width:min(26vh,50vw,18rem);height:auto;margin:0 0 1.2rem;opacity:0;filter:drop-shadow(0 0 1.6rem rgba(120,170,255,.75)) drop-shadow(0 .6rem 1.4rem rgba(0,0,0,.45));animation:rise .8s 2.2s forwards}
+.lgo{width:min(26vh,50vw,18rem);height:auto;margin:0 0 1.2rem;opacity:0;filter:drop-shadow(0 0 1.6rem rgba(120,170,255,.75)) drop-shadow(0 .6rem 1.4rem rgba(0,0,0,.45));animation:rise .8s 1.6s forwards}
 .ititle{font-size:clamp(2.2rem,min(11vh,6.6vw),9rem)!important}
 .howtip span{display:block}
 #intro.gone{pointer-events:none}
@@ -720,11 +720,11 @@ body:not(.intro-on) .bgdeco .zq,.zones .zq{animation:zin .55s cubic-bezier(.2,.9
 <style id="deco8">
 /* ===== 시작 화면: 인강사 색 + 웅장한 순차 등장 / 메인: 잔잔한 배경 ===== */
 .zones .zq{background:radial-gradient(62% 72% at var(--gx) var(--gy),color-mix(in srgb,var(--c) 78%,#fff 6%),transparent 72%),linear-gradient(160deg,color-mix(in srgb,var(--c) 58%,#03051a),color-mix(in srgb,var(--c) 30%,#03051a))!important}
-.zones .z1{--zd:.3s}.zones .z2{--zd:1s}.zones .z3{--zd:1.7s}.zones .z4{--zd:2.4s}
-.zones .zq{animation:zinG 1.2s cubic-bezier(.22,1,.36,1) var(--zd) both!important}
+.zones .z1{--zd:.2s}.zones .z2{--zd:.7s}.zones .z3{--zd:1.2s}.zones .z4{--zd:1.7s}
+.zones .zq{animation:zinG 1s cubic-bezier(.22,1,.36,1) var(--zd) both!important}
 @keyframes zinG{0%{clip-path:polygon(var(--p0));filter:brightness(2.5);transform:scale(1.07)}55%{filter:brightness(1.35)}100%{clip-path:polygon(var(--p));filter:brightness(1);transform:none}}
 #intro .wave{display:block!important}
-.iflash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 70% at 50% 50%,rgba(210,230,255,.55),rgba(160,200,255,.15) 60%,transparent);opacity:0;animation:iflash 3.4s linear 0s forwards}
+.iflash{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 70% at 50% 50%,rgba(210,230,255,.55),rgba(160,200,255,.15) 60%,transparent);opacity:0;animation:iflash 2.4s linear 0s forwards}
 @keyframes iflash{0%,16%{opacity:0}19%{opacity:.7}27%{opacity:0}38%{opacity:0}41%{opacity:.7}49%{opacity:0}58%{opacity:0}61%{opacity:.7}69%{opacity:0}78%{opacity:0}81%{opacity:.85}92%,100%{opacity:0}}
 .bgdeco .g{position:absolute;width:75vmax;height:75vmax;border-radius:50%;filter:blur(70px);opacity:.5}
 .bgdeco .g1{left:-32vmax;top:-34vmax;background:#1c6dff}.bgdeco .g2{right:-34vmax;top:-30vmax;background:#4a64d8}
@@ -885,6 +885,7 @@ textarea.memo{background:#fafbff;border:1px dashed #cdd6ee;color:var(--ink)}
   .scta button,.pwarn button{width:100%}
 }
 </style>
+<style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
 <body class="booting intro-on">
 <div id="boot" role="status" aria-label="로딩중"><span class="bln a"></span><span class="bln b"></span>
@@ -921,13 +922,13 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
   <div class="zones"><div class="zq z1" style="--c:#1c6dff"><span class="sw"></span></div><div class="zq z2" style="--c:#3f58c9"><span class="sw"></span></div><div class="zq z3" style="--c:#12a39a"><span class="sw"></span></div><div class="zq z4" style="--c:#7d8aa8"><span class="sw"></span></div></div>
   <div class="dirbg"><i class="dN"></i><i class="dW"></i><i class="dE"></i><i class="dS"></i></div>
   <div id="spark"></div>
-  <div class="wave" style="--wc:#6fa8ff;--wd:.9s;left:22%;top:26%"></div><div class="wave" style="--wc:#8fa2ff;--wd:1.6s;left:78%;top:26%"></div><div class="wave" style="--wc:#5fe0cf;--wd:2.3s;left:22%;top:74%"></div><div class="wave" style="--wc:#c3ccdf;--wd:3.0s;left:78%;top:74%"></div>
+  <div class="wave" style="--wc:#6fa8ff;--wd:.55s;left:22%;top:26%"></div><div class="wave" style="--wc:#8fa2ff;--wd:1.05s;left:78%;top:26%"></div><div class="wave" style="--wc:#5fe0cf;--wd:1.55s;left:22%;top:74%"></div><div class="wave" style="--wc:#c3ccdf;--wd:2.05s;left:78%;top:74%"></div>
   <div class="iflash"></div>
   <div class="istage">
-    <div class="qz q1" style="--zc:#1c6dff;--d:.6s;--dl:.9s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.4s"></i><i style="right:14%;top:34%;animation-delay:1.3s"></i><i style="left:22%;bottom:22%;animation-delay:2.1s"></i><img class="sl" src="sites/wd-mega.png" alt="메가스터디"></div>
-    <div class="qz q2" style="--zc:#3f58c9;--d:1.3s;--dl:1.6s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.6s"></i><i style="right:14%;top:34%;animation-delay:1.5s"></i><i style="left:22%;bottom:22%;animation-delay:2.3s"></i><img class="sl" src="sites/wd-mimac.png" alt="대성마이맥"></div>
-    <div class="qz q3" style="--zc:#12a39a;--d:2.0s;--dl:2.3s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.8s"></i><i style="right:14%;top:34%;animation-delay:1.7s"></i><i style="left:22%;bottom:22%;animation-delay:2.5s"></i><img class="sl" src="sites/wd-etoos.png" alt="이투스"></div>
-    <div class="qz q4" style="--zc:#7d8aa8;--d:2.7s;--dl:3.0s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:1.0s"></i><i style="right:14%;top:34%;animation-delay:1.9s"></i><i style="left:22%;bottom:22%;animation-delay:2.7s"></i><img class="sl" src="sites/wd-sidae.png" alt="시대인재"></div>
+    <div class="qz q1" style="--zc:#1c6dff;--d:.4s;--dl:.5s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.4s"></i><i style="right:14%;top:34%;animation-delay:1.3s"></i><i style="left:22%;bottom:22%;animation-delay:2.1s"></i><img class="sl" src="sites/wd-mega.png" alt="메가스터디"></div>
+    <div class="qz q2" style="--zc:#3f58c9;--d:.9s;--dl:1.0s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.6s"></i><i style="right:14%;top:34%;animation-delay:1.5s"></i><i style="left:22%;bottom:22%;animation-delay:2.3s"></i><img class="sl" src="sites/wd-mimac.png" alt="대성마이맥"></div>
+    <div class="qz q3" style="--zc:#12a39a;--d:1.4s;--dl:1.5s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.8s"></i><i style="right:14%;top:34%;animation-delay:1.7s"></i><i style="left:22%;bottom:22%;animation-delay:2.5s"></i><img class="sl" src="sites/wd-etoos.png" alt="이투스"></div>
+    <div class="qz q4" style="--zc:#7d8aa8;--d:1.9s;--dl:2.0s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:1.0s"></i><i style="right:14%;top:34%;animation-delay:1.9s"></i><i style="left:22%;bottom:22%;animation-delay:2.7s"></i><img class="sl" src="sites/wd-sidae.png" alt="시대인재"></div>
     <div class="ic">
       <img class="lgo" src="logo.png" alt="MEGAMAC">
       <div class="isub">2028학년도 수능 인강 커리</div>
@@ -1499,7 +1500,15 @@ const CAT = {
      ['기타','반가웅 개념완성-오디오북','수능 한국사 · 여유 있을 때 · 10분 요약으로 자투리 복습'],
      ['개념','흥겨웅 압축특강','수능 한국사 · 시간이 부족할 때 · 빈출 개념만 키워드로 빠르게 1등급'],
      ['파이널','고마웅 3시간 파이널','수능 한국사 · 수능 직전 · 전 범위를 3시간에 총 정리'],
-     ['기타','대웅전','수능 한국사 · 언제든 · 한 주제를 이야기로 깊고 재미있게 · HOT']],'한국사·사회, 시작부터 완성까지']]},
+     ['기타','대웅전','수능 한국사 · 언제든 · 한 주제를 이야기로 깊고 재미있게 · HOT']],'한국사·사회, 시작부터 완성까지'],
+   ['이다지',[
+     ['개념','핵심테마7','수능 통합사회 · 기초 · 주요 테마와 전체 구조 정리'],
+     ['개념','이끌개','수능 통합사회 · 개념 · 개념부터 문제 적용까지 연결'],
+     ['기출','다지코드','수능 통합사회 · 문제풀이 · 자료·선지·통문항 기출 패턴 학습'],
+     ['실모','이정점','수능 통합사회 · 파이널 · 모의고사와 시크릿북으로 실전 감각 끌어올리기'],
+     ['기타','핵기스','수능 통합사회 · 압축 특강 · 6평 전 핵심 주제의 개념과 문제풀이 압축 점검'],
+     ['기타','다뚫고','수능 통합사회 · 고난도 특강 · 기후·법·경제 계산·윤리 등 어려운 주제 공략'],
+     ['N제','데일리 이다지','수능 통합사회 · 3·6·8평 대비 · 평가원 예시문항 수준 자체 개발 문항으로 꾸준한 연습']],'한국사 · 통합사회 · 이다지도 훌륭한 커리큘럼']]},
  mimac:{
   '국어':[
    ['김승리',[
@@ -1628,7 +1637,7 @@ const CAT = {
      ['기출','NEW 기출력(力)','기출분석 · 손필기 pdf · 스튜디오강의'],
      ['N제','NSWER 시즌1','입문N제 · 현장강의'],['N제','NSWER 시즌2','실전N제 · 현장강의'],
      ['파이널','구원특강','막판특강 · 현장강의'],
-     ['실모','SUMMIT 모의고사 시즌1','현장강의'],['실모','SUMMIT 모의고사 시즌2','현장강의']],'고3·N수 커리큘럼'],
+     ['실모','SUMMIT 모의고사 시즌1','현장강의'],['실모','SUMMIT 모의고사 시즌2','현장강의']],'쉽게 정상으로'],
    ['차영진',[
      ['실전개념','차영진의 한 수 · 대수','공통과목'],['실전개념','차영진의 한 수 · 미적분Ⅰ','공통과목'],['실전개념','차영진의 한 수 · 확률과 통계','공통과목'],
      ['기출','수읽기 · 대수','기출분석'],['기출','수읽기 · 미적분Ⅰ','기출분석'],['기출','수읽기 · 확률과 통계','기출분석'],
@@ -1637,7 +1646,7 @@ const CAT = {
      ['실모','차영진 모의고사 SEASON1 · 순한맛','모의고사'],['실모','차영진 모의고사 SEASON1 · 매운맛','모의고사'],
      ['실모','차영진 모의고사 SEASON2 · 순한맛','모의고사'],['실모','차영진 모의고사 SEASON2 · 매운맛','모의고사'],
      ['실모','차영진 모의고사 THE LAST','모의고사'],['실모','차영진 모의고사 LAST OF LAST','모의고사'],
-     ['기타','6월 평가원 특강','6월·9월 평가원 특강'],['기타','9월 평가원 특강','6월·9월 평가원 특강']]],
+     ['기타','6월 평가원 특강','6월·9월 평가원 특강'],['기타','9월 평가원 특강','6월·9월 평가원 특강']],'풀이의 필연, 차영진'],
    ['손승연',[
      ['개념','SONORAMA','입문 · 수학의 처음과 끝을 펼치다'],
      ['개념','손바닥','기본개념 · 누구에게나, 바닥이 있다'],
