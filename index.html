@@ -597,27 +597,19 @@ body,html{background:var(--zb)!important}
 @media (min-width:900px) and (min-aspect-ratio:1/1){.tabs{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <style id="deco5">
-/* ===== 4구역 웅장한 순차 등장 (인트로 끝난 뒤 실행) ===== */
+/* ===== 4구역: 시작 화면(마이 유니브)과 같은 순차 등장 효과 ===== */
 .zq{opacity:0;overflow:hidden}
-.z1{--fx:-34%;--fy:-34%}.z2{--fx:34%;--fy:-34%}.z3{--fx:-34%;--fy:34%}.z4{--fx:34%;--fy:34%}
-body:not(.intro-on) .zq{animation:zqin 1.1s cubic-bezier(.16,1,.3,1) var(--zd) forwards}
-@keyframes zqin{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(1.25);filter:brightness(2.6) saturate(1.4)}35%{opacity:1}100%{opacity:1;transform:none;filter:none}}
-.zq::after{content:"";position:absolute;top:-25%;bottom:-25%;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);opacity:0}
-body:not(.intro-on) .zq::after{animation:zqsweep 1.3s ease-out calc(var(--zd) + .5s) forwards}
-@keyframes zqsweep{0%{left:-60%;opacity:.9}100%{left:130%;opacity:0}}
-.zq .sw{position:absolute;left:var(--gx);top:var(--gy);width:30vmin;aspect-ratio:1;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:3px solid color-mix(in srgb,var(--c) 60%,#fff 40%);box-shadow:0 0 2rem var(--c),inset 0 0 2rem var(--c);opacity:0;transform:scale(.1)}
-body:not(.intro-on) .zq .sw{animation:zqwave 1.6s cubic-bezier(.15,.7,.3,1) calc(var(--zd) + .45s) forwards}
-@keyframes zqwave{0%{opacity:.95;transform:scale(.1)}100%{opacity:0;transform:scale(5)}}
-body:not(.intro-on) .zq::before{animation:zqglow 6s ease-in-out calc(var(--zd) + 1.6s) infinite alternate}
-@keyframes zqglow{from{opacity:.6;transform:scale(1)}to{opacity:1;transform:scale(1.12)}}
-.bgdeco::before,.bgdeco::after{transform-origin:center;transform:scale(0);opacity:0}
-body:not(.intro-on) .bgdeco::before{animation:seamV .8s cubic-bezier(.2,.8,.2,1) 2.4s forwards}
-body:not(.intro-on) .bgdeco::after{animation:seamH .8s cubic-bezier(.2,.8,.2,1) 2.6s forwards}
-@keyframes seamV{to{transform:scaleY(1);opacity:1}}@keyframes seamH{to{transform:scaleX(1);opacity:1}}
-.bgdeco::before{transform:scaleY(0)}.bgdeco::after{transform:scaleX(0)}
-/* 본문도 구역 뒤에 차례로 */
-body:not(.intro-on) .wrap{animation:wrapIn .8s ease-out 2.2s both}
-@keyframes wrapIn{from{opacity:0;transform:translateY(1.2rem)}to{opacity:1;transform:none}}
+.z1{--zd:.35s}.z2{--zd:.6s}.z3{--zd:.9s}.z4{--zd:1.2s}
+body:not(.intro-on) .zq{animation:sideIn 1.8s ease-out var(--zd) forwards}
+body:not(.intro-on) .zq::before{animation:dpulse 9s ease-in-out calc(var(--zd) + 1.8s) infinite alternate}
+.zq::after{display:none}
+.zq .sw{position:absolute;left:var(--gx);top:var(--gy);width:9rem;height:9rem;margin:-4.5rem 0 0 -4.5rem;border-radius:50%;border:.3rem solid var(--c);box-shadow:0 0 3rem var(--c),inset 0 0 3rem var(--c);opacity:0}
+body:not(.intro-on) .zq .sw{animation:wv 1.7s cubic-bezier(.15,.7,.3,1) calc(var(--zd) + .15s) forwards}
+.bgdeco::before,.bgdeco::after{transform:none;opacity:0;filter:drop-shadow(0 0 .6rem #fff) drop-shadow(0 0 1.4rem rgba(120,170,255,.9))}
+body:not(.intro-on) .bgdeco::before{animation:seamIn 2.6s steps(1,end) .5s forwards}
+body:not(.intro-on) .bgdeco::after{animation:seamIn 2.6s steps(1,end) .8s forwards}
+.bgsp{position:absolute;inset:0;z-index:1}
+.bgsp i{position:absolute;width:.22rem;height:.22rem;border-radius:50%;background:#fff;box-shadow:0 0 .65rem .2rem var(--sc,#fff);opacity:0;animation:tw var(--d) ease-in-out var(--l) infinite}
 </style>
 </head>
 <body class="booting intro-on">
@@ -1697,6 +1689,15 @@ render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 
+
+(function(){
+  var h=document.querySelector('.bgdeco'); if(!h) return;
+  var sp=document.createElement('div'); sp.className='bgsp'; h.appendChild(sp);
+  var cs=['#8fb8ff','#c2b0ff','#6ff0f0','#e6dcff','#fff'];
+  for(var i=0;i<34;i++){var e=document.createElement('i');
+    e.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;--d:'+(3+Math.random()*4)+'s;--l:'+(Math.random()*6)+'s;--sc:'+cs[i%cs.length];
+    sp.appendChild(e);}
+})();
 </script>
 </body>
 </html>
