@@ -989,23 +989,9 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
       <div class="isub">2028학년도 수능 인강 커리</div>
       <h1 class="ititle">메가맥 : 인강 관리</h1>
       <button class="start" id="start"><span>시작하기</span></button>
-      <div class="howtip"><span>👀 사용방법 안 읽으면 합격 확률도 길을 잃어요!</span><b>꼭 읽어주세요</b><i></i></div>
-      <button class="howto" id="howto">📖 사용방법 보기</button>
     </div>
   </div>
 </section>
-
-<dialog id="how"><div class="dlg">
-  <h2>📖 사용방법</h2>
-  <ol>
-    <li>위쪽 탭에서 과목을 골라요.</li>
-    <li>강좌마다 <b>시작 전 · 진행 중 · 완료 · 보류</b>를 눌러 상태를 바꿔요.</li>
-    <li>슬라이더나 ＋/－ 버튼으로 진도(%)를 기록하고, 필요하면 메모를 적어요.</li>
-    <li>＋ 강좌 담기로 과목 → 선생님 순서로 골라요. 🧾 선택 현황에서 지금까지 고른 강좌를, 🗓 1년 플랜에서 시기별 추천 일정을 볼 수 있어요. ↺ 초기화로 전부 비울 수 있어요.</li>
-  </ol>
-  <div class="note">※ 사용방법은 임시 문구예요. 나중에 바꿀 예정이에요.</div>
-  <button class="btn" onclick="document.getElementById('how').close()" style="padding:10px;border-radius:12px;cursor:pointer">닫기</button>
-</div></dialog>
 
 <div class="wrap">
   <div class="left">
@@ -2054,7 +2040,6 @@ render();
     setTimeout(()=>{ intro.style.display='none'; },800);
     if(!state.courses.length) setTimeout(openFlow,350);
   };
-  document.getElementById('howto').onclick=()=>document.getElementById('how').showModal();
 })();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
