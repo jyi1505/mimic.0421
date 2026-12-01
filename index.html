@@ -945,6 +945,23 @@ body.intro-on,body.booting{background:#050a1c!important}
 .txf{background:radial-gradient(70vmax 60vmax at 50% 40%,#1a3fb8,#07164f 70%)}
 .txf.txo{opacity:0}
 #intro.zoomout{transition:transform .8s cubic-bezier(.4,0,.2,1)!important;transform:scale(1.12)!important}
+/* 선생님 추천 */
+.lvc{margin:-.2em 0 1.1em;align-items:center}
+.lvl{font-size:.85em;font-weight:800;color:#ffe27a;margin-right:.2em}
+.fchip.lv{padding:.4em 1em;font-size:.92em;border-color:rgba(255,226,122,.55)}
+.fchip.lv.on{background:#ffe27a;color:#3a2a00;border-color:#ffe27a}
+.fit.tc .fin{min-height:15.5em!important}
+.fit.tc .trc{display:block;margin-top:.55em;padding:.45em .65em;border-radius:.7em;background:#eef3ff;color:#25348a;font-size:.78em;line-height:1.4;font-weight:600}
+.fit.tc .trc b{display:block;color:#3d56d6;font-size:.92em;margin-bottom:.1em}
+.fit.tc .rtag{position:absolute;top:.7em;right:.8em;font-style:normal;font-size:.72em;font-weight:800;background:#ffd34d;color:#3a2a00;border-radius:99px;padding:.15em .7em}
+.fit.tc.rec .fin{box-shadow:0 0 0 3px #ffd34d,0 .8em 1.8em rgba(255,200,60,.35)}
+.fit.tc.dim .fin{opacity:.38!important;filter:saturate(.6)}
+.fit.tc .tsite{align-self:flex-start}
+.fit.tc .tflow,.fit.tc .tcnt{align-self:stretch}
+.recbox{margin:.9em 1.3em 0;padding:.8em 1em;border-radius:1em;background:rgba(255,226,122,.12);border:1px solid rgba(255,226,122,.45);display:grid;gap:.6em;font-size:.95em;line-height:1.45}
+.recbox b{color:#ffe27a;font-size:.92em}
+.recbox p{margin:.15em 0 0;color:#fff}
+.recbox small{opacity:.7;font-size:.8em}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -1903,10 +1920,75 @@ const FLOW_SITES = ['mega','mimac']; // 강좌 선택에 쓰는 사이트
     }
   }
 })();
+/* 선생님 추천 정보 — 공개 후기·소개 글을 바탕으로 정리한 참고용 요약 (t=특징, f=이런 학생에게, lv=추천 상황) */
+const TREC = {
+ /* 국어 · 메가스터디 */
+ '강민철':{t:'기출을 체계적으로 분석해 원리를 잡아주는 커리. 소설(산문 문학) 설명 호평, 독서는 아쉽다는 의견도 있어요.',f:'기출 분석으로 기본기를 세우고 싶은 학생 · 문학(특히 소설)이 약한 학생',lv:['기초','중위']},
+ '김동욱':{t:'요령보다 기본 독해와 지문에 접근하는 태도를 길러주는 스타일.',f:'비문학을 어떻게 읽어야 할지 감이 안 오는 학생 · 독해 기본기를 다지고 싶은 학생',lv:['입문','기초']},
+ '박석준':{t:'수능 국어를 하나의 풀이 원리로 묶어 설명하는 씽크(SYNC & THINK) 커리, 기출 단계가 세분화돼 있어요.',f:'풀이 기준·원칙을 세워 흔들림 없이 풀고 싶은 학생',lv:['중위','상위']},
+ '이원준':{t:'독서의 선지 판단·정보 처리에 강하다는 평가. 사고 과정을 구조화해 보여주는 스타일이에요.',f:'독서에서 선지 고르기가 늘 헷갈리는 중상위권 · 사고력형 설명이 맞는 학생',lv:['중위','상위']},
+ /* 국어 · 대성마이맥 */
+ '김승리':{t:'평가원 출제 원리를 따라가는 체계적인 커리. 현장 수강생이 많은 대성 국어 대표 강사예요.',f:'평가원 출제 기준에 맞춰 체계적으로 가고 싶은 학생(등급 무관)',lv:['기초','중위','상위']},
+ '유대종':{t:'세세한 부분까지 꼼꼼히 짚어주는 설명. 문학 개념어 강좌가 후기에서 자주 추천돼요.',f:'꼼꼼한 설명이 편한 학생 · 문학 개념어와 선지 판단을 정리하고 싶은 학생',lv:['기초','중위']},
+ '김젬마':{t:'반복되는 유형과 사고 패턴을 구조화하고, 지문을 판단하는 기준을 만드는 데 집중해요.',f:'국어 입문·노베이스 · 지문 판단 기준이 없어 흔들리는 학생',lv:['입문','기초']},
+ '정석민':{t:'글을 읽고 추론하는 방법을, 독서를 잘하는 사람의 사고 과정으로 명시적으로 보여줘요.',f:'독서를 "왜 그렇게 읽는지" 이해하며 따라가고 싶은 학생',lv:['기초','중위']},
+ /* 영어 */
+ '김지영':{t:'평가원 영어에 맞춘 독해. 문장 사이 관계를 이어 지문을 읽는 법을 가르쳐요.',f:'지문을 읽는 흐름부터 다시 잡고 싶은 학생 · 기초부터 실전까지 한 선생님으로 가고 싶은 학생',lv:['입문','기초','중위']},
+ '또선생':{t:'목표 점수까지 끌어올리는 점수 중심 커리.',f:'목표 등급이 뚜렷하고 점수 올리는 데 집중하고 싶은 학생',lv:['중위']},
+ '김기철':{t:'문법·해석 기초부터 차근차근. 영어 노베이스에게 좋다는 후기가 많아요.',f:'중학 영문법이 흐릿한 노베이스 · 해석부터 막히는 학생',lv:['입문','기초']},
+ '김기훈':{t:'끊어 읽기 중심의 전통적인 구문 학습 스타일로 영어의 본질을 다져요.',f:'문장을 끊어 읽으며 해석 습관을 바로잡고 싶은 학생',lv:['기초']},
+ '오렌지':{t:'실전에 강한 영어를 내세우는 문제 풀이 중심 스타일.',f:'기본 독해는 되고 실전 문제 풀이를 빠르게 훈련하고 싶은 학생',lv:['중위','실전']},
+ '이명학':{t:'해석·구문 방법론이 탄탄한 REAL 공감영어. 구문 독해 강좌 후기가 많아요.',f:'해석 기준을 세우고 싶은 중위권 · 구문 독해를 체계적으로 하고 싶은 학생',lv:['기초','중위']},
+ '션티':{t:'가장 단순한 방식으로 영어를 설명하는 스타일. 구문부터 독해까지 풀커리로 따라가는 학생이 많아요.',f:'한 선생님 풀커리를 쭉 따라가고 싶은 학생 · 복잡한 설명이 부담스러운 학생',lv:['입문','기초','중위']},
+ '이영수':{t:'구문을 20개 핵심으로 정리하는 식의 압축형 강의. 노베이스에게 좋다는 후기가 있어요.',f:'영어 노베이스 · 구문을 짧은 시간에 정리하고 싶은 학생',lv:['입문','기초']},
+ '하지웅':{t:'등급별·약점별로 필요한 부분을 골라 듣게 설계한 커리.',f:'내 약점이 분명해서 필요한 강의만 골라 듣고 싶은 학생',lv:['기초','중위']},
+ '고연승':{t:'해석부터 정답 근거까지 "읽는 기준"을 세워주는 스타일.',f:'읽은 내용이 머리에서 튕겨 나가는 학생 · 정답 근거를 찾는 기준이 필요한 학생',lv:['중위','상위']},
+ /* 수학 · 메가스터디 */
+ '현우진':{t:'스킬과 발상을 알려주는 스타일. 입문(NOBAE)부터 실모(킬링캠프)까지 커리가 촘촘해 풀커리로 많이 타요.',f:'한 선생님 풀커리를 타고 싶은 학생 · 수학 노베이스(NOBAE부터)~상위권 폭넓게',lv:['입문','기초','중위','상위']},
+ '김기현':{t:'문제를 자세하고 쉽게 풀어주고, 생각의 흐름을 따라가게 하는 기출 중심 커리(기출생각집).',f:'낮은 등급대에서 기출로 기본기를 쌓고 싶은 학생 · 풀이가 자세한 강의가 편한 학생',lv:['기초','중위']},
+ '김성은':{t:'수능 수학을 쉽게 가르치는 커리. 등급에 상관없이 들을 수 있다고 소개하는 강좌가 많아요.',f:'개념 이해를 쉽게 하고 싶은 중위권 · 쉽게 설명하는 강의가 편한 학생',lv:['입문','기초','중위']},
+ '양승진':{t:'문제를 읽는 태도와 습관을 바로잡아 주는 코드 시리즈. 기출로 접근법을 가르쳐요.',f:'문제 접근 습관을 고치고 싶은 학생 · 기출을 방법론으로 정리하고 싶은 학생',lv:['중위','상위']},
+ '엄소연':{t:'밀도 높은 설명과 개념 정리 중심. 중상위권에게 안정적이라는 평가가 있어요.',f:'개념을 탄탄히 정리하고 싶은 중상위권',lv:['기초','중위']},
+ /* 수학 · 대성마이맥 */
+ '이미지':{t:'이해 위주의 직관적이고 친근한 설명. 수학이 두려운 학생에게 추천되는 강사예요.',f:'수포자·노베이스 · 기초부터 차근차근 다시 시작하는 학생',lv:['입문','기초']},
+ '김범준':{t:'개념 구조를 먼저 이해시키고 풀이의 필연성을 보여줘요. 기출 풀이가 풍부하다는 후기가 있어요.',f:'개념은 있는데 실전 적용이 어려운 학생 · 풀이가 왜 그렇게 되는지 알고 싶은 학생',lv:['중위','상위']},
+ '한석원':{t:'정석적인 풀이를 중시하는 스타일. 4점 문항 훈련(4의 규칙)이 유명해요.',f:'정석 풀이로 탄탄하게 가고 싶은 중상위권',lv:['중위','상위']},
+ '정병호':{t:'개념부터 기출·N제·실모까지 풀커리가 갖춰져 있고 강의는 무난하다는 후기가 많아요.',f:'무난한 강의로 개념부터 풀커리를 타고 싶은 학생',lv:['기초','중위']},
+ '정상모':{t:'"쉽게 정상으로". 올인원 개념부터 실전개념·기출·N제·모의고사까지 현장 강의 단계로 이어져요.',f:'기본기부터 실전까지 단계별로 따라가고 싶은 학생',lv:['기초','중위']},
+ '차영진':{t:'풀이의 필연을 강조. 대수·미적분Ⅰ·확률과 통계를 과목별로 나눠 들을 수 있는 커리예요.',f:'과목별로 따로 보강하고 싶은 학생 · 풀이 근거를 따지며 푸는 학생',lv:['중위','상위']},
+ '손승연':{t:'발상을 넓히는 문제 접근을 내세우는 스타일.',f:'기본 개념 후 발상형 문제 대비를 하고 싶은 중상위권',lv:['중위','상위']},
+ '배성민':{t:'실전·모의고사 감각(드리블, 하프타임)에 강한 스타일. 대성 수학 온라인 상위권 강사예요.',f:'실전 감각과 시간 배분을 키우고 싶은 중상위권',lv:['중위','상위','실전']},
+ /* 통합과학 */
+ '장풍':{t:'하이텐션 설명과 암기·키워드 정리에 강해요. 물리 파트가 어렵다는 후기는 다른 선생님으로 보완하기도 해요.',f:'통합과학을 처음 시작하는 학생 · 분위기 있게 암기하며 가고 싶은 학생',lv:['입문','기초']},
+ '배기범':{t:'차분한 목소리로 꼼꼼히 개념을 설명하고, 물리 이해에 특화됐다는 평가가 있어요.',f:'물리 파트 개념 이해가 어려운 학생 · 차분한 설명이 편한 학생',lv:['기초','중위']},
+ 'J&B (정훈구·백호)':{t:'화학(정훈구)과 생명(백호) 전문가 콤비. 백호의 꼼꼼한 개념 설명, 정훈구의 열정적 강의가 호평이에요.',f:'화학·생명 파트를 깊이 있게 다지고 싶은 학생',lv:['기초','중위','상위']},
+ '고석용':{t:'중화반응·양적관계 해설이 좋다는 후기. 화학 베테랑의 통합과학.',f:'화학(양적관계) 파트를 확실히 잡고 싶은 학생',lv:['기초','중위']},
+ '홍준용':{t:'통합의 시대를 설계한다는 컨셉의 대성 통합과학 커리.',f:'통합과학 개념부터 한 번에 정리하고 싶은 학생',lv:['기초','중위']},
+ '이훈식':{t:'통합과학을 감각 있게 정리하는 커리(식\'s sense).',f:'과학 개념을 자기 감각으로 정리하고 싶은 학생',lv:['기초','중위']},
+ '방인혁':{t:'물리 전문 선생님의 통합과학. 큰 흐름(Big Bang)에서 출발해 설명해요.',f:'물리 파트가 약한 학생 · 큰 흐름으로 이해하고 싶은 학생',lv:['기초','중위']},
+ '정성태':{t:'읽는 방법이 실력이 되는 READ : ABILITY 커리. (※ 이름 확인이 필요한 항목)',f:'지문형 문항 읽기가 약한 학생',lv:['기초']},
+ '정석준':{t:'기초부터 고난도, 실전까지 한 흐름으로 가는 커리.',f:'기초부터 실전까지 한 선생님으로 끝내고 싶은 학생',lv:['기초','중위','상위']},
+ /* 통합사회 */
+ '윤성훈':{t:'깔끔한 개념 정리와 도표·통계 풀이 스킬이 강점. 마지막 실전 모의고사가 좋다는 후기가 있어요.',f:'도표·통계 문항이 약한 학생 · 개념을 깔끔하게 정리하고 싶은 학생',lv:['기초','중위','상위']},
+ '어준규&이기상':{t:'더 정확히, 더 빠르게를 내세우는 투 강사 커리.',f:'통합사회를 짧은 시간에 효율적으로 끝내고 싶은 학생',lv:['기초','중위']},
+ '김종익':{t:'잘 통하는(Well-made) 통합사회를 내세우는 생활과 윤리 출신 강사.',f:'윤리 파트를 탄탄히 하고 싶은 학생',lv:['기초','중위']},
+ '이다지':{t:'역사의 큰 흐름과 뼈대를 중심으로 설명하고 집중도가 높다는 후기가 많아요. 6강의 기적 같은 단기 커리도 있어요.',f:'외우기보다 흐름으로 이해하며 가고 싶은 학생 · 짧은 시간에 한국사를 끝내고 싶은 학생',lv:['입문','기초','중위']},
+ '임정환':{t:'밝은 분위기. 학자들의 입장에서 선지가 어떻게 나오는지 논리로 풀어주는 스타일이에요.',f:'암기보다 논리로 이해하고 싶은 학생 · 즐겁게 수업 듣고 싶은 학생',lv:['기초','중위']},
+ '최여름':{t:'수능 통합사회를 개념부터 문제까지 한 선생님으로 이어가는 커리.',f:'한 선생님으로 통합사회를 끝내고 싶은 학생',lv:['기초','중위']},
+ '최성주':{t:'통합사회 개념 정리와 문제 풀이를 이어주는 커리.',f:'기초부터 시작하는 학생',lv:['입문','기초']},
+ '안현준':{t:'통합사회·한국사 모두 강의하는 선생님. 맛집·반전이라는 컨셉으로 흥미를 끌어요.',f:'재미있게 시작하고 싶은 학생 · 통사와 한국사를 같은 선생님으로 묶고 싶은 학생',lv:['입문','기초']},
+ '혁명':{t:'통합사회 혁명을 내세우는 커리.',f:'개념부터 차근차근 시작하는 학생',lv:['기초']},
+ '손고운':{t:'TRINITY MAKES INFINITY 컨셉. 메가스터디 통합사회 라인업에서도 이름이 보이는 선생님.',f:'통합사회 개념을 구조적으로 정리하고 싶은 학생',lv:['기초','중위']},
+ /* 한국사 */
+ '김종웅':{t:'스토리텔링식 설명으로 사건의 인과관계를 이해하기 쉽고, 7년 교직 경력으로 어려워하는 부분을 잘 짚어요. 3시간·84분 같은 직전 대비 강좌도 있어요.',f:'한국사가 처음이거나 딱딱해서 힘든 학생 · 재미있게 이해하며 가고 싶은 학생',lv:['입문','기초']},
+ '권용기':{t:'이해보다 효율적으로 암기하는 방법을 알려주는 스타일. 직전에 정리하는 컴팩트 강좌 후기가 있어요.',f:'시간이 부족해 효율적으로 암기하고 싶은 학생 · 수능 직전 정리가 필요한 학생',lv:['기초','중위']},
+ '연미정':{t:'"한국사, 이걸로 된다고?" — 짧고 핵심만 담은 커리를 내세워요.',f:'최소 시간으로 한국사를 끝내고 싶은 학생',lv:['입문','기초']}
+};
+const TLV = [['입문','처음·노베이스'],['기초','기본기 보완'],['중위','중위권 도약'],['상위','상위권·고득점'],['실전','실전·모의 훈련']];
 const SUBJ_ORDER = ['국어','영어','수학','통과','통사','한국사'];
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl = s => (SUBJ[s]||[s])[0];
-const F = {step:1, subject:null, filter:'all', t:null, added:0, busy:false};
+const F = {step:1, subject:null, filter:'all', lv:null, t:null, added:0, busy:false};
 const STAGE_ORDER=['개념','실전개념','기출','N제','실모','파이널','기타'];
 const STAGE_HINT={'개념':'기초부터 원리 잡기','실전개념':'개념을 문제에 적용','기출':'기출 분석','N제':'문제 풀이 훈련','실모':'실전 모의고사','파이널':'마무리 총정리','기타':'특강·기타'};
 
@@ -1950,6 +2032,7 @@ function fRender(){
     $('fKick').textContent='STEP 2'; $('fTitle').textContent='선생님 선택'; $('fSub').textContent=`${sl(F.subject)} · 선생님을 누르면 커리큘럼이 열려요`;
     const sites=F.filter==='all'?FLOW_SITES:[F.filter];
     let h2=`<div class="fchips">`+['all',...FLOW_SITES].map(k=>`<button class="fchip${F.filter===k?' on':''}" data-f="${k}" style="--c:${k==='all'?'#fff':SITES[k].f1}">${k==='all'?'전체':SITES[k].n}</button>`).join('')+`</div>`;
+    h2+=`<div class="fchips lvc"><span class="lvl">내 상황</span>`+TLV.map(([k,n])=>`<button class="fchip lv${F.lv===k?' on':''}" data-lv="${k}">${n}</button>`).join('')+`</div>`;
     let idx=0, total=0;
     sites.forEach(site=>{
       const list=teachersOf(site,F.subject), t=SITES[site]; if(!list.length) return;
@@ -1957,13 +2040,14 @@ function fRender(){
       list.forEach((tc,i)=>{
         const cs=tc[1]||[], have=haveCount(x=>x.site===site&&x.subject===F.subject&&x.teacher===tc[0]);
         const st=STAGE_ORDER.filter(g=>cs.some(c=>c[0]===g)).slice(0,5).join(' › ');
-        h2+=`<button class="fit tc${have?' have':''}" data-s="${site}" data-i="${i}" style="${floatStyle(idx++,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}<i class="tsite">${t.n}</i><b class="fnm">${esc(tc[0])}</b><small>${esc(tc[2]||'')}</small><span class="tflow">${esc(st)}</span><span class="tcnt">강좌 ${cs.length}개</span></span></button>`;
+        const R=TREC[tc[0]], match=!!(F.lv&&R&&R.lv.includes(F.lv)), dim=!!(F.lv&&!match);
+        h2+=`<button class="fit tc${have?' have':''}${match?' rec':''}${dim?' dim':''}" data-s="${site}" data-i="${i}" style="${floatStyle(idx++,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}${match?'<em class="rtag">👍 추천</em>':''}<i class="tsite">${t.n}</i><b class="fnm">${esc(tc[0])}</b><small>${esc(tc[2]||'')}</small><span class="tflow">${esc(st)}</span><span class="tcnt">강좌 ${cs.length}개</span>${R?`<span class="trc"><b>이런 학생에게</b> ${esc(R.f)}</span>`:''}</span></button>`;
         total++;
       });
       h2+=`</div>`;
     });
     h2+=`<div class="fgrid"><button class="fit tc add" data-s="add" data-i="add" style="${floatStyle(idx,'#fff')}"><span class="fin"><b class="fnm">＋ 직접 추가</b><small>목록에 없는 선생님·강좌</small></span></button></div>`;
-    h2+=`<div class="fnote">${total?'2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요.':'등록된 선생님이 없어요. 직접 추가를 써 주세요.'}</div>`;
+    h2+=`<div class="fnote">${total?'2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요. 추천 문구는 공개 후기·소개 글을 정리한 참고용이니, 샘플 강의를 꼭 들어보고 고르세요.':'등록된 선생님이 없어요. 직접 추가를 써 주세요.'}</div>`;
     b.innerHTML=`<div class="fwide">${h2}</div>`;
   }
   $('fBack').style.visibility='visible';
@@ -1971,7 +2055,7 @@ function fRender(){
 function fGo(step){ F.step=step; fRender(); }
 
 function openFlow(subj){
-  F.step=1; F.subject=null; F.filter='all'; F.t=null; F.added=0; F.busy=false;
+  F.step=1; F.subject=null; F.filter='all'; F.lv=null; F.t=null; F.added=0; F.busy=false;
   setTheme(null); updDone(); fRender();
   $('flow').classList.add('on'); document.body.style.overflow='hidden';
   if(typeof subj==='string' && SUBJ[subj]){ F.subject=subj; F.filter='all'; fGo(2); }
@@ -2013,6 +2097,7 @@ function openSheet(site,idx){
       return `<div class="cc"><div class="cn">${esc(c[1])}${c[2]?`<small>${esc(c[2])}</small>`:''}</div><button data-add="${esc(c[0])}|${esc(c[1])}|${esc(c[2]||'')}" ${done?'disabled':''}>${done?'담음 ✓':'담기'}</button></div>`;
     }).join('')+`</section>`).join('');
     sh.innerHTML=`<div class="shh"><img class="shl" src="${t.img}" alt="${t.n}"><div class="shi"><h3>${esc(tc[0])}</h3><p class="tn">${esc(sl(F.subject))} · ${esc(tc[2]||'2028 수능 · 22개정')}</p></div><span class="shc">강좌 ${cs.length}개</span><button class="shx" data-close="1" aria-label="닫기">✕</button></div>
+      ${TREC[tc[0]]?`<div class="recbox"><div><b>👍 이런 학생에게 추천</b><p>${esc(TREC[tc[0]].f)}</p></div><div><b>🔎 특징</b><p>${esc(TREC[tc[0]].t)}</p></div><small>공개 후기·소개 글을 정리한 참고용이에요. 샘플 강의를 꼭 들어보세요.</small></div>`:''}
       <div class="road">${road||'<p class="mnote">확인된 강좌가 없어요. 아래에서 직접 입력해 담아요.</p>'}</div>
       <div class="shf"><label>강좌명 직접 입력<input id="mN" placeholder="${esc(tc[0])} 강좌명" autocomplete="off"></label><label>단계<select id="mG">${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label><button class="mgo" data-manual="1">담기</button>${t.url?`<a class="slink" href="${t.url}" target="_blank" rel="noopener">${esc(t.n)} ↗</a>`:''}</div>`;
   }
@@ -2021,6 +2106,7 @@ function openSheet(site,idx){
 function closeSheet(){ $('fSheet').classList.remove('on'); setTheme(null); }
 
 $('fBody').addEventListener('click',e=>{
+  const lv=e.target.closest('.fchip.lv'); if(lv){ F.lv=(F.lv===lv.dataset.lv)?null:lv.dataset.lv; fRender(); return; }
   const c=e.target.closest('.fchip'); if(c){ F.filter=c.dataset.f; fRender(); return; }
   const b=e.target.closest('.fit'); if(!b||F.busy) return;
   if(F.step===1){ F.subject=b.dataset.v; F.filter='all'; fGo(2); }
