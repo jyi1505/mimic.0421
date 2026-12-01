@@ -1226,6 +1226,21 @@ body.intro-on,body.booting{background:#050a1c!important}
 .mcd.sel{border-color:#14226b;box-shadow:0 0 0 2px #14226b}
 .mcd.today{box-shadow:none}.mcd.today.sel{box-shadow:0 0 0 2px #14226b}
 .mcl i{width:10px;height:10px;border-radius:50%;margin-right:5px;box-shadow:none}
+
+/* ---- v48: 월간 블롭 · 드래그 ---- */
+.mbl{position:relative;display:block;width:44px;height:44px;flex:none}
+.mbl u{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;transform:translate(var(--x),var(--y));border-radius:50%;background:var(--c);opacity:.8;text-decoration:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.mbl.n1 u{width:28px;height:28px;margin:-14px 0 0 -14px}
+.mbl .ck{position:absolute;inset:0;height:auto!important;background:none!important;border-radius:0!important;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.mnm{font-style:normal;font-size:10.5px;font-weight:800;color:#5a6690;line-height:1.15;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.mcd{min-height:92px!important;gap:2px!important}
+.mcd.full{background:#fff!important;border-color:#e6ebf8!important}
+.mcd.today{border-color:#e24a6b!important}
+.mbn{z-index:0!important;border-left:2px dashed rgba(226,74,107,.55)!important}
+.mbg{position:relative;z-index:1}
+.pcel{touch-action:none;-webkit-user-select:none;user-select:none}
+.ppg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (max-width:640px){.mcd{min-height:78px!important}.mbl{width:36px;height:36px}.mbl u{width:20px;height:20px;margin:-10px 0 0 -10px}.mbl.n1 u{width:24px;height:24px;margin:-12px 0 0 -12px}.mnm{font-size:9px}}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -2525,8 +2540,10 @@ function renderMonth(){
     const k=ym+'-'+pad2(dn), Dy=peekDay(k), T=Dy.tasks, d2=T.filter(x=>x.done).length;
     totT+=T.length; totD+=d2; if(T.length) active++;
     const full=T.length&&d2===T.length, wd=(first.getDay()+dn-1)%7;
-    const dots=T.slice(0,8).map(x=>`<u class="${x.done?'d':''}" style="--c:${x.sj?sjc(x.sj):'#aab3d0'}"></u>`).join('')+(T.length>8?`<small>+${T.length-8}</small>`:'');
-    cells+=`<button class="mcd${k===today?' today':''}${k===sk?' sel':''}${full?' full':''}${wd===0?' su':wd===6?' sa':''}" data-cal="${k}"><b>${dn}</b><div class="mdt">${dots}</div></button>`;
+    const sset=new Set(); T.forEach(x=>sset.add(x.sj||'')); const tj0=Dy.tj; if(tj0&&tj0.length===144) for(let q=0;q<144;q++){ if(tj0[q]!=='.'){ const kk=SUBJ_ORDER[+tj0[q]]; if(kk) sset.add(kk); } }
+    const sj=SUBJ_ORDER.filter(z=>sset.has(z)); if(sset.has('')) sj.push('');
+    const nb=sj.length, blob=nb?`<span class="mbl n${Math.min(nb,6)}">`+sj.map((z,i)=>{ const a=nb===1?0:(i/nb*Math.PI*2-Math.PI/2); const r=nb===1?0:(nb===2?8:9); return `<u style="--c:${z?sjc(z):'#aab3d0'};--x:${(Math.cos(a)*r).toFixed(1)}px;--y:${(Math.sin(a)*r).toFixed(1)}px"></u>`; }).join('')+(full?'<i class="ck">✓</i>':'')+`</span><em class="mnm">${nb>3?nb+'과목':sj.filter(Boolean).map(z=>esc(sl(z))).join('·')}</em>`:'';
+    cells+=`<button class="mcd${k===today?' today':''}${k===sk?' sel':''}${full?' full':''}${wd===0?' su':wd===6?' sa':''}" data-cal="${k}"><b>${dn}</b>${blob}</button>`;
   }
   /* 선택한 날 */
   const sd=fromYmd(sk), ST=peekDay(sk).tasks;
@@ -2558,8 +2575,8 @@ function renderMonth(){
   $('main').innerHTML=`<div class="vmon">
     <section class="mcH"><div class="dpn"><button data-mm="-1" aria-label="이전 달">‹</button><div><b>${y}년 ${m+1}월</b><small>${ev}${totT?`할 일 ${totD}/${totT} 완료 · 공부한 날 ${active}일`:'아직 기록이 없어요'}</small></div><button data-mm="1" aria-label="다음 달">›</button></div></section>
     <section class="mcC"><div class="mcw">${WD.map((w,i)=>`<span class="${i===0?'su':i===6?'sa':''}">${w}</span>`).join('')}</div><div class="mcg">${cells}</div>
-      <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}<span class="mcl2">채워진 점 = 완료</span></div></section>
-    ${panelHtml}${barsHtml}
+      <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}<span class="mcl2">✓ = 그날 할 일 모두 완료</span></div></section>
+    ${barsHtml}${panelHtml}
     <section class="mcG"><h4>🎯 ${m+1}월 목표 <small>${G.length?`${gd}/${G.length}`:''}</small></h4>${gl}
       <form class="dpA" id="goalForm"><input id="goalIn" placeholder="${m+1}월 목표 추가" autocomplete="off" maxlength="80"><button>추가</button></form></section></div>`;
 }
@@ -2599,7 +2616,7 @@ function planCtl(){
     let b;
     if(b=t.closest('[data-pj]')){ ui.pj=b.dataset.pj; M.querySelectorAll('[data-pj]').forEach(x=>x.classList.toggle('on',x===b)); return; }
     if(b=t.closest('[data-tm]')){ ui.tm=b.dataset.tm; M.querySelectorAll('[data-tm]').forEach(x=>x.classList.toggle('on',x===b)); return; }
-    if(b=t.closest('[data-tc],[data-th]')){
+    if(b=t.closest('[data-th]')){
       const Dd=editDay(ui.day); const g=((Dd.tg&&Dd.tg.length===144)?Dd.tg:'0'.repeat(144)).split(''); const bit=ui.tm==='a'?2:1;
       let idx=[]; if(b.dataset.tc!==undefined) idx=[+b.dataset.tc]; else { const r=+b.dataset.th; idx=[0,1,2,3,4,5].map(c=>r*6+c); }
       const allOn=idx.every(i=>(+g[i])&bit);
@@ -2648,6 +2665,41 @@ function planCtl(){
     if(e.target.id==='goalForm'){ const i=$('goalIn'), v=i.value.trim(); if(!v) return; const ym=ui.mon.y+'-'+pad2(ui.mon.m+1); (P().goals[ym]=P().goals[ym]||[]).push({id:tid(),t:v,done:false}); rerender(); const n=$('goalIn'); if(n) n.focus(); }
   });
   M.addEventListener('input',e=>{ if(e.target.id==='dpMemo'){ editDay(ui.day).memo=e.target.value; save(); } });
+})();
+
+
+/* ----- 시간표 손가락 드래그 칠하기 ----- */
+(function(){
+  const M=$('main'); let st=null;
+  const cellAt=(x,y)=>{ const e=document.elementFromPoint(x,y); return e&&e.closest?e.closest('[data-tc]'):null; };
+  function apply(el){
+    const i=+el.dataset.tc; if(st.seen.has(i)) return; st.seen.add(i);
+    const bit=st.bit, g=st.g, gj=st.gj; let v=+g[i];
+    if(st.erase){ v&=~bit; g[i]=String(v); if(v===0) gj[i]='.'; }
+    else { v|=bit; g[i]=String(v); gj[i]=st.pj; }
+    el.className='pcel c'+v; el.style.setProperty('--c',gj[i]!=='.'?sjc(SUBJ_ORDER[+gj[i]]):'#2456f5');
+  }
+  function sums(){
+    const D=st.D; D.tg=st.g.join(''); D.tj=st.gj.join('');
+    const sm=$('ppSum'); if(sm) sm.innerHTML=ppSumH(D.tg,D.tj);
+    const [pm,am]=ppTot(D.tg); const a1=$('ppPT'), a2=$('ppAT'); if(a1) a1.innerHTML=ppHM(pm); if(a2) a2.innerHTML=ppHM(am);
+  }
+  M.addEventListener('pointerdown',e=>{
+    const el=e.target.closest&&e.target.closest('[data-tc]'); if(!el||(e.pointerType==='mouse'&&e.button!==0)) return;
+    const D=editDay(ui.day), bit=ui.tm==='a'?2:1;
+    const g=((D.tg&&D.tg.length===144)?D.tg:'0'.repeat(144)).split(''), gj=((D.tj&&D.tj.length===144)?D.tj:'.'.repeat(144)).split('');
+    const erase=!!((+g[+el.dataset.tc])&bit);
+    st={D,g,gj,bit,erase,pj:String(Math.max(0,SUBJ_ORDER.indexOf(ui.pj))),seen:new Set(),id:e.pointerId};
+    apply(el); sums(); e.preventDefault();
+  });
+  M.addEventListener('pointermove',e=>{
+    if(!st||e.pointerId!==st.id) return;
+    const pts=(e.getCoalescedEvents?e.getCoalescedEvents():[]); const list=pts.length?pts:[e];
+    let ch=false; list.forEach(pt=>{ const el=cellAt(pt.clientX,pt.clientY); if(el&&!st.seen.has(+el.dataset.tc)){ apply(el); ch=true; } });
+    if(ch) sums(); e.preventDefault();
+  });
+  const end=e=>{ if(!st) return; sums(); save(); st=null; };
+  M.addEventListener('pointerup',end); M.addEventListener('pointercancel',end);
 })();
 
 try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
@@ -2715,7 +2767,7 @@ document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>setView(b.da
 document.body.dataset.view='list';
 $('main').addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){ openFlow(g.dataset.go); return; }
-  const v=e.target.closest('[data-view]'); if(v){ setView(v.dataset.view); }
+  const v=e.target.closest('[data-view]'); if(v&&v!==document.body&&v.id!=='main'){ setView(v.dataset.view); }
 });
 const stageOf = c => PLAN_STAGES.includes(c.area) ? c.area : (PLAN_STAGES.includes(c.type) ? c.type : null);
 const siteCol = c => (SITES[c.site]||{}).f1 || '#7a86a8';
