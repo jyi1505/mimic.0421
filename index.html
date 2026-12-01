@@ -660,6 +660,64 @@ body:not(.intro-on) .bgdeco .zq,.zones .zq{animation:zin .55s cubic-bezier(.2,.9
 body:not(.intro-on) .wrap{animation:wrapIn .7s ease-out 1.3s both}
 @media (prefers-color-scheme:light){.bgdeco{--zk:30%}}
 </style>
+<style id="deco7">
+/* ===== 강좌 고르기: 과목 → 선생님, 가로 화면 + 선생님별 커리큘럼 로드맵 ===== */
+.fbody{padding-left:3vw;padding-right:3vw}
+.fwide{width:min(1280px,100%);margin:0 auto;align-self:flex-start}
+.fchips{display:flex;gap:.6em;justify-content:center;flex-wrap:wrap;margin:0 0 1.1em}
+.fchip{border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.28);color:#fff;border-radius:99px;padding:.5em 1.3em;font-weight:700;font-size:1em;cursor:pointer}
+.fchip.on{background:#fff;color:#0a1130;border-color:#fff;box-shadow:0 0 1.2em var(--c)}
+.fsec{display:flex;align-items:center;gap:.8em;margin:1.2em 0 .7em;padding-left:.2em}
+.fsec img{height:2.6em;width:auto;filter:drop-shadow(0 0 .4em var(--c)) drop-shadow(0 0 .9em var(--c))}
+.fsec b{font-size:1.2em;font-weight:800;text-shadow:0 0 .8em var(--c)}
+.fsec span{font-size:.9em;opacity:.8;background:rgba(255,255,255,.14);border-radius:99px;padding:.1em .8em}
+.fgrid{display:grid;gap:clamp(10px,1.4vw,18px);grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr))}
+.fit.tc .fin{padding:1em 1.1em 1em}
+.fit.tc .tsite{display:inline-block;font-style:normal;font-size:.72em;font-weight:800;color:#fff;background:var(--c);border-radius:99px;padding:.1em .7em}
+.fit.tc .tflow{display:block;margin-top:.5em;font-size:.8em;font-weight:700;color:var(--c)}
+.fit.tc .tcnt{display:block;margin-top:.2em;font-size:.8em;color:#6b7390;font-weight:600}
+.fit.tc .ftag{top:auto;bottom:.8em;right:.9em}
+.fnote{text-align:center;font-size:.9em;opacity:.78;line-height:1.55;padding:1.2em .5em 0}
+/* 커리큘럼 시트: 선생님별 로드맵 */
+#fSheet{align-items:center}
+#fSheet .sh{width:min(1240px,96vw);max-height:90vh;border-radius:1.6em;padding:0;color:#fff;overflow:auto;
+  background:radial-gradient(70% 50% at 0% 0%,color-mix(in srgb,var(--f1) 55%,transparent),transparent 70%),linear-gradient(165deg,color-mix(in srgb,var(--f1) 22%,#0b1030),#080c26 62%);
+  border:1.5px solid color-mix(in srgb,var(--f1) 60%,transparent);box-shadow:0 0 3rem color-mix(in srgb,var(--f1) 45%,transparent),0 1.5rem 4rem rgba(0,0,0,.6)}
+.shh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:1em;padding:1em 1.3em;background:linear-gradient(180deg,color-mix(in srgb,var(--f1) 38%,#0a1030),color-mix(in srgb,var(--f1) 18%,#0a1030));border-bottom:1.5px solid color-mix(in srgb,var(--f1) 60%,transparent)}
+.shl{height:3.4em;width:auto;filter:drop-shadow(0 0 .5em #fff3) drop-shadow(0 0 1em var(--f1))}
+.shi{flex:1;min-width:0}
+#fSheet h3{margin:0;font-size:1.8em;letter-spacing:-.02em;color:#fff;display:block}
+#fSheet .tn{margin:.2em 0 0;color:rgba(255,255,255,.78);font-size:.95em}
+.shc{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:.25em 1em;font-weight:700;font-size:.95em;white-space:nowrap}
+.shx{border:1.5px solid rgba(255,255,255,.45);background:rgba(0,0,0,.3);color:#fff;border-radius:50%;width:2.6em;height:2.6em;font-size:1em;cursor:pointer}
+.road{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(14.5em,1fr);gap:1em;overflow-x:auto;padding:1.1em 1.3em 1.2em;align-items:start;scrollbar-width:thin}
+.col{display:grid;gap:.6em;position:relative}
+.col:not(:last-child)::after{content:"›";position:absolute;right:-.85em;top:.55em;color:rgba(255,255,255,.55);font-size:1.4em;font-weight:800}
+.ch{display:grid;grid-template-columns:auto 1fr;column-gap:.6em;align-items:center;padding:.55em .8em;border-radius:.9em;background:linear-gradient(135deg,var(--f1),color-mix(in srgb,var(--f1) 55%,#000));box-shadow:0 0 1.2em color-mix(in srgb,var(--f1) 55%,transparent)}
+.ch .cno{grid-row:1/3;font-family:"Black Han Sans",sans-serif;font-size:1.7em;line-height:1;opacity:.55}
+.ch b{font-size:1.1em;font-weight:800}
+.ch small{font-size:.78em;opacity:.85}
+.cc{display:flex;flex-direction:column;gap:.55em;padding:.8em .9em;border-radius:1em;background:rgba(255,255,255,.08);border:1.5px solid color-mix(in srgb,var(--f1) 45%,transparent);backdrop-filter:blur(4px)}
+.cc .cn{font-weight:800;line-height:1.35;color:#fff}
+.cc .cn small{display:block;margin-top:.3em;font-weight:500;font-size:.82em;color:rgba(255,255,255,.72);line-height:1.45}
+.cc button{align-self:flex-end;border:0;background:#fff;color:#0a1130;border-radius:.8em;padding:.5em 1.1em;font-weight:800;cursor:pointer;font-size:.92em}
+.cc button[disabled]{background:rgba(255,255,255,.18);color:rgba(255,255,255,.7)}
+.shf{display:flex;gap:.8em;align-items:flex-end;flex-wrap:wrap;padding:1em 1.3em 1.3em;border-top:1px solid rgba(255,255,255,.15)}
+.shf.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:1.2em}
+.shf label{display:grid;gap:.3em;font-size:.82em;color:rgba(255,255,255,.75);flex:1;min-width:10em}
+.shf input,.shf select{border:1.5px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;border-radius:.8em;padding:.65em .8em;font-size:1.05em;outline:none}
+.shf input:focus,.shf select:focus{border-color:#fff}
+.shf input::placeholder{color:rgba(255,255,255,.45)}
+.mgo{border:0;background:var(--f1);color:#fff;border-radius:.8em;padding:.75em 1.6em;font-weight:800;font-size:1em;cursor:pointer;box-shadow:0 0 1.2em color-mix(in srgb,var(--f1) 70%,transparent)}
+.slink{color:rgba(255,255,255,.75);font-size:.85em;text-decoration:underline;align-self:center}
+@media (max-aspect-ratio:1/1),(max-width:700px){
+  .road{grid-auto-flow:row;grid-auto-columns:auto}
+  .col:not(:last-child)::after{display:none}
+  .shf.add{grid-template-columns:1fr}
+  #fSheet h3{font-size:1.4em}
+  .shl{height:2.6em}
+}
+</style>
 </head>
 <body class="booting intro-on">
 <div id="boot" role="status" aria-label="로딩중"><span class="bln a"></span><span class="bln b"></span>
@@ -990,10 +1048,10 @@ const SUBJ = {
   '통사':['통합사회','통사 · 25문항 40분','#5f7fc4'],
   '한국사':['한국사','필수 · 20문항 30분','#3d6fd9']};
 const SITES = {
-  mega:{n:'메가스터디',img:'sites/wd-mega.png',f1:'#2f6bff',f2:'#07205f',url:'https://www.megastudy.net'},
-  mimac:{n:'대성마이맥',img:'sites/wd-mimac.png',f1:'#6c8cff',f2:'#0a1838',url:'https://www.mimacstudy.com'},
-  etoos:{n:'이투스',img:'sites/wd-etoos.png',f1:'#12b5c0',f2:'#05383e',url:'https://www.etoos.com'},
-  sidae:{n:'시대인재',img:'sites/wd-sidae.png',f1:'#8da2c8',f2:'#0d1424',url:''}};
+  mega:{n:'메가스터디',img:'sites/wd-mega.png',f1:'#2b62ff',f2:'#07205f',url:'https://www.megastudy.net'},
+  mimac:{n:'대성마이맥',img:'sites/wd-mimac.png',f1:'#e0486a',f2:'#3a0a1a',url:'https://www.mimacstudy.com'},
+  etoos:{n:'이투스',img:'sites/wd-etoos.png',f1:'#11b38a',f2:'#05382e',url:'https://www.etoos.com'},
+  sidae:{n:'시대인재',img:'sites/wd-sidae.png',f1:'#7f93c8',f2:'#0d1424',url:''}};
 /* 사이트 → 과목 → [강사, [[단계, 강좌명, 메모]], 메모]
    2026.12 기준 각 사이트 공지·기사에서 확인된 것만 담았어요. 강좌명이 없는 강사는 이름만 있어요. */
 const CAT = {
@@ -1558,7 +1616,9 @@ const FLOW_SITES = ['mega','mimac']; // 강좌 선택에 쓰는 사이트
 const SUBJ_ORDER = ['국어','영어','수학','통과','통사','한국사'];
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl = s => (SUBJ[s]||[s])[0];
-const F = {step:1, subject:null, stage:null, site:null, added:0, busy:false};
+const F = {step:1, subject:null, filter:'all', t:null, added:0, busy:false};
+const STAGE_ORDER=['개념','실전개념','기출','N제','실모','파이널','기타'];
+const STAGE_HINT={'개념':'기초부터 원리 잡기','실전개념':'개념을 문제에 적용','기출':'기출 분석','N제':'문제 풀이 훈련','실모':'실전 모의고사','파이널':'마무리 총정리','기타':'특강·기타'};
 
 (function(){ // 반짝이
   let s=''; for(let i=0;i<26;i++){ s+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(3+Math.random()*4).toFixed(1)}s;--l:-${(Math.random()*6).toFixed(1)}s"></i>`; }
@@ -1571,12 +1631,7 @@ function setTheme(site){
   const f=$('flow'), t=site?SITES[site]:{f1:'#4f86ff',f2:'#07164f'};
   f.style.setProperty('--f1',t.f1); f.style.setProperty('--f2',t.f2);
 }
-function teachersOf(site,subject){
-  const list=(CAT[site]&&CAT[site][subject])||[];
-  const st=F.stage;
-  const rank=t=>{ const cs=t[1]||[]; if(cs.some(c=>c[0]===st)) return 0; if(cs.length) return 1; return 2; };
-  return list.map((t,i)=>[t,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);
-}
+function teachersOf(site,subject){ return ((CAT[site]&&CAT[site][subject])||[]); }
 function hasCourse(site,subject,teacher,name,stage){
   return state.courses.some(c=>c.site===site&&c.subject===subject&&c.teacher===teacher&&c.name===name&&c.type===stage);
 }
@@ -1592,12 +1647,8 @@ function updDone(){
 
 function fRender(){
   const b=$('fBody'), s=F.step;
-  $('fDots').innerHTML=[1,2,3,4].map(n=>`<i class="${n===s?'on':''}"></i>`).join('');
-  const crumb=[];
-  if(F.subject&&s>1) crumb.push(sl(F.subject));
-  if(F.stage&&s>2) crumb.push(F.stage);
-  if(F.site&&s>3) crumb.push(SITES[F.site].n);
-  $('fCrumb').innerHTML=crumb.map(c=>`<span>${esc(c)}</span>`).join('');
+  $('fDots').innerHTML=[1,2].map(n=>`<i class="${n===s?'on':''}"></i>`).join('');
+  $('fCrumb').innerHTML=(F.subject&&s>1)?`<span>${esc(sl(F.subject))}</span>`:'';
   b.scrollTop=0;
   if(s===1){
     $('fKick').textContent='STEP 1'; $('fTitle').textContent='과목 선택'; $('fSub').textContent='2028학년도 수능 · 22개정';
@@ -1605,43 +1656,37 @@ function fRender(){
       const n=haveCount(c=>c.subject===k), v=SUBJ[k];
       return `<button class="fit" data-v="${k}" style="${floatStyle(i,v[2])}"><span class="fin">${n?`<em class="ftag">${n}개 담음</em>`:''}<b class="fnm">${v[0]}</b><small>${esc(v[1])}</small></span></button>`;
     }).join('')+`</div>`;
-  } else if(s===2){
-    $('fKick').textContent='STEP 2'; $('fTitle').textContent='단계 선택'; $('fSub').textContent=sl(F.subject)+' 강좌를 어느 단계로 고를까요?';
-    const c=SUBJ[F.subject][2];
-    b.innerHTML=`<div class="fg s2">`+STAGES.map((g,i)=>{
-      const n=haveCount(x=>x.subject===F.subject&&x.type===g[0]);
-      return `<button class="fit" data-v="${g[0]}" style="${floatStyle(i,c)}"><span class="fin">${n?`<em class="ftag">${n}개 담음</em>`:''}<b class="fnm">${g[0]}</b><small>${g[1]}</small><span class="fno">${String(i+1).padStart(2,'0')}</span></span></button>`;
-    }).join('')+`</div>`;
-  } else if(s===3){
-    $('fKick').textContent='STEP 3'; $('fTitle').textContent='인강 사이트 선택'; $('fSub').textContent=`${sl(F.subject)} · ${F.stage}`;
-    b.innerHTML=`<div class="fg s3">`+FLOW_SITES.map((k,i)=>{
-      const n=((CAT[k]||{})[F.subject]||[]).length, t=SITES[k];
-      return `<button class="fit site" data-v="${k}" style="${floatStyle(i,t.f1)}"><span class="fin"><img src="${t.img}" alt="${t.n}"><span class="scnt${n?'':' none'}">${n?`${sl(F.subject)} 선생님 ${n}명`:'등록된 선생님 없음 · 직접 추가'}</span></span></button>`;
-    }).join('')+`</div>`;
   } else {
-    const t=SITES[F.site], list=teachersOf(F.site,F.subject);
-    $('fKick').textContent='STEP 4'; $('fTitle').textContent='선생님 선택'; $('fSub').textContent='선생님을 누르면 강좌를 담을 수 있어요';
-    let h2=list.map((tc,i)=>{
-      const cs=tc[1]||[], here=cs.filter(c=>c[0]===F.stage).length;
-      const have=haveCount(x=>x.site===F.site&&x.subject===F.subject&&x.teacher===tc[0]);
-      const sub=tc[2]?tc[2]:(here?`${F.stage} 강좌 ${here}개`:(cs.length?`다른 단계 강좌 ${cs.length}개`:'강좌명은 직접 입력'));
-      return `<button class="fit tc${have?' have':''}" data-v="${i}" style="${floatStyle(i,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}<b class="fnm">${esc(tc[0])}</b><small>${esc(sub)}</small></span></button>`;
-    }).join('');
-    h2+=`<button class="fit tc add" data-v="add" style="${floatStyle(list.length,t.f1)}"><span class="fin"><b class="fnm">＋ 직접 추가</b><small>목록에 없는 선생님·강좌</small></span></button>`;
-    const note=F.site==='sidae'?'시대인재는 현장 강의 중심이라 온라인 강좌 정보가 적어요. 직접 추가를 써 주세요.':'2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요.';
-    b.innerHTML=`<div class="fg s4">${h2}<div class="fnote">${note}</div></div>`;
+    $('fKick').textContent='STEP 2'; $('fTitle').textContent='선생님 선택'; $('fSub').textContent=`${sl(F.subject)} · 선생님을 누르면 커리큘럼이 열려요`;
+    const sites=F.filter==='all'?FLOW_SITES:[F.filter];
+    let h2=`<div class="fchips">`+['all',...FLOW_SITES].map(k=>`<button class="fchip${F.filter===k?' on':''}" data-f="${k}" style="--c:${k==='all'?'#fff':SITES[k].f1}">${k==='all'?'전체':SITES[k].n}</button>`).join('')+`</div>`;
+    let idx=0, total=0;
+    sites.forEach(site=>{
+      const list=teachersOf(site,F.subject), t=SITES[site]; if(!list.length) return;
+      h2+=`<div class="fsec" style="--c:${t.f1}"><img src="${t.img}" alt=""><b>${t.n}</b><span>선생님 ${list.length}명</span></div><div class="fgrid">`;
+      list.forEach((tc,i)=>{
+        const cs=tc[1]||[], have=haveCount(x=>x.site===site&&x.subject===F.subject&&x.teacher===tc[0]);
+        const st=STAGE_ORDER.filter(g=>cs.some(c=>c[0]===g)).slice(0,5).join(' › ');
+        h2+=`<button class="fit tc${have?' have':''}" data-s="${site}" data-i="${i}" style="${floatStyle(idx++,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}<i class="tsite">${t.n}</i><b class="fnm">${esc(tc[0])}</b><small>${esc(tc[2]||'')}</small><span class="tflow">${esc(st)}</span><span class="tcnt">강좌 ${cs.length}개</span></span></button>`;
+        total++;
+      });
+      h2+=`</div>`;
+    });
+    h2+=`<div class="fgrid"><button class="fit tc add" data-s="add" data-i="add" style="${floatStyle(idx,'#fff')}"><span class="fin"><b class="fnm">＋ 직접 추가</b><small>목록에 없는 선생님·강좌</small></span></button></div>`;
+    h2+=`<div class="fnote">${total?'2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요.':'등록된 선생님이 없어요. 직접 추가를 써 주세요.'}</div>`;
+    b.innerHTML=`<div class="fwide">${h2}</div>`;
   }
   $('fBack').style.visibility='visible';
 }
 function fGo(step){ F.step=step; fRender(); }
 
 function openFlow(){
-  F.step=1; F.subject=F.stage=F.site=null; F.added=0; F.busy=false;
+  F.step=1; F.subject=null; F.filter='all'; F.t=null; F.added=0; F.busy=false;
   setTheme(null); updDone(); fRender();
   $('flow').classList.add('on'); document.body.style.overflow='hidden';
 }
 function closeFlow(){
-  $('flow').classList.remove('on'); $('fSheet').classList.remove('on'); document.body.style.overflow='';
+  $('flow').classList.remove('on'); $('fSheet').classList.remove('on'); setTheme(null); document.body.style.overflow='';
   render(); window.scrollTo({top:0});
 }
 function wipe(site,sub,cb){
@@ -1657,65 +1702,63 @@ function wipe(site,sub,cb){
   setTimeout(()=>{ w.className=''; w.style.visibility='hidden'; F.busy=false; },1620);
 }
 
-function openSheet(idx){
-  const site=F.site, t=SITES[site], sheet=$('fSh');
+function openSheet(site,idx){
   const isAdd = idx==='add';
-  const tc = isAdd?['','']:teachersOf(site,F.subject)[+idx];
-  const cs = tc[1]||[];
-  const rows = arr => arr.map(c=>{
-    const done=hasCourse(site,F.subject,tc[0],c[1],c[0]);
-    return `<div class="crow"><div class="cn">${esc(c[1])}<small>${esc(c[0])}${c[2]?' · '+esc(c[2]):''}</small></div><button data-add="${esc(c[0])}|${esc(c[1])}|${esc(c[2]||'')}" ${done?'disabled':''}>${done?'담음 ✓':'담기'}</button></div>`;
-  }).join('');
-  const here=cs.filter(c=>c[0]===F.stage), other=cs.filter(c=>c[0]!==F.stage);
-  let html='';
+  F.t={site:isAdd?'mega':site,idx};
+  const sh=$('fSh');
   if(isAdd){
-    html=`<h3>직접 추가 <em>${esc(t.n)}</em></h3><p class="tn">${esc(sl(F.subject))} · ${esc(F.stage)}</p>
-      <h4>선생님 이름</h4><div class="mrow"><input id="mT" placeholder="선생님 이름" autocomplete="off"></div>`;
+    const t0=SITES.mega; setTheme('mega');
+    sh.innerHTML=`<div class="shh"><div class="shi"><h3>직접 추가</h3><p class="tn">${esc(sl(F.subject))} · 목록에 없는 선생님·강좌</p></div><button class="shx" data-close="1" aria-label="닫기">✕</button></div>
+      <div class="shf add"><label>인강 사이트<select id="mS">${FLOW_SITES.map(k=>`<option value="${k}">${SITES[k].n}</option>`).join('')}</select></label>
+      <label>선생님<input id="mT" placeholder="선생님 이름" autocomplete="off"></label>
+      <label>강좌명<input id="mN" placeholder="강좌명 (비우면 선생님 이름 + 단계)" autocomplete="off"></label>
+      <label>단계<select id="mG">${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label>
+      <button class="mgo" data-manual="1">담기</button></div>`;
   } else {
-    html=`<h3>${esc(tc[0])} <em>${esc(t.n)}</em></h3><p class="tn">${esc(sl(F.subject))} · ${esc(tc[2]||'2028 수능 · 22개정')}</p>`;
-    if(here.length) html+=`<h4>${esc(F.stage)} 강좌</h4>`+rows(here);
-    else html+=`<h4>${esc(F.stage)} 강좌</h4><p class="mnote" style="margin:0 0 .5em">확인된 ${esc(F.stage)} 강좌명이 아직 없어요. 아래에 직접 입력해서 담아요.</p>`;
-    if(other.length) html+=`<h4>다른 단계 강좌</h4>`+rows(other);
+    const t=SITES[site], tc=teachersOf(site,F.subject)[+idx], cs=tc[1]||[]; setTheme(site);
+    const cols=STAGE_ORDER.map(g=>[g,cs.filter(c=>c[0]===g)]).filter(x=>x[1].length);
+    const road=cols.map(([g,arr],n)=>`<section class="col"><header class="ch"><span class="cno">${String(n+1).padStart(2,'0')}</span><b>${g}</b><small>${STAGE_HINT[g]}</small></header>`+arr.map(c=>{
+      const done=hasCourse(site,F.subject,tc[0],c[1],c[0]);
+      return `<div class="cc"><div class="cn">${esc(c[1])}${c[2]?`<small>${esc(c[2])}</small>`:''}</div><button data-add="${esc(c[0])}|${esc(c[1])}|${esc(c[2]||'')}" ${done?'disabled':''}>${done?'담음 ✓':'담기'}</button></div>`;
+    }).join('')+`</section>`).join('');
+    sh.innerHTML=`<div class="shh"><img class="shl" src="${t.img}" alt="${t.n}"><div class="shi"><h3>${esc(tc[0])}</h3><p class="tn">${esc(sl(F.subject))} · ${esc(tc[2]||'2028 수능 · 22개정')}</p></div><span class="shc">강좌 ${cs.length}개</span><button class="shx" data-close="1" aria-label="닫기">✕</button></div>
+      <div class="road">${road||'<p class="mnote">확인된 강좌가 없어요. 아래에서 직접 입력해 담아요.</p>'}</div>
+      <div class="shf"><label>강좌명 직접 입력<input id="mN" placeholder="${esc(tc[0])} 강좌명" autocomplete="off"></label><label>단계<select id="mG">${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label><button class="mgo" data-manual="1">담기</button>${t.url?`<a class="slink" href="${t.url}" target="_blank" rel="noopener">${esc(t.n)} ↗</a>`:''}</div>`;
   }
-  html+=`<h4>강좌명 직접 입력</h4><div class="mrow"><input id="mN" placeholder="${esc((isAdd?'강좌명':tc[0]+' '+F.stage))}" autocomplete="off"><button data-manual="1">담기</button></div>
-    <p class="mnote">비워 두면 ‘선생님 이름 + ${esc(F.stage)}’으로 담겨요. 이름은 나중에 내 커리에서 고칠 수 있어요.</p>`;
-  if(t.url) html+=`<a class="slink" href="${t.url}" target="_blank" rel="noopener">${esc(t.n)} 사이트에서 강좌 확인 ↗</a>`;
-  html+=`<button class="sclose" data-close="1">닫기</button>`;
-  sheet.innerHTML=html; sheet.dataset.idx=idx; $('fSheet').classList.add('on');
+  $('fSheet').classList.add('on'); sh.scrollTop=0;
 }
+function closeSheet(){ $('fSheet').classList.remove('on'); setTheme(null); }
 
 $('fBody').addEventListener('click',e=>{
-  const b=e.target.closest('.fit'); if(!b||F.busy) return; const v=b.dataset.v;
-  if(F.step===1){ F.subject=v; fGo(2); }
-  else if(F.step===2){ F.stage=v; fGo(3); }
-  else if(F.step===3){
-    const n=((CAT[v]||{})[F.subject]||[]).length;
-    F.site=v; wipe(v,`${sl(F.subject)} · ${F.stage}${n?` · 선생님 ${n}명`:''}`,()=>fGo(4));
-  } else openSheet(v);
+  const c=e.target.closest('.fchip'); if(c){ F.filter=c.dataset.f; fRender(); return; }
+  const b=e.target.closest('.fit'); if(!b||F.busy) return;
+  if(F.step===1){ F.subject=b.dataset.v; F.filter='all'; fGo(2); }
+  else openSheet(b.dataset.s,b.dataset.i);
 });
 $('fSh').addEventListener('click',e=>{
-  const sh=$('fSh'), idx=sh.dataset.idx, isAdd=idx==='add';
-  if(e.target.closest('[data-close]')){ $('fSheet').classList.remove('on'); return; }
-  const tc=isAdd?null:teachersOf(F.site,F.subject)[+idx];
+  if(e.target.closest('[data-close]')){ closeSheet(); return; }
+  const isAdd=F.t.idx==='add';
+  let site=F.t.site, tc=isAdd?null:teachersOf(site,F.subject)[+F.t.idx];
   const a=e.target.closest('[data-add]');
   if(a){
     const [stage,name,period]=a.dataset.add.split('|');
-    if(addCourse({site:F.site,subject:F.subject,stage,teacher:tc[0],name,period})){ a.disabled=true; a.textContent='담음 ✓'; fRender(); }
+    if(addCourse({site,subject:F.subject,stage,teacher:tc[0],name,period})){ a.disabled=true; a.textContent='담음 ✓'; fRender(); }
     return;
   }
   if(e.target.closest('[data-manual]')){
+    if(isAdd) site=$('mS').value;
     const teacher=isAdd?($('mT').value||'').trim():tc[0];
     if(!teacher){ toast('선생님 이름을 적어 주세요'); $('mT').focus(); return; }
-    const name=($('mN').value||'').trim()||`${teacher} ${F.stage}`;
-    if(addCourse({site:F.site,subject:F.subject,stage:F.stage,teacher,name})){ $('fSheet').classList.remove('on'); fRender(); }
+    const stage=$('mG').value;
+    const name=($('mN').value||'').trim()||`${teacher} ${stage}`;
+    if(addCourse({site,subject:F.subject,stage,teacher,name})){ closeSheet(); fRender(); }
   }
 });
-$('fSheet').addEventListener('click',e=>{ if(e.target===$('fSheet')) $('fSheet').classList.remove('on'); });
+$('fSheet').addEventListener('click',e=>{ if(e.target===$('fSheet')) closeSheet(); });
 $('fBack').onclick=()=>{
   if(F.busy) return;
   if(F.step===1) return closeFlow();
-  if(F.step===4){ setTheme(null); }
-  fGo(F.step-1);
+  fGo(1);
 };
 $('fClose').onclick=closeFlow;
 $('fDone').onclick=closeFlow;
