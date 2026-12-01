@@ -1357,6 +1357,7 @@ function load(){
       const JB=['Ace of Base','프로메테우스 X','기출 마그마','원솔루션 멀티테크닉','퍼펙트 27','딥마인드','스피드러너','토탈리콜'];
       s.courses=s.courses.filter(c=>!(c.teacher==='이원준' && /\s·\s(화법과 언어|문학)$/.test(c.name||'')));
       s.courses.forEach(c=>{
+        if(c.teacher==='손승연' && c.name==='손절' && c.period && c.period.includes('워크북 「오개념을 손절하다」')) c.period=c.period.replace('워크북 「오개념을 손절하다」','「오개념을 손절하다」 · 워크북 「ㅈ간지 ON」');
         if(c.site==='mimac' && c.subject==='수학'){
           if(c.teacher==='정승제') c.teacher='정상모';
           if(c.teacher==='김기현' && JB.some(k=>(c.name||'').includes(k))) c.teacher='정병호';
@@ -2022,7 +2023,7 @@ const CAT = {
    ['손승연',[
      ['개념','SONORAMA','입문 · 수학의 처음과 끝을 펼치다'],
      ['개념','손바닥','기본개념 · 누구에게나, 바닥이 있다'],
-     ['실전개념','손절','실전개념+기출분석 · 워크북 「오개념을 손절하다」 · SIGNATURE'],
+     ['실전개념','손절','실전개념+기출분석 · 「오개념을 손절하다」 · 워크북 「ㅈ간지 ON」 · SIGNATURE'],
      ['N제','손자병법','문제풀이 · 「알고 써야 병법이다」 · BEST'],
      ['실모','손승연 모의고사','파이널 · 실전 모의고사']],'거침없이 상상하라. 마침내!'],
    ['배성민',[
