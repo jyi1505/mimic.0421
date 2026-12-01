@@ -939,6 +939,12 @@ body.intro-on,body.booting{background:#050a1c!important}
 .fit.tc{height:100%;display:block;transform:none!important;margin:0!important;min-height:0}
 .fit.tc .fin{height:100%;min-height:11.2em;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:flex-start;transform:none!important}
 .fit.tc.add .fin{justify-content:center}
+/* 시작 → 다음 화면 전환 효과 */
+.tx{position:fixed;inset:0;z-index:9500;pointer-events:none;transition:clip-path .68s cubic-bezier(.55,0,.15,1),-webkit-clip-path .68s cubic-bezier(.55,0,.15,1),opacity .55s ease}
+.txr{background:linear-gradient(135deg,#6fe3ff,#3d8bff)}
+.txf{background:radial-gradient(70vmax 60vmax at 50% 40%,#1a3fb8,#07164f 70%)}
+.txf.txo{opacity:0}
+#intro.zoomout{transition:transform .8s cubic-bezier(.4,0,.2,1)!important;transform:scale(1.12)!important}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -2035,10 +2041,25 @@ render();
   const sp=document.getElementById('spark');
   if(sp){ let h=''; for(let i=0;i<54;i++){ const L=i%2===0; const x=L?Math.random()*52:48+Math.random()*52; h+=`<i style="--sc:${L?'#6fa8ff':'#6fe3ee'};left:${x}%;top:${20+Math.random()*75}%;--d:${(3+Math.random()*4).toFixed(1)}s;--l:${((L?.8:2.0)+Math.random()*4).toFixed(1)}s"></i>`; } sp.innerHTML=h; }
   const intro=document.getElementById('intro');
-  document.getElementById('start').onclick=()=>{
-    intro.classList.add('gone'); document.body.classList.remove('intro-on');
-    setTimeout(()=>{ intro.style.display='none'; },800);
-    if(!state.courses.length) setTimeout(openFlow,350);
+  let going=false;
+  document.getElementById('start').onclick=(ev)=>{
+    if(going) return; going=true;
+    const r=ev.currentTarget.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+    const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
+    const mk=(cls)=>{ const d=document.createElement('div'); d.className='tx '+cls; d.style.clipPath=d.style.webkitClipPath=`circle(0px at ${x}px ${y}px)`; document.body.appendChild(d); return d; };
+    const ring=mk('txr'), fill=mk('txf');
+    intro.classList.add('zoomout');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const go=(d,rad)=>{ d.style.clipPath=d.style.webkitClipPath=`circle(${rad}px at ${x}px ${y}px)`; };
+      go(ring,R); setTimeout(()=>go(fill,R),45);
+    }));
+    setTimeout(()=>{
+      intro.style.transition='none'; intro.classList.add('gone'); intro.style.display='none';
+      document.body.classList.remove('intro-on');
+      if(!state.courses.length) openFlow();
+      ring.remove(); fill.classList.add('txo');
+    },760);
+    setTimeout(()=>{ fill.remove(); },1350);
   };
 })();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
