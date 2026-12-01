@@ -925,7 +925,13 @@ body:not([data-view=list]) .subs{display:none!important}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:linear-gradient(180deg,#14226b,#1c3aa8);z-index:40;pointer-events:none}
 body.intro-on::before,body.booting::before{display:none}
 #flow,#intro,#boot{padding-top:0}
-#intro .ititle{background:none!important;color:#3d97ff!important;-webkit-text-fill-color:#3d97ff!important;-webkit-text-stroke:.04em #3d97ff!important;paint-order:stroke fill;text-shadow:0 0 .03em #fff,0 0 .4em rgba(255,255,255,.55),0 0 .9em rgba(40,120,255,.85),0 .05em .12em rgba(0,20,100,.4)!important}
+/* 가벼운 시작화면(렉 제거) + 제목 */
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#intro .wave,#intro .iflash,#intro #spark,#intro .dirbg,#intro .qz .qr,#intro .qz i,#intro .seam,#intro .beam,#boot #bq,#boot .bq,#boot .bq i{display:none!important}
+#intro *,#boot *{filter:none!important;mix-blend-mode:normal!important}
+#intro .istage .qz .sl,#intro .lgo{filter:none!important}
+#intro .ic,#intro .ititle,#intro .lgo,#intro .start{will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#intro .ititle{background:none!important;color:#4aa8ff!important;-webkit-text-fill-color:#4aa8ff!important;-webkit-text-stroke:.012em #fff!important;text-shadow:0 .035em 0 #1a58d8,0 .06em .08em rgba(0,20,90,.45),0 0 .3em rgba(110,180,255,.55)!important}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
