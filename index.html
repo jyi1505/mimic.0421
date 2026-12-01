@@ -10,22 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="MEGAMAC">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-startup-image" href="splash/s_2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2732x2048.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<link rel="apple-touch-startup-image" href="splash/s_1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2388x1668.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<link rel="apple-touch-startup-image" href="splash/s_1640x2360.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2360x1640.png" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<link rel="apple-touch-startup-image" href="splash/s_1620x2160.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2160x1620.png" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<link rel="apple-touch-startup-image" href="splash/s_1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2266x1488.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<link rel="apple-touch-startup-image" href="splash/s_1668x2224.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2224x1668.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<link rel="apple-touch-startup-image" href="splash/s_1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="apple-touch-startup-image" href="splash/s_2048x1536.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gasoek+One&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -316,6 +302,108 @@ body.booting #intro *{animation-play-state:paused!important}
 #how .note{font-size:12.5px;opacity:.7}
 #how .btn{background:#fff;color:#0a1130;border:none;font-weight:700}
 
+/* ===== 강좌 고르기 (과목 → 단계 → 사이트 → 선생님) ===== */
+html{background:var(--bg)}
+.toast{z-index:300}
+.addtop{border:0;background:var(--brand);color:#fff;border-radius:12px;height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.empty0{text-align:center;padding:34px 10px 60px;display:grid;gap:10px;justify-items:center}
+.empty0 img{width:88px;height:auto;border-radius:20px}
+.empty0 b{font-size:17px}
+.empty0 p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+.empty0 .go{margin-top:6px;border:0;background:var(--brand);color:#fff;border-radius:14px;padding:14px 26px;font-size:16px;font-weight:700;cursor:pointer}
+.badge.site{background:var(--brand-soft);color:var(--brand)}
+
+#flow{--f1:#4f86ff;--f2:#07164f;position:fixed;inset:0;z-index:50;display:none;flex-direction:column;overflow:hidden;color:#fff;background-color:var(--f2);transition:background-color .6s;font-size:clamp(13px,min(1.5vw,2.2vh),20px);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif}
+#flow.on{display:flex;animation:ffade .35s both}
+@keyframes ffade{from{opacity:0}to{opacity:1}}
+#flow::before{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(55% 48% at 16% 88%,color-mix(in srgb,var(--f1) 55%,transparent),transparent 72%),radial-gradient(48% 42% at 88% 8%,color-mix(in srgb,var(--f1) 30%,transparent),transparent 72%)}
+.fband{position:absolute;top:-10%;bottom:-10%;left:42%;width:24%;transform:skewX(-12deg);pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--f1) 26%,transparent),color-mix(in srgb,var(--f1) 4%,transparent));border-left:2px solid rgba(255,255,255,.28);border-right:2px solid rgba(255,255,255,.16);box-shadow:0 0 40px color-mix(in srgb,var(--f1) 40%,transparent)}
+.fsp{position:absolute;inset:0;pointer-events:none}
+.fsp i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;opacity:0;animation:fsp var(--d) ease-in-out infinite;animation-delay:var(--l)}
+@keyframes fsp{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.8;transform:translateY(-14px) scale(1)}}
+
+.fbar{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 18px 6px}
+.fbar button{border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.28);color:#fff;border-radius:99px;height:2.6em;padding:0 1.1em;font-size:1em;cursor:pointer;font-weight:600}
+.fbar .x{width:2.6em;padding:0}
+.fbar .sp{flex:1}
+.fdots{display:flex;gap:7px;align-items:center}
+.fdots i{width:.7em;height:.7em;border-radius:50%;background:rgba(255,255,255,.28);transition:all .3s}
+.fdots i.on{background:#fff;width:2em;border-radius:99px}
+.fhead{position:relative;z-index:3;text-align:center;padding:.4em 18px .2em}
+.fkick{font-size:.95em;letter-spacing:.35em;opacity:.8;font-weight:600}
+.fhead h2{margin:.15em 0 .1em;font-family:"Black Han Sans","Gasoek One","Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:clamp(28px,5.4vw,58px);letter-spacing:.01em;text-shadow:0 .12em .5em rgba(0,0,0,.45),0 0 .6em color-mix(in srgb,var(--f1) 55%,transparent)}
+.fhead p{margin:.2em 0 0;font-size:1em;opacity:.8}
+.fcrumb{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:.6em}
+.fcrumb span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.15em .8em;font-size:.95em;font-weight:600}
+
+.fbody{position:relative;z-index:2;flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:1.2em 5vw calc(env(safe-area-inset-bottom) + 6.5em);display:flex}
+.fg{--cols:2;display:grid;gap:clamp(14px,2.4vw,30px);margin:auto;width:min(1080px,100%);grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+@media (min-width:880px) and (min-aspect-ratio:1/1){.fg{--cols:3}.fg.s3{--cols:4}}
+.fg.s4{grid-template-columns:repeat(auto-fill,minmax(min(100%,13em),1fr));gap:clamp(10px,1.6vw,18px);align-self:flex-start}
+
+.fit{display:block;border:0;background:none;padding:0;text-align:left;color:#0a1130;cursor:pointer;animation:fpop .62s cubic-bezier(.2,1.2,.3,1) backwards;animation-delay:calc(var(--i) * .07s);-webkit-tap-highlight-color:transparent}
+.fit:active{transform:scale(.95)}
+@keyframes fpop{0%{opacity:0;transform:translateY(2.4em) scale(.4)}100%{opacity:1;transform:none}}
+.fin{position:relative;display:block;background:#fff;border-radius:1.5em;padding:1.1em 1.2em 1.15em;min-height:clamp(96px,17vh,168px);box-shadow:0 .7em 1.8em rgba(0,0,0,.4),0 0 1.6em color-mix(in srgb,var(--c,#fff) 40%,transparent);animation:fbob var(--t,3.6s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.fin::before{content:"";position:absolute;left:1.2em;top:0;width:2.6em;height:.4em;border-radius:0 0 .4em .4em;background:var(--c,#2f6bff)}
+@keyframes fbob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--a,8px) * -1))}}
+.fnm{display:block;font-family:"Black Han Sans","Gasoek One","Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:clamp(24px,3.9vw,44px);line-height:1.1;margin-top:.35em;color:#0a1130}
+.fin small{display:block;margin-top:.4em;font-size:.95em;color:#4a5373;line-height:1.35}
+.ftag{position:absolute;right:.9em;top:.8em;font-style:normal;font-size:.8em;font-weight:700;background:var(--c,#2f6bff);color:#fff;border-radius:99px;padding:.15em .7em}
+.fno{position:absolute;right:1em;bottom:.55em;font-family:"Black Han Sans",sans-serif;font-size:2.4em;line-height:1;color:color-mix(in srgb,var(--c,#2f6bff) 18%,#fff)}
+
+.fit.site .fin{background:transparent;box-shadow:none;padding:0;min-height:0;border-radius:1.4em}
+.fit.site .fin::before{display:none}
+.fit.site img{display:block;width:100%;height:auto;border-radius:1.4em;filter:drop-shadow(0 .6em 1.4em rgba(0,0,0,.45)) drop-shadow(0 0 1.5em color-mix(in srgb,var(--c) 70%,transparent))}
+.fit.site .scnt{display:block;margin:.8em auto 0;width:max-content;max-width:100%;background:rgba(0,0,0,.4);border:1px solid color-mix(in srgb,var(--c) 70%,#fff 10%);color:#fff;border-radius:99px;padding:.25em 1em;font-size:1em;font-weight:600}
+.fit.site .scnt.none{opacity:.7}
+
+.fit.tc .fin{min-height:0;padding:.9em 1em .95em;border-radius:1.1em;animation-duration:calc(var(--t,3.6s) + 1s)}
+.fit.tc .fnm{font-family:inherit;font-weight:800;font-size:1.35em;margin-top:.25em;letter-spacing:-.02em}
+.fit.tc .fin small{font-size:.88em;margin-top:.25em}
+.fit.tc.add .fin{background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.55);box-shadow:none}
+.fit.tc.add .fnm,.fit.tc.add small{color:#fff}
+.fit.tc.add .fin::before{display:none}
+.fit.tc.have .fin{outline:3px solid var(--c);outline-offset:-3px}
+.fnote{grid-column:1/-1;text-align:center;font-size:.9em;opacity:.78;line-height:1.55;padding:.3em .5em 0}
+
+#fDone{position:absolute;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom) + 1.1em);transform:translate(-50%,260%);visibility:hidden;border:0;background:#fff;color:#0a1130;border-radius:99px;padding:.85em 1.7em;font-size:1.1em;font-weight:800;cursor:pointer;box-shadow:0 .5em 1.6em rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,1.2,.3,1),visibility 0s .35s;white-space:nowrap}
+#fDone.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+#fDone b{color:var(--f1)}
+
+#fSheet{position:absolute;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(3,5,16,.62);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#fSheet.on{display:flex}
+#fSheet .sh{width:min(560px,100%);max-height:86%;overflow:auto;background:#fff;color:#0a1130;border-radius:1.6em 1.6em 0 0;padding:1.3em 1.3em calc(env(safe-area-inset-bottom) + 1.3em);animation:fsh .32s cubic-bezier(.2,1,.3,1)}
+@media (min-width:700px){#fSheet{align-items:center}#fSheet .sh{border-radius:1.6em}}
+@keyframes fsh{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+#fSheet h3{margin:0;font-size:1.5em;letter-spacing:-.02em;display:flex;align-items:center;gap:.5em}
+#fSheet h3 em{font-style:normal;font-size:.55em;font-weight:700;background:var(--f1);color:#fff;border-radius:99px;padding:.15em .75em}
+#fSheet .tn{margin:.3em 0 .8em;color:#5a6280;font-size:.95em}
+#fSheet h4{margin:1em 0 .4em;font-size:.95em;color:#5a6280}
+.crow{display:flex;align-items:center;gap:.8em;padding:.75em .9em;border:1.5px solid #e1e5f2;border-radius:1em;margin-bottom:.5em}
+.crow .cn{flex:1;min-width:0;font-weight:700;line-height:1.35}
+.crow .cn small{display:block;font-weight:500;color:#6b7390;margin-top:.15em}
+.crow button,.mrow button{border:0;background:var(--f1);color:#fff;border-radius:.8em;padding:.6em 1em;font-weight:800;cursor:pointer;white-space:nowrap;font-size:.95em}
+.crow button[disabled]{background:#dfe4f2;color:#6b7390}
+.mrow{display:flex;gap:.6em}
+.mrow input{flex:1;min-width:0;border:1.5px solid #cfd5ea;border-radius:.8em;padding:.7em .9em;font-size:1em;background:#f6f8ff;color:#0a1130;outline:none}
+.mrow input:focus{border-color:var(--f1)}
+.mnote{margin:.4em 0 0;font-size:.85em;color:#6b7390;line-height:1.5}
+.sclose{display:block;margin:1em auto 0;border:0;background:#eef1fb;color:#33406b;border-radius:99px;padding:.65em 2em;font-weight:700;cursor:pointer}
+.slink{display:block;text-align:center;margin-top:.9em;font-size:.9em;color:var(--f1);text-decoration:none;font-weight:700}
+
+#fWipe{position:absolute;inset:0;z-index:80;pointer-events:none;overflow:hidden;visibility:hidden}
+#fWipe .wp{position:absolute;inset:-5% -25%;background:linear-gradient(112deg,var(--w2),var(--w1) 150%);transform:translateX(-112%) skewX(-12deg);transition:transform .4s cubic-bezier(.65,0,.25,1)}
+#fWipe .wp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(112deg,rgba(255,255,255,.07) 0 2px,transparent 2px 18px)}
+#fWipe.in .wp{transform:translateX(0) skewX(-12deg)}
+#fWipe.out .wp{transform:translateX(112%) skewX(-12deg);transition-duration:.42s}
+#fWipe .wc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;opacity:0;transition:opacity .18s}
+#fWipe.show .wc{opacity:1}
+#fWipe .wc img{width:min(62vw,28em);height:auto;border-radius:1.4em;filter:drop-shadow(0 .5em 1.4em rgba(0,0,0,.5));animation:fpop .55s cubic-bezier(.2,1.2,.3,1) backwards}
+#fWipe .wc b{font-family:"Black Han Sans","Gasoek One",sans-serif;font-weight:400;font-size:clamp(28px,5vw,54px);text-shadow:0 .1em .4em rgba(0,0,0,.45);animation:fpop .5s .1s cubic-bezier(.2,1.2,.3,1) backwards}
+#fWipe .wc span{font-size:1.15em;opacity:.9;animation:fpop .5s .18s cubic-bezier(.2,1.2,.3,1) backwards}
+@media (prefers-reduced-motion:reduce){.fin{animation:none!important}}
+
 </style>
 </head>
 <body class="booting intro-on">
@@ -392,9 +480,9 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
     <div class="top">
       <div>
         <h1>메가맥 : 인강 관리</h1>
-        <div class="sub">2028 수능 · 상태·진도·메모를 눌러서 바로 기록해요</div>
+        <div class="sub">2028 수능 · 담은 강좌의 진도·메모를 바로 기록해요</div>
       </div>
-      <button class="iconbtn" id="menuBtn" aria-label="메뉴">⚙️</button>
+      <div style="display:flex;gap:8px"><button class="addtop" id="flowBtn">＋ 강좌 고르기</button><button class="iconbtn" id="menuBtn" aria-label="메뉴">⚙️</button></div>
     </div>
     <div class="hero">
       <div class="row"><div><div class="lbl" id="heroLbl">전체 진도</div><div class="pct" id="heroPct">0%</div></div><div class="lbl" id="heroCnt"></div></div>
@@ -411,6 +499,16 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
   <main id="main"></main>
 </div>
 
+<section id="flow" aria-label="강좌 고르기">
+  <div class="fband"></div><div class="fsp" id="fSp"></div>
+  <header class="fbar"><button id="fBack">← 이전</button><span class="sp"></span><div class="fdots" id="fDots"></div><span class="sp"></span><button class="x" id="fClose" aria-label="닫기">✕</button></header>
+  <div class="fhead"><div class="fkick" id="fKick"></div><h2 id="fTitle"></h2><p id="fSub"></p><div class="fcrumb" id="fCrumb"></div></div>
+  <div class="fbody" id="fBody"></div>
+  <button id="fDone"></button>
+  <div id="fSheet"><div class="sh" id="fSh"></div></div>
+  <div id="fWipe"><div class="wp"></div><div class="wc" id="fWc"></div></div>
+</section>
+
 <dialog id="editDlg"><form method="dialog" class="dlg" id="editForm"></form></dialog>
 <dialog id="menuDlg"><div class="dlg">
   <h2>설정</h2>
@@ -426,692 +524,12 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
 <div class="toast" id="toast"></div>
 
 <script>
-const SEED = [
- {
-  "id": "s000",
-  "name": "새기분",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "독서와 작문",
-  "type": "기출",
-  "period": "강기분 이후; 2028 강좌명·일정 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s001",
-  "name": "강기분",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "독서와 작문",
-  "type": "기출",
-  "period": "2028 세부 강좌명·일정 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s013",
-  "name": "이원준의 SCHEMA N제",
-  "teacher": "이원준",
-  "subject": "국어",
-  "area": "독서와 작문",
-  "type": "N제",
-  "period": "N제 · SCHEMA",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s015",
-  "name": "이원준의 SCHEMA 모의고사 Level 1",
-  "teacher": "이원준",
-  "subject": "국어",
-  "area": "독서와 작문",
-  "type": "실모",
-  "period": "실모 · Level 1",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s031",
-  "name": "이원준의 SCHEMA 모의고사 Level 2",
-  "teacher": "이원준",
-  "subject": "국어",
-  "area": "독서와 작문",
-  "type": "실모",
-  "period": "실모 · Level 2",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s014",
-  "name": "파이널 원준모",
-  "teacher": "이원준",
-  "subject": "국어",
-  "area": "독서와 작문",
-  "type": "파이널",
-  "period": "파이널 · 원준모",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s008",
-  "name": "새기분",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "문학",
-  "type": "기출",
-  "period": "강기분 이후; 2028 강좌명·일정 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s009",
-  "name": "강기분",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "문학",
-  "type": "기출",
-  "period": "2028 세부 강좌명·일정 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s010",
-  "name": "강민철 EBS N제 과정 (2028 강좌명 공지 대기)",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "문학",
-  "type": "N제",
-  "period": "후속 커리; 2027 참고명 강민철의 EBS 분석 [수특·수완]",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s011",
-  "name": "다상다독 모의고사 (2028판 공지 대기)",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "문학",
-  "type": "실모",
-  "period": "후속 커리; 2027 참고명",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s012",
-  "name": "우리들의 기출 분석 (2028판 공지 대기)",
-  "teacher": "강민철",
-  "subject": "국어",
-  "area": "문학",
-  "type": "파이널",
-  "period": "2027 파이널 참고명",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s002",
-  "name": "[22개정][2028] 얼리버드 화법과 언어",
-  "teacher": "유대종",
-  "subject": "국어",
-  "area": "화법과 언어",
-  "type": "개념",
-  "period": "2028 입문",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s003",
-  "name": "유대종 화법·언어 후속 N제 (2028 강좌명 공지 대기)",
-  "teacher": "유대종",
-  "subject": "국어",
-  "area": "화법과 언어",
-  "type": "N제",
-  "period": "후속 커리; 공식 강좌명 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s005",
-  "name": "유대종 화법·언어 실전 강좌 (2028 강좌명 공지 대기)",
-  "teacher": "유대종",
-  "subject": "국어",
-  "area": "화법과 언어",
-  "type": "실모",
-  "period": "후속 커리; 공식 강좌명 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s006",
-  "name": "유대종 화법·언어 파이널 (2028 강좌명 공지 대기)",
-  "teacher": "유대종",
-  "subject": "국어",
-  "area": "화법과 언어",
-  "type": "파이널",
-  "period": "후속 커리; 공식 강좌명 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s004",
-  "name": "[22개정][2028] 국어, 치열하게 독하게",
-  "teacher": "유대종",
-  "subject": "국어",
-  "area": "화법과 언어",
-  "type": "기타",
-  "period": "2028 PAC; 화법·언어 대비 가능, 총론 강좌 별도",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s007",
-  "name": "언어총론·화법총론·작문총론 별도 강좌 확인",
-  "teacher": "유대종",
-  "subject": "국어",
-  "area": "화법과 언어",
-  "type": "기타",
-  "period": "PAC 제외 항목; 개설 여부 확인 필요",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s016",
-  "name": "[22개정][28대비] NEW All in One - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "개념",
-  "period": "개념 · NEW All in One",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s017",
-  "name": "[2028] NEW 기출력(力) - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "기출",
-  "period": "기출 · NEW 기출력",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s018",
-  "name": "[2028] Nswer 시즌 1 - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "N제",
-  "period": "N제 · 시즌 1",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s032",
-  "name": "[2028] Nswer 시즌 2 - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "N제",
-  "period": "N제 · 시즌 2",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s019",
-  "name": "[2028] SUMMIT 시즌 1 - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "실모",
-  "period": "실모 · 시즌 1",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s030",
-  "name": "[2028] SUMMIT 시즌 2 - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "실모",
-  "period": "실모 · 시즌 2",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s020",
-  "name": "[2028] 구원특강 - 확률과 통계",
-  "teacher": "정상모",
-  "subject": "수학",
-  "area": "확통",
-  "type": "파이널",
-  "period": "파이널 · 구원특강",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s021",
-  "name": "시발점 [대수]",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "개념",
-  "period": "2028 커리",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s025",
-  "name": "뉴런 [대수]",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "개념",
-  "period": "2028 실전개념",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s029",
-  "name": "NOBAE (수학입문; 공통 단계 여부 확인)",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "개념",
-  "period": "2028 수학입문 단계; 대수 커리 포함 여부 확인",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s022",
-  "name": "수분감 [대수]",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "기출",
-  "period": "2028 커리",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s023",
-  "name": "Drill ZERO 2 - 대수",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "N제",
-  "period": "2028 커리; 입문 N제",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s024",
-  "name": "Drill [대수]",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "N제",
-  "period": "2028 커리; 고난도 N제",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s026",
-  "name": "Killing Camp",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "실모",
-  "period": "2028 실전 모의고사; 대수별 구성 확인",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s027",
-  "name": "현우진 대수 파이널 (강좌명 확인 대기)",
-  "teacher": "현우진",
-  "subject": "수학",
-  "area": "대수",
-  "type": "파이널",
-  "period": "2028 별도 파이널 여부 확인 대기",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s028",
-  "name": "미적 커리 선택 예정",
-  "teacher": "",
-  "subject": "수학",
-  "area": "미적",
-  "type": "기타",
-  "period": "강사·커리 미정",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s034",
-  "name": "V 단어",
-  "teacher": "김지영",
-  "subject": "영어",
-  "area": "영어",
-  "type": "개념",
-  "period": "기초 어휘",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s036",
-  "name": "2028 V 올인원 (스튜디오 ver.)",
-  "teacher": "김지영",
-  "subject": "영어",
-  "area": "영어",
-  "type": "개념",
-  "period": "개념완성",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s043",
-  "name": "2028 LIM IT 통합사회 (스튜디오 ver.)",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "개념",
-  "period": "개념 및 기출 적용",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s045",
-  "name": "IM FACT",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "기출",
-  "period": "심화 문풀 · EBS/기출/자작",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s044",
-  "name": "ALL LIM's Pick",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "N제",
-  "period": "N제",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s046",
-  "name": "리얼트레이닝 모의고사 시즌 1",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 1",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s047",
-  "name": "리얼트레이닝 모의고사 시즌 3",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 3",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s048",
-  "name": "리얼트레이닝 모의고사 시즌 2",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 2",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s049",
-  "name": "리얼트레이닝 모의고사 시즌 4",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 4",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s050",
-  "name": "리얼트레이닝 모의고사 시즌 5",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 5",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s051",
-  "name": "강대 모의고사 K 시즌 1",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 1",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s052",
-  "name": "강대 모의고사 K 시즌 2",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 2",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s053",
-  "name": "강대 모의고사 K 시즌 3",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "실모",
-  "period": "실모 · 시즌 3",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s055",
-  "name": "끝.날.끝",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "파이널",
-  "period": "파이널 · 수능 D-30 총정리",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s054",
-  "name": "모의고사 분석서",
-  "teacher": "임정환",
-  "subject": "통사",
-  "area": "통사",
-  "type": "기타",
-  "period": "3·6·8월 분석서",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s033",
-  "name": "[2028] 00 : 정석준의 생각",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "개념",
-  "period": "시즌 0 · 워밍업",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s035",
-  "name": "SEASON 1 Encode",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "개념",
-  "period": "시즌 1 · 문과반",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s038",
-  "name": "SEASON 1 CrossOut",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "개념",
-  "period": "시즌 1 · 이과반",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s037",
-  "name": "SEASON 2 Decode",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "N제",
-  "period": "시즌 2 · 문과반",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s039",
-  "name": "SEASON 2 Tricky",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "N제",
-  "period": "시즌 2 · 이과반",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s040",
-  "name": "인간실격 모의고사",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "실모",
-  "period": "시즌 1~2 · 실전 훈련",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s041",
-  "name": "강대K 모의고사",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "파이널",
-  "period": "시즌 3 · 파이널",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- },
- {
-  "id": "s042",
-  "name": "인간실격 모의고사 (SEASON 3)",
-  "teacher": "정석준",
-  "subject": "통과",
-  "area": "통과",
-  "type": "파이널",
-  "period": "시즌 3 · 파이널",
-  "memo": "",
-  "status": "시작 전",
-  "progress": 0
- }
-];
 const KEY = 'suneung28-curri-v1';
 const STATUS = ['시작 전','진행 중','완료','보류'];
 const CLS = {'시작 전':'','진행 중':'doing','완료':'done','보류':'hold'};
-const TYPES = ['개념','기출','N제','실모','파이널','기타'];
-const SUBJECTS = ['국어','수학','영어','통사','통과'];
-const AREA_ORDER = {
-  '국어':['독서와 작문','문학','화법과 언어'],
-  '수학':['확통','대수','미적'],
-  '영어':['영어'],
-  '통사':['통사'],
-  '통과':['통과']
-};
+const TYPES = ['개념','실전개념','기출','N제','실모','파이널','기타'];
+const SUBJECTS = ['국어','영어','수학','통과','통사','한국사'];
+const AREA_ORDER = Object.fromEntries(SUBJECTS.map(k=>[k,['개념','실전개념','기출','N제','실모','파이널']]));
 
 let state = load();
 let ui = {tab:'전체', q:'', st:'전체', open:{}};
@@ -1121,7 +539,7 @@ function load(){
     const s = JSON.parse(localStorage.getItem(KEY));
     if(s && Array.isArray(s.courses)) return s;
   }catch(e){}
-  return {courses: structuredClone(SEED)};
+  return {courses: []};
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('저장 공간을 쓸 수 없어요'); }
@@ -1173,7 +591,7 @@ function render(){
 function renderHero(){
   const all = state.courses;
   const scope = ui.tab==='전체' ? all : all.filter(c=>c.subject===ui.tab);
-  $('heroLbl').textContent = (ui.tab==='전체' ? '전체' : ui.tab) + ' 진도';
+  $('heroLbl').textContent = (ui.tab==='전체' ? '전체' : sl(ui.tab)) + ' 진도';
   $('heroPct').textContent = pctOf(scope)+'%';
   $('heroBar').style.width = pctOf(scope)+'%';
   const n = s => scope.filter(c=>c.status===s).length;
@@ -1188,7 +606,7 @@ function renderTabs(){
   $('tabs').replaceChildren(...tabs.map(t=>{
     const list = t==='전체'?state.courses:state.courses.filter(c=>c.subject===t);
     return h('button',{class:'tab'+(ui.tab===t?' on':''),onclick:()=>{ui.tab=t;render();window.scrollTo({top:0})}},
-      t, h('small',{}, pctOf(list)+'%'));
+      sl(t), h('small',{}, pctOf(list)+'%'));
   }));
 }
 
@@ -1201,7 +619,7 @@ function matches(c){
   if(ui.tab!=='전체' && c.subject!==ui.tab) return false;
   if(ui.st!=='전체' && c.status!==ui.st) return false;
   const q = ui.q.trim().toLowerCase();
-  if(q && !(`${c.name} ${c.teacher} ${c.period} ${c.memo} ${c.type}`.toLowerCase().includes(q))) return false;
+  if(q && !(`${c.name} ${c.teacher} ${c.period} ${c.memo} ${c.type} ${(SITES[c.site]||{}).n||''}`.toLowerCase().includes(q))) return false;
   return true;
 }
 
@@ -1209,6 +627,13 @@ function renderMain(){
   const main = $('main');
   const subjects = ui.tab==='전체' ? SUBJECTS : [ui.tab];
   const out = [];
+  if(!state.courses.length){
+    main.replaceChildren(h('div',{class:'empty0'},
+      h('img',{src:'logo.png',alt:''}), h('b',{},'아직 담은 강좌가 없어요'),
+      h('p',{},'과목 → 단계 → 사이트 → 선생님 순서로 골라서', h('br'), '내 커리에 담으면 여기서 진도를 관리해요.'),
+      h('button',{class:'go',onclick:openFlow},'강좌 고르기')));
+    return;
+  }
   const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.cid : null;
 
   for(const subj of subjects){
@@ -1217,19 +642,20 @@ function renderMain(){
       const all = state.courses.filter(c=>c.subject===subj && c.area===area);
       const list = all.filter(matches);
       const filtering = ui.q.trim() || ui.st!=='전체';
+      if(!all.length) continue;
       if(!list.length && filtering) continue;
       const key = subj+'/'+area;
       const isOpen = key in ui.open ? ui.open[key] : (ui.tab!=='전체' || filtering);
       const det = h('details',{class:'area',dataset:{key},open:isOpen,ontoggle:e=>{ui.open[key]=e.target.open}},
         h('summary',{},
           h('span',{class:'caret'},'▸'),
-          h('div',{}, h('div',{class:'area-title'}, (ui.tab==='전체'?subj+' · ':'')+area),
+          h('div',{}, h('div',{class:'area-title'}, (ui.tab==='전체'?sl(subj)+' · ':'')+area),
                       h('div',{class:'area-sub cnt'}, `${all.filter(c=>c.status==='완료').length}/${all.length} 완료`)),
           h('div',{class:'mini'}, h('i',{style:`width:${pctOf(all)}%`})),
           h('span',{class:'area-sub pc'}, pctOf(all)+'%')),
         h('div',{class:'list'},
           list.map(card),
-          filtering ? null : h('button',{class:'addbtn',onclick:()=>openEdit(null,{subject:subj,area})}, '＋ 강좌 추가')));
+          filtering ? null : h('button',{class:'addbtn',onclick:()=>openEdit(null,{subject:subj,area,type:AREA_ORDER[subj].includes(area)?area:'개념'})}, '＋ 직접 추가')));
       out.push(det);
     }
   }
@@ -1267,6 +693,7 @@ function card(c){
         h('div',{class:'name'}, c.name),
         h('div',{class:'meta'},
           h('span',{class:'badge'}, c.type),
+          c.site&&SITES[c.site]&&h('span',{class:'badge site'}, SITES[c.site].n),
           c.teacher&&h('span',{}, c.teacher),
           c.period&&h('span',{}, '· '+c.period),
           wait&&h('span',{class:'badge wait'},'공지·확인 대기'))),
@@ -1281,18 +708,17 @@ function card(c){
 /* ---------- edit dialog ---------- */
 function openEdit(c, preset={}){
   const isNew = !c;
-  const d = c ? {...c} : {id:uid(),name:'',teacher:'',subject:preset.subject||'국어',area:preset.area||'',type:'개념',period:'',memo:'',status:'시작 전',progress:0};
+  const d = c ? {...c} : {id:uid(),name:'',teacher:'',subject:preset.subject||'국어',area:preset.area||'',type:preset.type||'개념',site:'',period:'',memo:'',status:'시작 전',progress:0};
   const f = $('editForm');
   const inp = (k,label,extra={}) => h('label',{}, label, h('input',{name:k,value:d[k]||'',...extra}));
-  const subjSel = h('select',{name:'subject'}, SUBJECTS.map(s=>h('option',{value:s,selected:s===d.subject},s)));
+  const subjSel = h('select',{name:'subject'}, SUBJECTS.map(s=>h('option',{value:s,selected:s===d.subject},sl(s))));
   const typeSel = h('select',{name:'type'}, TYPES.map(s=>h('option',{value:s,selected:s===d.type},s)));
-  const areaInp = h('input',{name:'area',value:d.area,list:'areas',required:true});
-  const dl = h('datalist',{id:'areas'}, [...new Set(Object.values(AREA_ORDER).flat())].map(a=>h('option',{value:a})));
+  const siteSel = h('select',{name:'site'}, [h('option',{value:''},'선택 안 함'),...Object.keys(SITES).map(k=>h('option',{value:k,selected:k===d.site},SITES[k].n))]);
   f.replaceChildren(
     h('h2',{}, isNew?'강좌 추가':'강좌 수정'),
     inp('name','강좌/교재명',{required:true}),
     h('div',{class:'two'}, inp('teacher','강사'), h('label',{},'유형',typeSel)),
-    h('div',{class:'two'}, h('label',{},'과목',subjSel), h('label',{},'영역',areaInp,dl)),
+    h('div',{class:'two'}, h('label',{},'과목',subjSel), h('label',{},'사이트',siteSel)),
     inp('period','시기/회차'),
     h('div',{class:'btns'},
       !isNew&&h('button',{type:'button',class:'btn danger',onclick:()=>{
@@ -1302,7 +728,8 @@ function openEdit(c, preset={}){
   );
   f.onsubmit = e => {
     const fd = new FormData(f);
-    for(const k of ['name','teacher','subject','area','type','period']) d[k]=(fd.get(k)||'').toString().trim();
+    for(const k of ['name','teacher','subject','site','type','period']) d[k]=(fd.get(k)||'').toString().trim();
+    if(!d.area || AREA_ORDER[d.subject].includes(d.area) || !c) d.area=d.type;
     if(isNew) state.courses.push(d); else Object.assign(c,d);
     save(); render();
   };
@@ -1328,11 +755,237 @@ $('file').onchange = async e => {
   e.target.value='';
 };
 $('resetBtn').onclick = () => {
-  if(confirm('모든 진도·메모가 지워지고 처음 상태로 돌아가요. 계속할까요?')){
-    state={courses:structuredClone(SEED)}; save(); render(); $('menuDlg').close(); toast('초기화했어요');
+  if(confirm('담은 강좌와 진도·메모가 모두 지워져요. 계속할까요?')){
+    state={courses:[]}; save(); render(); $('menuDlg').close(); toast('초기화했어요');
   }
 };
 
+/* ================= 강좌 고르기 ================= */
+const STAGES = [
+  ['개념','기초부터 원리 잡기'],['실전개념','개념을 문제에 적용'],['기출','평가원·교육청 기출 분석'],
+  ['N제','문제 풀이 훈련'],['실모','실전 모의고사'],['파이널','마무리 총정리']];
+const SUBJ = {
+  '국어':['국어','화법과 언어 · 독서와 작문 · 문학','#2f6bff'],
+  '영어':['영어','영어Ⅰ · 영어Ⅱ','#12b5c0'],
+  '수학':['수학','대수 · 미적분Ⅰ · 확률과 통계','#6c8cff'],
+  '통과':['통합과학','통과 · 25문항 40분','#0fa3a3'],
+  '통사':['통합사회','통사 · 25문항 40분','#5f7fc4'],
+  '한국사':['한국사','필수 · 20문항 30분','#3d6fd9']};
+const SITES = {
+  mega:{n:'메가스터디',img:'sites/wd-mega.png',f1:'#2f6bff',f2:'#07205f',url:'https://www.megastudy.net'},
+  mimac:{n:'대성마이맥',img:'sites/wd-mimac.png',f1:'#6c8cff',f2:'#0a1838',url:'https://www.mimacstudy.com'},
+  etoos:{n:'이투스',img:'sites/wd-etoos.png',f1:'#12b5c0',f2:'#05383e',url:'https://www.etoos.com'},
+  sidae:{n:'시대인재',img:'sites/wd-sidae.png',f1:'#8da2c8',f2:'#0d1424',url:''}};
+/* 사이트 → 과목 → [강사, [[단계, 강좌명, 메모]], 메모]
+   2026.12 기준 각 사이트 공지·기사에서 확인된 것만 담았어요. 강좌명이 없는 강사는 이름만 있어요. */
+const CAT = {
+ mega:{
+  '국어':[['강민철',[['개념','강민철의 기본 & 월간지 러너'],['기출','강민철의 기출 분석'],['기출','새로운 기출 분석']]],
+          ['전형태',[['개념','예시문항으로 예측하는 2028 수능 국어']]],
+          ['김상훈',[['개념','2028 본질로부터 시작하라 (수능 국어 사용설명서)']]],
+          ['박석준',[['개념','2028 수능 국어 예시문항 집중 분석'],['개념','우리, 함께 수능 국어 베이직']]],
+          ['김동욱'],['이원준'],['주미선']],
+  '영어':[['김지영'],['오렌지'],['이혜승'],['김기철'],['민우']],
+  '수학':[['현우진'],['엄소연'],['하정민'],['양승진']],
+  '통과':[['장풍'],['배기범'],['J&B'],['고석용'],['한종철'],['박지향'],['강민웅'],['우마리아']],
+  '통사':[['윤성훈',[['개념','2028 불후의 명강 - 오프닝 특강'],['개념','불후의 명강 개념완성','12월 예정']]],
+          ['어준규&이기상',[['개념','2028 통합사회 이것이 시작이다']]],
+          ['이다지'],['김종익'],['최적'],['이한아'],['김용택'],['우영호']],
+  '한국사':[]},
+ mimac:{
+  '국어':[['김승리']],
+  '영어':[['이영수'],['션티'],['하지웅'],['이명학']],
+  '수학':[['한석원',[['개념','생각의 질서']]],['손승연'],['정상모'],['윤지원'],['박유림'],['차영진'],['김범준'],['정병호']],
+  '통과':[['신영철',[['기출','[2028] BACKBONE TRAINING']]],['김태영'],['홍준용'],['정석준'],['방인혁'],['이훈식'],['정성태']],
+  '통사':[['안현준',[['개념','[2028] 수능 통합사회, 첫맛']]],
+          ['임정환',[['개념','2028 LIM IT 통합사회 (스튜디오 ver.)'],['개념','2028 LIM IT 통합사회 (현장강의 ver.)']]],
+          ['최성주',[['개념','2028 개념 SOS X 문제포착']]],
+          ['최여름',[['개념','2028 수능 통합사회 BLZA SUMMER 1. 개념편']]]],
+  '한국사':[]},
+ etoos:{
+  '국어':[['박광일',[['개념','22개정 T.EX.T [독서+문학]']]],['김민정'],
+          ['신영균',[['개념','22개정 통합국어 20시간 만에 끝내기']]],['김민경'],['심찬우'],['유현주']],
+  '영어':[['김동하',[['개념','[22개정] New 김동하 입문']]],['주혜연'],['최서아'],['정연'],['김범구']],
+  '수학':[['정승제',[['개념','고1 개념의 神'],['개념','고2 개념의 神']]],
+          ['김동환',[['개념','내신대비부터 수능개념까지 START-UP!']]],
+          ['김성호'],['전인덕',[],'2028 커리큘럼 업로드 예정'],['강윤구']],
+  '통과':[['이규철'],['양서현'],['엄영대'],['홍인왕'],['이승후']],
+  '통사':[['이지영'],['반주원'],['이승헌'],['한세희'],['김미향']],
+  '한국사':[['한세희']]},
+ sidae:{
+  '국어':[['심찬우',[],'현장 강의 중심 · 온라인은 이투스']],
+  '영어':[['오렌지']],
+  '수학':[],'통과':[],
+  '통사':[['배인영']],
+  '한국사':[]}
+};
+const SUBJ_ORDER = ['국어','영어','수학','통과','통사','한국사'];
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sl = s => (SUBJ[s]||[s])[0];
+const F = {step:1, subject:null, stage:null, site:null, added:0, busy:false};
+
+(function(){ // 반짝이
+  let s=''; for(let i=0;i<26;i++){ s+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(3+Math.random()*4).toFixed(1)}s;--l:-${(Math.random()*6).toFixed(1)}s"></i>`; }
+  $('fSp').innerHTML=s;
+})();
+
+function floatStyle(i,c){ return `--i:${i};--c:${c};--a:${10+(i*7)%9}px;--d:-${((i*0.83)%3.4).toFixed(2)}s;--t:${(3.2+((i*13)%9)/10).toFixed(1)}s`; }
+function haveCount(pred){ return state.courses.filter(pred).length; }
+function setTheme(site){
+  const f=$('flow'), t=site?SITES[site]:{f1:'#4f86ff',f2:'#07164f'};
+  f.style.setProperty('--f1',t.f1); f.style.setProperty('--f2',t.f2);
+}
+function teachersOf(site,subject){
+  const list=(CAT[site]&&CAT[site][subject])||[];
+  const st=F.stage;
+  const rank=t=>{ const cs=t[1]||[]; if(cs.some(c=>c[0]===st)) return 0; if(cs.length) return 1; return 2; };
+  return list.map((t,i)=>[t,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0]);
+}
+function hasCourse(site,subject,teacher,name,stage){
+  return state.courses.some(c=>c.site===site&&c.subject===subject&&c.teacher===teacher&&c.name===name&&c.type===stage);
+}
+function addCourse(o){
+  if(hasCourse(o.site,o.subject,o.teacher,o.name,o.stage)){ toast('이미 담았어요'); return false; }
+  state.courses.push({id:uid(),name:o.name,teacher:o.teacher,subject:o.subject,area:o.stage,type:o.stage,site:o.site,period:o.period||'',memo:'',status:'시작 전',progress:0});
+  save(); render(); F.added++; toast('내 커리에 담았어요'); updDone(); return true;
+}
+function updDone(){
+  const d=$('fDone');
+  if(F.added>0){ d.innerHTML=`내 커리 보기 · <b>${F.added}개</b> 담음`; d.classList.add('on'); } else d.classList.remove('on');
+}
+
+function fRender(){
+  const b=$('fBody'), s=F.step;
+  $('fDots').innerHTML=[1,2,3,4].map(n=>`<i class="${n===s?'on':''}"></i>`).join('');
+  const crumb=[];
+  if(F.subject&&s>1) crumb.push(sl(F.subject));
+  if(F.stage&&s>2) crumb.push(F.stage);
+  if(F.site&&s>3) crumb.push(SITES[F.site].n);
+  $('fCrumb').innerHTML=crumb.map(c=>`<span>${esc(c)}</span>`).join('');
+  b.scrollTop=0;
+  if(s===1){
+    $('fKick').textContent='STEP 1'; $('fTitle').textContent='과목 선택'; $('fSub').textContent='2028학년도 수능 · 22개정';
+    b.innerHTML=`<div class="fg s1">`+SUBJ_ORDER.map((k,i)=>{
+      const n=haveCount(c=>c.subject===k), v=SUBJ[k];
+      return `<button class="fit" data-v="${k}" style="${floatStyle(i,v[2])}"><span class="fin">${n?`<em class="ftag">${n}개 담음</em>`:''}<b class="fnm">${v[0]}</b><small>${esc(v[1])}</small></span></button>`;
+    }).join('')+`</div>`;
+  } else if(s===2){
+    $('fKick').textContent='STEP 2'; $('fTitle').textContent='단계 선택'; $('fSub').textContent=sl(F.subject)+' 강좌를 어느 단계로 고를까요?';
+    const c=SUBJ[F.subject][2];
+    b.innerHTML=`<div class="fg s2">`+STAGES.map((g,i)=>{
+      const n=haveCount(x=>x.subject===F.subject&&x.type===g[0]);
+      return `<button class="fit" data-v="${g[0]}" style="${floatStyle(i,c)}"><span class="fin">${n?`<em class="ftag">${n}개 담음</em>`:''}<b class="fnm">${g[0]}</b><small>${g[1]}</small><span class="fno">${String(i+1).padStart(2,'0')}</span></span></button>`;
+    }).join('')+`</div>`;
+  } else if(s===3){
+    $('fKick').textContent='STEP 3'; $('fTitle').textContent='인강 사이트 선택'; $('fSub').textContent=`${sl(F.subject)} · ${F.stage}`;
+    b.innerHTML=`<div class="fg s3">`+Object.keys(SITES).map((k,i)=>{
+      const n=((CAT[k]||{})[F.subject]||[]).length, t=SITES[k];
+      return `<button class="fit site" data-v="${k}" style="${floatStyle(i,t.f1)}"><span class="fin"><img src="${t.img}" alt="${t.n}"><span class="scnt${n?'':' none'}">${n?`${sl(F.subject)} 선생님 ${n}명`:'등록된 선생님 없음 · 직접 추가'}</span></span></button>`;
+    }).join('')+`</div>`;
+  } else {
+    const t=SITES[F.site], list=teachersOf(F.site,F.subject);
+    $('fKick').textContent='STEP 4'; $('fTitle').textContent='선생님 선택'; $('fSub').textContent='선생님을 누르면 강좌를 담을 수 있어요';
+    let h2=list.map((tc,i)=>{
+      const cs=tc[1]||[], here=cs.filter(c=>c[0]===F.stage).length;
+      const have=haveCount(x=>x.site===F.site&&x.subject===F.subject&&x.teacher===tc[0]);
+      const sub=tc[2]?tc[2]:(here?`${F.stage} 강좌 ${here}개`:(cs.length?`다른 단계 강좌 ${cs.length}개`:'강좌명은 직접 입력'));
+      return `<button class="fit tc${have?' have':''}" data-v="${i}" style="${floatStyle(i,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}<b class="fnm">${esc(tc[0])}</b><small>${esc(sub)}</small></span></button>`;
+    }).join('');
+    h2+=`<button class="fit tc add" data-v="add" style="${floatStyle(list.length,t.f1)}"><span class="fin"><b class="fnm">＋ 직접 추가</b><small>목록에 없는 선생님·강좌</small></span></button>`;
+    const note=F.site==='sidae'?'시대인재는 현장 강의 중심이라 온라인 강좌 정보가 적어요. 직접 추가를 써 주세요.':'2026.12 기준 사이트 공지·기사로 정리했어요. 2028 강좌는 계속 새로 열려서 빠진 게 있을 수 있어요.';
+    b.innerHTML=`<div class="fg s4">${h2}<div class="fnote">${note}</div></div>`;
+  }
+  $('fBack').style.visibility='visible';
+}
+function fGo(step){ F.step=step; fRender(); }
+
+function openFlow(){
+  F.step=1; F.subject=F.stage=F.site=null; F.added=0; F.busy=false;
+  setTheme(null); updDone(); fRender();
+  $('flow').classList.add('on'); document.body.style.overflow='hidden';
+}
+function closeFlow(){
+  $('flow').classList.remove('on'); $('fSheet').classList.remove('on'); document.body.style.overflow='';
+  render(); window.scrollTo({top:0});
+}
+function wipe(site,sub,cb){
+  if(F.busy) return; F.busy=true;
+  const w=$('fWipe'), t=SITES[site];
+  w.style.setProperty('--w1',t.f1); w.style.setProperty('--w2',t.f2);
+  $('fWc').innerHTML=`<img src="${t.img}" alt=""><b>${t.n}</b><span>${esc(sub)}</span>`;
+  w.className=''; w.style.visibility='visible'; void w.offsetWidth;
+  w.classList.add('in');
+  setTimeout(()=>w.classList.add('show'),380);
+  setTimeout(()=>{ setTheme(site); cb(); },1050);
+  setTimeout(()=>{ w.classList.remove('show'); w.classList.add('out'); },1150);
+  setTimeout(()=>{ w.className=''; w.style.visibility='hidden'; F.busy=false; },1620);
+}
+
+function openSheet(idx){
+  const site=F.site, t=SITES[site], sheet=$('fSh');
+  const isAdd = idx==='add';
+  const tc = isAdd?['','']:teachersOf(site,F.subject)[+idx];
+  const cs = tc[1]||[];
+  const rows = arr => arr.map(c=>{
+    const done=hasCourse(site,F.subject,tc[0],c[1],c[0]);
+    return `<div class="crow"><div class="cn">${esc(c[1])}<small>${esc(c[0])}${c[2]?' · '+esc(c[2]):''}</small></div><button data-add="${esc(c[0])}|${esc(c[1])}|${esc(c[2]||'')}" ${done?'disabled':''}>${done?'담음 ✓':'담기'}</button></div>`;
+  }).join('');
+  const here=cs.filter(c=>c[0]===F.stage), other=cs.filter(c=>c[0]!==F.stage);
+  let html='';
+  if(isAdd){
+    html=`<h3>직접 추가 <em>${esc(t.n)}</em></h3><p class="tn">${esc(sl(F.subject))} · ${esc(F.stage)}</p>
+      <h4>선생님 이름</h4><div class="mrow"><input id="mT" placeholder="선생님 이름" autocomplete="off"></div>`;
+  } else {
+    html=`<h3>${esc(tc[0])} <em>${esc(t.n)}</em></h3><p class="tn">${esc(sl(F.subject))} · ${esc(tc[2]||'2028 수능 · 22개정')}</p>`;
+    if(here.length) html+=`<h4>${esc(F.stage)} 강좌</h4>`+rows(here);
+    else html+=`<h4>${esc(F.stage)} 강좌</h4><p class="mnote" style="margin:0 0 .5em">확인된 ${esc(F.stage)} 강좌명이 아직 없어요. 아래에 직접 입력해서 담아요.</p>`;
+    if(other.length) html+=`<h4>다른 단계 강좌</h4>`+rows(other);
+  }
+  html+=`<h4>강좌명 직접 입력</h4><div class="mrow"><input id="mN" placeholder="${esc((isAdd?'강좌명':tc[0]+' '+F.stage))}" autocomplete="off"><button data-manual="1">담기</button></div>
+    <p class="mnote">비워 두면 ‘선생님 이름 + ${esc(F.stage)}’으로 담겨요. 이름은 나중에 내 커리에서 고칠 수 있어요.</p>`;
+  if(t.url) html+=`<a class="slink" href="${t.url}" target="_blank" rel="noopener">${esc(t.n)} 사이트에서 강좌 확인 ↗</a>`;
+  html+=`<button class="sclose" data-close="1">닫기</button>`;
+  sheet.innerHTML=html; sheet.dataset.idx=idx; $('fSheet').classList.add('on');
+}
+
+$('fBody').addEventListener('click',e=>{
+  const b=e.target.closest('.fit'); if(!b||F.busy) return; const v=b.dataset.v;
+  if(F.step===1){ F.subject=v; fGo(2); }
+  else if(F.step===2){ F.stage=v; fGo(3); }
+  else if(F.step===3){
+    const n=((CAT[v]||{})[F.subject]||[]).length;
+    F.site=v; wipe(v,`${sl(F.subject)} · ${F.stage}${n?` · 선생님 ${n}명`:''}`,()=>fGo(4));
+  } else openSheet(v);
+});
+$('fSh').addEventListener('click',e=>{
+  const sh=$('fSh'), idx=sh.dataset.idx, isAdd=idx==='add';
+  if(e.target.closest('[data-close]')){ $('fSheet').classList.remove('on'); return; }
+  const tc=isAdd?null:teachersOf(F.site,F.subject)[+idx];
+  const a=e.target.closest('[data-add]');
+  if(a){
+    const [stage,name,period]=a.dataset.add.split('|');
+    if(addCourse({site:F.site,subject:F.subject,stage,teacher:tc[0],name,period})){ a.disabled=true; a.textContent='담음 ✓'; fRender(); }
+    return;
+  }
+  if(e.target.closest('[data-manual]')){
+    const teacher=isAdd?($('mT').value||'').trim():tc[0];
+    if(!teacher){ toast('선생님 이름을 적어 주세요'); $('mT').focus(); return; }
+    const name=($('mN').value||'').trim()||`${teacher} ${F.stage}`;
+    if(addCourse({site:F.site,subject:F.subject,stage:F.stage,teacher,name})){ $('fSheet').classList.remove('on'); fRender(); }
+  }
+});
+$('fSheet').addEventListener('click',e=>{ if(e.target===$('fSheet')) $('fSheet').classList.remove('on'); });
+$('fBack').onclick=()=>{
+  if(F.busy) return;
+  if(F.step===1) return closeFlow();
+  if(F.step===4){ setTheme(null); }
+  fGo(F.step-1);
+};
+$('fClose').onclick=closeFlow;
+$('fDone').onclick=closeFlow;
+$('flowBtn').onclick=openFlow;
+
+try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
 render();
 
 /* ----- 시작 화면 ----- */
@@ -1343,6 +996,7 @@ render();
   document.getElementById('start').onclick=()=>{
     intro.classList.add('gone'); document.body.classList.remove('intro-on');
     setTimeout(()=>{ intro.style.display='none'; },800);
+    if(!state.courses.length) setTimeout(openFlow,350);
   };
   document.getElementById('howto').onclick=()=>document.getElementById('how').showModal();
 })();
