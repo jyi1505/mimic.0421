@@ -949,6 +949,18 @@ body.intro-on,body.booting{background:#050a1c!important}
 #intro .lr.c::after{top:auto;bottom:-.4rem;background:#8ff3ff;box-shadow:0 0 .9rem #4fe0ff}
 @keyframes lspin{to{transform:rotate(360deg)}}
 #intro .isub,#intro .ititle,#intro .start{position:relative;z-index:3}
+/* 로고 휘장 */
+#intro .lw{margin-bottom:2.6rem}
+#intro .ls{position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(170,215,255,.55) 0 3deg,transparent 3deg 12deg);-webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.65) 30%,transparent 60%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.65) 30%,transparent 60%)}
+#intro .lb{position:absolute;z-index:4;left:50%;bottom:-1.9rem;transform:translateX(-50%);width:120%;height:2rem;display:grid;place-items:center;font-weight:400;
+ background:linear-gradient(180deg,#3d7bff,#1b3fd0);clip-path:polygon(0 12%,11% 12%,11% 0,89% 0,89% 12%,100% 12%,93% 56%,100% 100%,89% 100%,89% 88%,11% 88%,11% 100%,0 100%,7% 56%);filter:none}
+#intro .lb::before{content:"";position:absolute;left:11%;right:11%;top:0;height:1px;background:rgba(255,255,255,.7)}
+#intro .lb span{font-family:'Gasoek One','Black Han Sans',sans-serif;font-size:.9rem;letter-spacing:.3em;padding-left:.3em;color:#fff;text-shadow:0 0 .6rem rgba(160,215,255,.9)}
+#intro .lst{position:absolute;z-index:4;text-decoration:none;color:#dff1ff;text-shadow:0 0 .7rem #7fc0ff;animation:ltw 2.4s ease-in-out infinite}
+#intro .lst.l1{left:-14%;top:-6%;font-size:1.5rem}
+#intro .lst.l2{right:-16%;top:10%;font-size:1.1rem;animation-delay:.8s}
+#intro .lst.l3{right:-6%;top:-14%;font-size:.8rem;animation-delay:1.5s}
+@keyframes ltw{0%,100%{opacity:.35}50%{opacity:1}}
 /* ---- 플래너 · 월간 · 계획 ---- */
 .views button{font-size:13px;padding:10px 2px}
 .vday,.vmon{display:grid;gap:14px;min-width:0}
@@ -1095,7 +1107,7 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
     <div class="qz q3" style="--zc:#12a39a;--d:1.4s;--dl:1.5s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:.8s"></i><i style="right:14%;top:34%;animation-delay:1.7s"></i><i style="left:22%;bottom:22%;animation-delay:2.5s"></i><img class="sl" src="sites/wd-etoos.png" alt="이투스"></div>
     <div class="qz q4" style="--zc:#7d8aa8;--d:1.9s;--dl:2.0s"><span class="qr"></span><span class="qr r2"></span><i style="left:12%;top:24%;animation-delay:1.0s"></i><i style="right:14%;top:34%;animation-delay:1.9s"></i><i style="left:22%;bottom:22%;animation-delay:2.7s"></i><img class="sl" src="sites/wd-sidae.png" alt="시대인재"></div>
     <div class="ic">
-      <div class="lw"><i class="lh"></i><i class="lr a"></i><i class="lr b"></i><i class="lr c"></i><img class="lgo" src="logo.png" alt="MEGAMAC"></div>
+      <div class="lw"><i class="ls"></i><i class="lh"></i><i class="lr a"></i><i class="lr b"></i><i class="lr c"></i><img class="lgo" src="logo.png" alt="MEGAMAC"><b class="lb"><span>CSAT 2028</span></b><u class="lst l1">✦</u><u class="lst l2">✦</u><u class="lst l3">✦</u></div>
       <div class="isub">2028학년도 수능 인강 커리</div>
       <h1 class="ititle">메가맥 : 인강 관리</h1>
       <button class="start" id="start"><span>시작하기</span></button>
