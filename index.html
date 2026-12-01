@@ -1355,6 +1355,8 @@ function load(){
     const s = JSON.parse(localStorage.getItem(KEY));
     if(s && Array.isArray(s.courses)){
       const JB=['Ace of Base','프로메테우스 X','기출 마그마','원솔루션 멀티테크닉','퍼펙트 27','딥마인드','스피드러너','토탈리콜'];
+      s.courses.forEach(c=>{ if(c.teacher==='김승리' && /^All Of KICE · Origin : 감각 · /.test(c.name||'')) c.name='All Of KICE · Origin : 감각'; });
+      { const seen=new Set(); s.courses=s.courses.filter(c=>{ if(c.teacher==='김승리' && c.name==='All Of KICE · Origin : 감각'){ const k=c.site+'|'+c.name; if(seen.has(k)) return false; seen.add(k); } return true; }); }
       s.courses=s.courses.filter(c=>!(c.teacher==='이원준' && /\s·\s(화법과 언어|문학)$/.test(c.name||'')));
       s.courses.forEach(c=>{
         if(c.teacher==='손승연' && c.name==='손절' && c.period && c.period.includes('워크북 「오개념을 손절하다」')) c.period=c.period.replace('워크북 「오개념을 손절하다」','「오개념을 손절하다」 · 워크북 「ㅈ간지 ON」');
@@ -2169,7 +2171,7 @@ const FLOW_SITES = ['mega','mimac']; // 강좌 선택에 쓰는 사이트
 (function(){
   const KEY={'국어':/화법|언어|문법|화언|독서|독해|비문학|독작|작문|RNP|문학|고전|시가|현대시|산문|작품|듀스트라다무스/,
              '수학':/대수|미적|미분|적분|확률|확통|통계/};
-  const SKIP=/중학|중등|도형|NOBAE|파운데이션|LEET|배경지식|하트브레이커/;
+  const SKIP=/중학|중등|도형|NOBAE|파운데이션|LEET|배경지식|하트브레이커|Origin : 감각/;
   const TSCOPE={'이원준':['독서와 작문']}; /* 일부 세부과목만 가르치는 선생님 */
   const STG=['개념','실전개념','기출','N제'];
   for(const site of ['mega','mimac']){
