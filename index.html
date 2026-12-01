@@ -325,6 +325,7 @@ html{background:var(--bg)}
 @keyframes fsp{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.8;transform:translateY(-14px) scale(1)}}
 
 .fbar{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 18px 6px}
+.fbar button.home{background:rgba(59,110,255,.55);border-color:rgba(255,255,255,.55)}
 .fbar button{border:1.5px solid rgba(255,255,255,.4);background:rgba(0,0,0,.28);color:#fff;border-radius:99px;height:2.6em;padding:0 1.1em;font-size:1em;cursor:pointer;font-weight:600}
 .fbar .x{width:2.6em;padding:0}
 .fbar .sp{flex:1}
@@ -2290,6 +2291,7 @@ function updDone(){
 }
 
 function fRender(){
+  fBackLbl();
   const b=$('fBody'), s=F.step;
   $('fDots').innerHTML=[1,2].map(n=>`<i class="${n===s?'on':''}"></i>`).join('');
   $('fCrumb').innerHTML=(F.subject&&s>1)?`<span>${esc(sl(F.subject))}</span>`:'';
@@ -2324,6 +2326,7 @@ function fRender(){
   }
   $('fBack').style.visibility='visible';
 }
+function fBackLbl(){ const b=$('fBack'); if(!b) return; if(F.step===1){ b.textContent='📚 학습 관리 바로가기'; b.classList.add('home'); } else { b.textContent='← 이전'; b.classList.remove('home'); } }
 function fGo(step){ F.step=step; fRender(); }
 
 function openFlow(subj){
