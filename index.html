@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>28 수능 인강 커리</title>
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="28 인강 커리">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f5f6fa;--card:#fff;--ink:#1c1d26;--sub:#6b6f80;--line:#e6e8ef;
+  --brand:#4f46e5;--brand-soft:#eceafd;
+  --todo:#9aa0b4;--doing:#f59e0b;--done:#10b981;--hold:#ef4444;
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1017;--card:#181a25;--ink:#eceef6;--sub:#9a9fb5;--line:#272a3a;--brand:#8b85ff;--brand-soft:#23214a}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 80px}
+
+/* header */
+header{padding:calc(env(safe-area-inset-top) + 18px) 0 6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:20px;margin:0;letter-spacing:-.02em}
+.sub{color:var(--sub);font-size:13px;margin-top:2px}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c6cf5);color:#fff;border-radius:20px;padding:16px 18px;margin-top:14px}
+.hero .row{display:flex;align-items:baseline;justify-content:space-between}
+.hero .pct{font-size:34px;font-weight:700;letter-spacing:-.03em}
+.hero .lbl{font-size:13px;opacity:.85}
+.hero .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin:10px 0 10px}
+.hero .bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.hero .stats{display:flex;gap:14px;font-size:12.5px;opacity:.92;flex-wrap:wrap}
+
+/* tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab small{color:var(--sub);margin-left:4px}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tab.on small{color:#e0ddff}
+
+/* filters */
+.filters{display:grid;gap:8px;margin:8px 0 4px}
+#chips{display:flex!important;gap:8px;overflow-x:auto;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto}
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;min-width:0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--sub)}
+.chip.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:600}
+
+/* sections */
+details.area{margin-top:16px}
+details.area>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:4px 2px}
+details.area>summary::-webkit-details-marker{display:none}
+.area-title{font-size:16px;font-weight:700}
+.area-sub{font-size:12px;color:var(--sub)}
+.mini{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;min-width:40px}
+.mini i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.caret{transition:transform .2s;color:var(--sub)}
+details[open] .caret{transform:rotate(90deg)}
+.list{display:grid;gap:10px;margin-top:8px}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;border-left:4px solid var(--todo)}
+.card.doing{border-left-color:var(--doing)}
+.card.done{border-left-color:var(--done)}
+.card.hold{border-left-color:var(--hold)}
+.card.done .name{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--line)}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font-weight:650;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+.meta{font-size:12.5px;color:var(--sub);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:11.5px;border-radius:6px;padding:1px 7px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+.badge.wait{background:#fff3d6;color:#a16207}
+@media (prefers-color-scheme:dark){.badge.wait{background:#3a2e10;color:#fbbf24}}
+.edit{border:none;background:none;color:var(--sub);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 0;font-size:13px;cursor:pointer;color:var(--sub)}
+.seg button.on[data-s="시작 전"]{background:var(--todo);border-color:var(--todo);color:#fff}
+.seg button.on[data-s="진행 중"]{background:var(--doing);border-color:var(--doing);color:#fff}
+.seg button.on[data-s="완료"]{background:var(--done);border-color:var(--done);color:#fff}
+.seg button.on[data-s="보류"]{background:var(--hold);border-color:var(--hold);color:#fff}
+.prog{display:flex;align-items:center;gap:10px;margin-top:11px}
+.prog input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+.prog output{width:44px;text-align:right;font-variant-numeric:tabular-nums;font-weight:650;font-size:14px}
+.step{border:1px solid var(--line);background:transparent;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px;color:var(--sub)}
+textarea.memo{width:100%;margin-top:10px;border:1px dashed var(--line);background:transparent;border-radius:10px;padding:8px 10px;resize:vertical;min-height:38px;font-size:14px}
+textarea.memo:focus,.search:focus,input:focus,select:focus{outline:2px solid var(--brand);outline-offset:0}
+.addbtn{width:100%;margin-top:10px;border:1px dashed var(--line);background:transparent;border-radius:12px;padding:10px;color:var(--sub);cursor:pointer;font-size:14px}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+
+/* dialog */
+dialog{border:none;border-radius:20px;padding:0;width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,10,20,.5)}
+.dlg{padding:18px;display:grid;gap:12px}
+.dlg h2{margin:0;font-size:17px}
+.dlg label{display:grid;gap:4px;font-size:12.5px;color:var(--sub)}
+.dlg input,.dlg select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px}
+.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.danger{color:var(--hold);margin-right:auto}
+.menu{display:grid;gap:8px}
+.menu .btn{text-align:left}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%) translateY(20px);background:#1c1d26;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>2028 수능 인강 커리</h1>
+        <div class="sub">상태·진도·메모를 눌러서 바로 기록해요</div>
+      </div>
+      <button class="iconbtn" id="menuBtn" aria-label="메뉴">⚙️</button>
+    </div>
+    <div class="hero">
+      <div class="row"><div><div class="lbl" id="heroLbl">전체 진도</div><div class="pct" id="heroPct">0%</div></div><div class="lbl" id="heroCnt"></div></div>
+      <div class="bar"><i id="heroBar" style="width:0"></i></div>
+      <div class="stats" id="heroStats"></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div class="filters">
+    <input class="search" id="q" type="search" placeholder="강좌·강사 검색">
+    <div id="chips"></div>
+  </div>
+  <main id="main"></main>
+</div>
+
+<dialog id="editDlg"><form method="dialog" class="dlg" id="editForm"></form></dialog>
+<dialog id="menuDlg"><div class="dlg">
+  <h2>설정</h2>
+  <div class="menu">
+    <button class="btn" id="exportBtn">📤 백업 파일 내보내기 (JSON)</button>
+    <button class="btn" id="importBtn">📥 백업 파일 불러오기</button>
+    <button class="btn" id="resetBtn">♻️ 처음 상태로 초기화</button>
+  </div>
+  <div class="sub">기록은 이 기기·브라우저에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.</div>
+  <div class="btns"><button class="btn primary" onclick="menuDlg.close()">닫기</button></div>
+</div></dialog>
+<input type="file" id="file" accept="application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+const SEED = [
+ {
+  "id": "s000",
+  "name": "새기분",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "독서와 작문",
+  "type": "기출",
+  "period": "강기분 이후; 2028 강좌명·일정 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s001",
+  "name": "강기분",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "독서와 작문",
+  "type": "기출",
+  "period": "2028 세부 강좌명·일정 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s013",
+  "name": "이원준의 SCHEMA N제",
+  "teacher": "이원준",
+  "subject": "국어",
+  "area": "독서와 작문",
+  "type": "N제",
+  "period": "N제 · SCHEMA",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s015",
+  "name": "이원준의 SCHEMA 모의고사 Level 1",
+  "teacher": "이원준",
+  "subject": "국어",
+  "area": "독서와 작문",
+  "type": "실모",
+  "period": "실모 · Level 1",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s031",
+  "name": "이원준의 SCHEMA 모의고사 Level 2",
+  "teacher": "이원준",
+  "subject": "국어",
+  "area": "독서와 작문",
+  "type": "실모",
+  "period": "실모 · Level 2",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s014",
+  "name": "파이널 원준모",
+  "teacher": "이원준",
+  "subject": "국어",
+  "area": "독서와 작문",
+  "type": "파이널",
+  "period": "파이널 · 원준모",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s008",
+  "name": "새기분",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "문학",
+  "type": "기출",
+  "period": "강기분 이후; 2028 강좌명·일정 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s009",
+  "name": "강기분",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "문학",
+  "type": "기출",
+  "period": "2028 세부 강좌명·일정 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s010",
+  "name": "강민철 EBS N제 과정 (2028 강좌명 공지 대기)",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "문학",
+  "type": "N제",
+  "period": "후속 커리; 2027 참고명 강민철의 EBS 분석 [수특·수완]",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s011",
+  "name": "다상다독 모의고사 (2028판 공지 대기)",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "문학",
+  "type": "실모",
+  "period": "후속 커리; 2027 참고명",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s012",
+  "name": "우리들의 기출 분석 (2028판 공지 대기)",
+  "teacher": "강민철",
+  "subject": "국어",
+  "area": "문학",
+  "type": "파이널",
+  "period": "2027 파이널 참고명",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s002",
+  "name": "[22개정][2028] 얼리버드 화법과 언어",
+  "teacher": "유대종",
+  "subject": "국어",
+  "area": "화법과 언어",
+  "type": "개념",
+  "period": "2028 입문",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s003",
+  "name": "유대종 화법·언어 후속 N제 (2028 강좌명 공지 대기)",
+  "teacher": "유대종",
+  "subject": "국어",
+  "area": "화법과 언어",
+  "type": "N제",
+  "period": "후속 커리; 공식 강좌명 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s005",
+  "name": "유대종 화법·언어 실전 강좌 (2028 강좌명 공지 대기)",
+  "teacher": "유대종",
+  "subject": "국어",
+  "area": "화법과 언어",
+  "type": "실모",
+  "period": "후속 커리; 공식 강좌명 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s006",
+  "name": "유대종 화법·언어 파이널 (2028 강좌명 공지 대기)",
+  "teacher": "유대종",
+  "subject": "국어",
+  "area": "화법과 언어",
+  "type": "파이널",
+  "period": "후속 커리; 공식 강좌명 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s004",
+  "name": "[22개정][2028] 국어, 치열하게 독하게",
+  "teacher": "유대종",
+  "subject": "국어",
+  "area": "화법과 언어",
+  "type": "기타",
+  "period": "2028 PAC; 화법·언어 대비 가능, 총론 강좌 별도",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s007",
+  "name": "언어총론·화법총론·작문총론 별도 강좌 확인",
+  "teacher": "유대종",
+  "subject": "국어",
+  "area": "화법과 언어",
+  "type": "기타",
+  "period": "PAC 제외 항목; 개설 여부 확인 필요",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s016",
+  "name": "[22개정][28대비] NEW All in One - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "개념",
+  "period": "개념 · NEW All in One",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s017",
+  "name": "[2028] NEW 기출력(力) - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "기출",
+  "period": "기출 · NEW 기출력",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s018",
+  "name": "[2028] Nswer 시즌 1 - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "N제",
+  "period": "N제 · 시즌 1",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s032",
+  "name": "[2028] Nswer 시즌 2 - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "N제",
+  "period": "N제 · 시즌 2",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s019",
+  "name": "[2028] SUMMIT 시즌 1 - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "실모",
+  "period": "실모 · 시즌 1",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s030",
+  "name": "[2028] SUMMIT 시즌 2 - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "실모",
+  "period": "실모 · 시즌 2",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s020",
+  "name": "[2028] 구원특강 - 확률과 통계",
+  "teacher": "정상모",
+  "subject": "수학",
+  "area": "확통",
+  "type": "파이널",
+  "period": "파이널 · 구원특강",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s021",
+  "name": "시발점 [대수]",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "개념",
+  "period": "2028 커리",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s025",
+  "name": "뉴런 [대수]",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "개념",
+  "period": "2028 실전개념",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s029",
+  "name": "NOBAE (수학입문; 공통 단계 여부 확인)",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "개념",
+  "period": "2028 수학입문 단계; 대수 커리 포함 여부 확인",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s022",
+  "name": "수분감 [대수]",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "기출",
+  "period": "2028 커리",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s023",
+  "name": "Drill ZERO 2 - 대수",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "N제",
+  "period": "2028 커리; 입문 N제",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s024",
+  "name": "Drill [대수]",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "N제",
+  "period": "2028 커리; 고난도 N제",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s026",
+  "name": "Killing Camp",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "실모",
+  "period": "2028 실전 모의고사; 대수별 구성 확인",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s027",
+  "name": "현우진 대수 파이널 (강좌명 확인 대기)",
+  "teacher": "현우진",
+  "subject": "수학",
+  "area": "대수",
+  "type": "파이널",
+  "period": "2028 별도 파이널 여부 확인 대기",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s028",
+  "name": "미적 커리 선택 예정",
+  "teacher": "",
+  "subject": "수학",
+  "area": "미적",
+  "type": "기타",
+  "period": "강사·커리 미정",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s034",
+  "name": "V 단어",
+  "teacher": "김지영",
+  "subject": "영어",
+  "area": "영어",
+  "type": "개념",
+  "period": "기초 어휘",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s036",
+  "name": "2028 V 올인원 (스튜디오 ver.)",
+  "teacher": "김지영",
+  "subject": "영어",
+  "area": "영어",
+  "type": "개념",
+  "period": "개념완성",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s043",
+  "name": "2028 LIM IT 통합사회 (스튜디오 ver.)",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "개념",
+  "period": "개념 및 기출 적용",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s045",
+  "name": "IM FACT",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "기출",
+  "period": "심화 문풀 · EBS/기출/자작",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s044",
+  "name": "ALL LIM's Pick",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "N제",
+  "period": "N제",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s046",
+  "name": "리얼트레이닝 모의고사 시즌 1",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 1",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s047",
+  "name": "리얼트레이닝 모의고사 시즌 3",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 3",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s048",
+  "name": "리얼트레이닝 모의고사 시즌 2",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 2",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s049",
+  "name": "리얼트레이닝 모의고사 시즌 4",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 4",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s050",
+  "name": "리얼트레이닝 모의고사 시즌 5",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 5",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s051",
+  "name": "강대 모의고사 K 시즌 1",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 1",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s052",
+  "name": "강대 모의고사 K 시즌 2",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 2",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s053",
+  "name": "강대 모의고사 K 시즌 3",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "실모",
+  "period": "실모 · 시즌 3",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s055",
+  "name": "끝.날.끝",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "파이널",
+  "period": "파이널 · 수능 D-30 총정리",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s054",
+  "name": "모의고사 분석서",
+  "teacher": "임정환",
+  "subject": "통사",
+  "area": "통사",
+  "type": "기타",
+  "period": "3·6·8월 분석서",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s033",
+  "name": "[2028] 00 : 정석준의 생각",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "개념",
+  "period": "시즌 0 · 워밍업",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s035",
+  "name": "SEASON 1 Encode",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "개념",
+  "period": "시즌 1 · 문과반",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s038",
+  "name": "SEASON 1 CrossOut",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "개념",
+  "period": "시즌 1 · 이과반",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s037",
+  "name": "SEASON 2 Decode",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "N제",
+  "period": "시즌 2 · 문과반",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s039",
+  "name": "SEASON 2 Tricky",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "N제",
+  "period": "시즌 2 · 이과반",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s040",
+  "name": "인간실격 모의고사",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "실모",
+  "period": "시즌 1~2 · 실전 훈련",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s041",
+  "name": "강대K 모의고사",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "파이널",
+  "period": "시즌 3 · 파이널",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ },
+ {
+  "id": "s042",
+  "name": "인간실격 모의고사 (SEASON 3)",
+  "teacher": "정석준",
+  "subject": "통과",
+  "area": "통과",
+  "type": "파이널",
+  "period": "시즌 3 · 파이널",
+  "memo": "",
+  "status": "시작 전",
+  "progress": 0
+ }
+];
+const KEY = 'suneung28-curri-v1';
+const STATUS = ['시작 전','진행 중','완료','보류'];
+const CLS = {'시작 전':'','진행 중':'doing','완료':'done','보류':'hold'};
+const TYPES = ['개념','기출','N제','실모','파이널','기타'];
+const SUBJECTS = ['국어','수학','영어','통사','통과'];
+const AREA_ORDER = {
+  '국어':['독서와 작문','문학','화법과 언어'],
+  '수학':['확통','대수','미적'],
+  '영어':['영어'],
+  '통사':['통사'],
+  '통과':['통과']
+};
+
+let state = load();
+let ui = {tab:'전체', q:'', st:'전체', open:{}};
+
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if(s && Array.isArray(s.courses)) return s;
+  }catch(e){}
+  return {courses: structuredClone(SEED)};
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){ toast('저장 공간을 쓸 수 없어요'); }
+}
+const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const $ = id => document.getElementById(id);
+const pctOf = list => list.length ? Math.round(list.reduce((a,c)=>a+(c.progress||0),0)/list.length) : 0;
+
+function h(tag, attrs={}, ...kids){
+  const e = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){
+    if(k==='class') e.className = v;
+    else if(k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if(k==='dataset') Object.assign(e.dataset, v);
+    else if(v===true) e.setAttribute(k,'');
+    else if(v!==false && v!=null) e.setAttribute(k,v);
+  }
+  for(const kid of kids.flat()){
+    if(kid==null||kid===false) continue;
+    e.append(kid.nodeType ? kid : document.createTextNode(kid));
+  }
+  return e;
+}
+
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+/* ---------- update logic ---------- */
+function setStatus(c, s){
+  c.status = s;
+  if(s==='완료') c.progress = 100;
+  else if(s==='시작 전') c.progress = 0;
+  else if(s==='진행 중' && (c.progress===0||c.progress===100)) c.progress = c.progress===100 ? 90 : 5;
+}
+function setProgress(c, p){
+  c.progress = Math.max(0, Math.min(100, p));
+  if(c.progress===100) c.status='완료';
+  else if(c.progress===0 && c.status==='완료') c.status='시작 전';
+  else if(c.progress>0 && (c.status==='시작 전'||c.status==='완료')) c.status='진행 중';
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderHero(); renderTabs(); renderChips(); renderMain();
+}
+
+function renderHero(){
+  const all = state.courses;
+  const scope = ui.tab==='전체' ? all : all.filter(c=>c.subject===ui.tab);
+  $('heroLbl').textContent = (ui.tab==='전체' ? '전체' : ui.tab) + ' 진도';
+  $('heroPct').textContent = pctOf(scope)+'%';
+  $('heroBar').style.width = pctOf(scope)+'%';
+  const n = s => scope.filter(c=>c.status===s).length;
+  $('heroCnt').textContent = `${n('완료')} / ${scope.length} 강좌 완료`;
+  $('heroStats').replaceChildren(
+    ...STATUS.map(s=>h('span',{}, `${s} ${n(s)}`))
+  );
+}
+
+function renderTabs(){
+  const tabs = ['전체',...SUBJECTS];
+  $('tabs').replaceChildren(...tabs.map(t=>{
+    const list = t==='전체'?state.courses:state.courses.filter(c=>c.subject===t);
+    return h('button',{class:'tab'+(ui.tab===t?' on':''),onclick:()=>{ui.tab=t;render();window.scrollTo({top:0})}},
+      t, h('small',{}, pctOf(list)+'%'));
+  }));
+}
+
+function renderChips(){
+  $('chips').replaceChildren(...['전체',...STATUS].map(s=>
+    h('button',{class:'chip'+(ui.st===s?' on':''),onclick:()=>{ui.st=s;render()}}, s)));
+}
+
+function matches(c){
+  if(ui.tab!=='전체' && c.subject!==ui.tab) return false;
+  if(ui.st!=='전체' && c.status!==ui.st) return false;
+  const q = ui.q.trim().toLowerCase();
+  if(q && !(`${c.name} ${c.teacher} ${c.period} ${c.memo} ${c.type}`.toLowerCase().includes(q))) return false;
+  return true;
+}
+
+function renderMain(){
+  const main = $('main');
+  const subjects = ui.tab==='전체' ? SUBJECTS : [ui.tab];
+  const out = [];
+  const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.cid : null;
+
+  for(const subj of subjects){
+    const areas = [...new Set([...(AREA_ORDER[subj]||[]), ...state.courses.filter(c=>c.subject===subj).map(c=>c.area)])];
+    for(const area of areas){
+      const all = state.courses.filter(c=>c.subject===subj && c.area===area);
+      const list = all.filter(matches);
+      const filtering = ui.q.trim() || ui.st!=='전체';
+      if(!list.length && filtering) continue;
+      const key = subj+'/'+area;
+      const isOpen = key in ui.open ? ui.open[key] : (ui.tab!=='전체' || filtering);
+      const det = h('details',{class:'area',dataset:{key},open:isOpen,ontoggle:e=>{ui.open[key]=e.target.open}},
+        h('summary',{},
+          h('span',{class:'caret'},'▸'),
+          h('div',{}, h('div',{class:'area-title'}, (ui.tab==='전체'?subj+' · ':'')+area),
+                      h('div',{class:'area-sub cnt'}, `${all.filter(c=>c.status==='완료').length}/${all.length} 완료`)),
+          h('div',{class:'mini'}, h('i',{style:`width:${pctOf(all)}%`})),
+          h('span',{class:'area-sub pc'}, pctOf(all)+'%')),
+        h('div',{class:'list'},
+          list.map(card),
+          filtering ? null : h('button',{class:'addbtn',onclick:()=>openEdit(null,{subject:subj,area})}, '＋ 강좌 추가')));
+      out.push(det);
+    }
+  }
+  main.replaceChildren(...(out.length?out:[h('div',{class:'empty'},'조건에 맞는 강좌가 없어요')]));
+}
+
+function updateAreas(){
+  document.querySelectorAll('details.area').forEach(d=>{
+    const [subj,area]=d.dataset.key.split('/');
+    const all=state.courses.filter(c=>c.subject===subj&&c.area===area);
+    d.querySelector('.cnt').textContent=`${all.filter(c=>c.status==='완료').length}/${all.length} 완료`;
+    d.querySelector('.mini i').style.width=pctOf(all)+'%';
+    d.querySelector('.pc').textContent=pctOf(all)+'%';
+  });
+}
+
+function card(c){
+  const memo = h('textarea',{class:'memo',rows:1,placeholder:'메모 (선택)',dataset:{cid:c.id},
+    oninput:e=>{c.memo=e.target.value;save()}}); memo.value=c.memo||'';
+  const range = h('input',{type:'range',min:0,max:100,step:5,value:c.progress||0});
+  const out = h('output',{}, (c.progress||0)+'%');
+  const wrap = h('div',{class:'card '+CLS[c.status]});
+  const refreshCard = () => {
+    wrap.className='card '+CLS[c.status];
+    out.textContent=(c.progress||0)+'%'; range.value=c.progress||0;
+    wrap.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===c.status));
+    renderHero(); renderTabs(); updateAreas();
+  };
+  range.addEventListener('input',()=>{setProgress(c,+range.value);save();refreshCard()});
+  const step = d => h('button',{class:'step','aria-label':d>0?'진도 5% 올리기':'진도 5% 내리기',onclick:()=>{setProgress(c,(c.progress||0)+d);save();refreshCard()}}, d>0?'＋':'－');
+  const wait = /대기|확인/.test(c.name+c.period);
+  wrap.append(
+    h('div',{class:'head'},
+      h('div',{},
+        h('div',{class:'name'}, c.name),
+        h('div',{class:'meta'},
+          h('span',{class:'badge'}, c.type),
+          c.teacher&&h('span',{}, c.teacher),
+          c.period&&h('span',{}, '· '+c.period),
+          wait&&h('span',{class:'badge wait'},'공지·확인 대기'))),
+      h('button',{class:'edit','aria-label':'수정',onclick:()=>openEdit(c)},'⋯')),
+    h('div',{class:'seg'}, STATUS.map(s=>h('button',{class:s===c.status?'on':'',dataset:{s},onclick:()=>{setStatus(c,s);save();refreshCard()}}, s))),
+    h('div',{class:'prog'}, step(-5), range, step(5), out),
+    memo
+  );
+  return wrap;
+}
+
+/* ---------- edit dialog ---------- */
+function openEdit(c, preset={}){
+  const isNew = !c;
+  const d = c ? {...c} : {id:uid(),name:'',teacher:'',subject:preset.subject||'국어',area:preset.area||'',type:'개념',period:'',memo:'',status:'시작 전',progress:0};
+  const f = $('editForm');
+  const inp = (k,label,extra={}) => h('label',{}, label, h('input',{name:k,value:d[k]||'',...extra}));
+  const subjSel = h('select',{name:'subject'}, SUBJECTS.map(s=>h('option',{value:s,selected:s===d.subject},s)));
+  const typeSel = h('select',{name:'type'}, TYPES.map(s=>h('option',{value:s,selected:s===d.type},s)));
+  const areaInp = h('input',{name:'area',value:d.area,list:'areas',required:true});
+  const dl = h('datalist',{id:'areas'}, [...new Set(Object.values(AREA_ORDER).flat())].map(a=>h('option',{value:a})));
+  f.replaceChildren(
+    h('h2',{}, isNew?'강좌 추가':'강좌 수정'),
+    inp('name','강좌/교재명',{required:true}),
+    h('div',{class:'two'}, inp('teacher','강사'), h('label',{},'유형',typeSel)),
+    h('div',{class:'two'}, h('label',{},'과목',subjSel), h('label',{},'영역',areaInp,dl)),
+    inp('period','시기/회차'),
+    h('div',{class:'btns'},
+      !isNew&&h('button',{type:'button',class:'btn danger',onclick:()=>{
+        if(confirm('이 강좌를 삭제할까요?')){state.courses=state.courses.filter(x=>x.id!==d.id);save();$('editDlg').close();render()}}},'삭제'),
+      h('button',{type:'button',class:'btn',onclick:()=>$('editDlg').close()},'취소'),
+      h('button',{type:'submit',class:'btn primary'},'저장'))
+  );
+  f.onsubmit = e => {
+    const fd = new FormData(f);
+    for(const k of ['name','teacher','subject','area','type','period']) d[k]=(fd.get(k)||'').toString().trim();
+    if(isNew) state.courses.push(d); else Object.assign(c,d);
+    save(); render();
+  };
+  $('editDlg').showModal();
+}
+
+/* ---------- settings ---------- */
+$('menuBtn').onclick = () => $('menuDlg').showModal();
+$('q').addEventListener('input',e=>{ui.q=e.target.value;renderMain()});
+$('exportBtn').onclick = () => {
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a = h('a',{href:URL.createObjectURL(blob),download:`28-curri-backup-${new Date().toISOString().slice(0,10)}.json`});
+  document.body.append(a); a.click(); a.remove(); toast('백업 파일을 저장했어요');
+};
+$('importBtn').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const s = JSON.parse(await f.text());
+    if(!Array.isArray(s.courses)) throw 0;
+    if(confirm('현재 기록을 이 백업으로 바꿀까요?')){ state={courses:s.courses}; save(); render(); $('menuDlg').close(); toast('불러왔어요'); }
+  }catch(err){ toast('올바른 백업 파일이 아니에요'); }
+  e.target.value='';
+};
+$('resetBtn').onclick = () => {
+  if(confirm('모든 진도·메모가 지워지고 처음 상태로 돌아가요. 계속할까요?')){
+    state={courses:structuredClone(SEED)}; save(); render(); $('menuDlg').close(); toast('초기화했어요');
+  }
+};
+
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
