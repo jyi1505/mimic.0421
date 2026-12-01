@@ -1881,6 +1881,28 @@ const CAT = {
   '한국사':[]}
 };
 const FLOW_SITES = ['mega','mimac']; // 강좌 선택에 쓰는 사이트
+/* 국어·수학: 세부 과목 이름이 없는 강좌는 세부 과목별로 나눠서 담을 수 있게 (예: 수분감 → 수분감 · 대수 / 미적분Ⅰ / 확률과 통계) */
+(function(){
+  const KEY={'국어':/화법|언어|문법|화언|독서|독해|비문학|독작|작문|RNP|문학|고전|시가|현대시|산문|작품|듀스트라다무스/,
+             '수학':/대수|미적|미분|적분|확률|확통|통계/};
+  const SKIP=/중학|중등|도형|NOBAE|파운데이션|LEET|배경지식/;
+  const STG=['개념','실전개념','기출','N제'];
+  for(const site of ['mega','mimac']){
+    for(const subj of ['국어','수학']){
+      const L=CAT[site]&&CAT[site][subj]; if(!L) continue;
+      for(const t of L){
+        if(!t[1]) continue;
+        const out=[];
+        for(const c of t[1]){
+          if(STG.includes(c[0]) && !KEY[subj].test(c[1]) && !SKIP.test(c[1]+' '+(c[2]||''))){
+            for(const sb of SUBS[subj]) out.push([c[0], c[1]+' · '+sb, c[2]]);
+          } else out.push(c);
+        }
+        t[1]=out;
+      }
+    }
+  }
+})();
 const SUBJ_ORDER = ['국어','영어','수학','통과','통사','한국사'];
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl = s => (SUBJ[s]||[s])[0];
