@@ -4190,6 +4190,10 @@ async function vfRun(){
   [['국어 백분위',d.korean.percentile],['국어 등급',d.korean.grade],['수학 백분위',d.math.percentile],['수학 등급',d.math.grade],['영어 등급',d.english.grade],['한국사 등급',d.korean_history.grade],['사회 등급',d.social.grade],['과학 등급',d.science.grade]].concat(VF_ABS.indexOf(VF.exam)>=0?[]:[['사회 백분위',d.social.percentile],['과학 백분위',d.science.percentile]]).forEach(q=>{ if(q[1]==null) miss.push(q[0]); });
   add('AI 판독',d.is_transcript&&d.readable&&d.confidence!=='low'&&!miss.length,
     !d.is_transcript?'교육청 성적통지표로 보이지 않아요':(!d.readable||d.confidence==='low')?'글씨를 확신하고 읽을 수 없어요. 더 가까이, 밝게 다시 찍어줘':miss.length?`읽지 못한 칸이 있어요: ${miss.join(', ')}`:'성적통지표를 읽었어요');
+  { const cut50=[40,35,30,25,20,15,10,5], cut100=[90,80,70,60,50,40,30,20], gOf=(x,c)=>{ for(let i=0;i<c.length;i++) if(x>=c[i]) return i+1; return 9; }, bad=[], abs=VF_ABS.indexOf(VF.exam)>=0;
+    const ck=(nm,o,c)=>{ if(o&&o.raw!=null&&o.grade!=null&&gOf(o.raw,c)!==o.grade) bad.push(`${nm} 원점수 ${o.raw}는 ${gOf(o.raw,c)}등급인데 ${o.grade}등급으로 읽혔어요`); };
+    ck('영어',d.english,cut100); ck('한국사',d.korean_history,cut50); if(abs){ ck('통합사회',d.social,cut50); ck('통합과학',d.science,cut50); }
+    if(bad.length) add('원점수·등급 일치',false,bad.join(' / ')+' → AI가 잘못 읽은 것 같아요. 다시 요청해줘'); }
   add('위변조 흔적',!d.looks_edited&&!d.is_screen_photo,d.looks_edited?'숫자를 고치거나 덧붙인 흔적이 보여요':d.is_screen_photo?'화면을 찍은 사진이에요. 종이 성적표를 직접 찍어줘':'이상한 흔적이 없어요');
   const official=VF_EXAMS.find(q=>q[0]===d.exam_date), exam=d.exam_date?new Date(+d.exam_date.slice(0,4),+d.exam_date.slice(5,7)-1,+d.exam_date.slice(8,10)):null;
   add('공식 시행일',!!official&&dayN(exam)<=tn,official?(dayN(exam)<=tn?`${d.exam_date} · ${official[1]}`:'아직 안 본 시험이에요'):(d.exam_date?`${d.exam_date}은 공식 시행일이 아니에요`:'성적표에서 실시일을 읽지 못했어요'));

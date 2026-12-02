@@ -28,12 +28,12 @@ Return this JSON object:
  "exam_date": string|null,  // the 실시일 printed in the header, as YYYY-MM-DD
  "exam_title": string|null, // e.g. the header title line, without any personal info
  "grade_level": 1|2|3|null, // 학년 of the exam named in the title (고1/고2/고3)
- "korean":  {"percentile": number|null, "grade": integer|null},  // 국어 row: 전국백분위 (keep 2 decimals) and 등급
- "math":    {"percentile": number|null, "grade": integer|null},  // 수학 row
- "english": {"grade": integer|null},          // 영어: the number inside 「원점수에 의한 등급 ( )」
- "korean_history": {"grade": integer|null},   // 한국사: the number inside 「원점수에 의한 등급 ( )」
- "social":  {"percentile": number|null, "grade": integer|null},  // 탐구 영역 「사회」 row
- "science": {"percentile": number|null, "grade": integer|null},  // 탐구 영역 「과학」 row
+ "korean":  {"raw": number|null, "percentile": number|null, "grade": integer|null},  // 국어 row: 득점(원점수), 전국백분위 (keep 2 decimals) and 등급
+ "math":    {"raw": number|null, "percentile": number|null, "grade": integer|null},  // 수학 row (its own row: its own 득점, 전국백분위, 등급)
+ "english": {"raw": number|null, "grade": integer|null},          // 영어: 득점, and the number inside 「원점수에 의한 등급 ( )」
+ "korean_history": {"raw": number|null, "grade": integer|null},   // 한국사: 득점, and the number inside 「원점수에 의한 등급 ( )」
+ "social":  {"raw": number|null, "percentile": number|null, "grade": integer|null},  // 탐구 영역 「사회」 row
+ "science": {"raw": number|null, "percentile": number|null, "grade": integer|null},  // 탐구 영역 「과학」 row
  "combo_korean_math_inquiry_percentile": number|null, // 「기타 참고 자료」 table, row 「국어+수학+사회·과학탐구」, column 백분위 (2 decimals)
  "looks_edited": boolean,   // visible signs of digital editing, overlaid or pasted digits, mismatched fonts, erased areas
  "is_screen_photo": boolean,// photographed from a monitor/phone screen instead of paper
@@ -41,7 +41,7 @@ Return this JSON object:
  "notes": string            // at most 100 characters, no personal info
 }
 Grades are integers 1-9. Percentiles are numbers 0-100.
-Only copy numbers that are actually printed. Some exams (e.g. 고1 3월) grade 통합사회/통합과학 on an absolute scale, so those rows have a 등급 but NO 백분위: return percentile null for them and never guess one.`;
+Reading rules: the photo may be tilted. Read each subject row on its own line of the table (국어, 수학, 영어, 한국사, 사회, 과학). In the top table, the 「원점수에 의한 등급 ( )」 entries on the right belong, from top to bottom, to 영어, 한국사, 사회, 과학 in that order; match each one to its row's 득점 (raw) value, and do not shift them. For 국어 and 수학 the percentile is the 전국백분위 column and the grade is the 등급 column right after it, in that same row. Only copy numbers that are actually printed. Some exams (e.g. 고1 3월) grade 통합사회/통합과학 on an absolute scale, so those rows have a 등급 but NO 백분위: return percentile null for them and never guess one.`;
 
 function promptProgress(course) {
   return `The image should be a screenshot from a Korean online-lecture site or app showing the progress (진도율, %) of lectures.
@@ -66,7 +66,7 @@ const bool = v => v === true;
 const intIn = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi) ? v : null;
 const num = (v, lo, hi) => (typeof v === 'number' && isFinite(v) && v >= lo && v <= hi) ? Math.round(v * 100) / 100 : null;
 const conf = v => (v === 'high' || v === 'medium' || v === 'low') ? v : 'low';
-const sub = (o, withPct) => { o = o && typeof o === 'object' ? o : {}; const r = { grade: intIn(o.grade, 1, 9) }; if (withPct) r.percentile = num(o.percentile, 0, 100); return r; };
+const sub = (o, withPct) => { o = o && typeof o === 'object' ? o : {}; const r = { grade: intIn(o.grade, 1, 9), raw: num(o.raw, 0, 100) }; if (withPct) r.percentile = num(o.percentile, 0, 100); return r; };
 
 function cleanTranscript(j) {
   const d = typeof j.exam_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(j.exam_date) ? j.exam_date : null;
@@ -113,7 +113,7 @@ function sameOrigin(req) {
 
 
 /* ---- Gemini: 쓸 수 있는 모델을 찾아가며 읽는다 (모델 이름이 바뀌거나 막혀도 자동으로 다음 모델) ---- */
-const GEMINI_STATIC = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+const GEMINI_STATIC = ['gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
 const G_BAD = /image|tts|embed|live|audio|robot|imagen|veo|aqa|computer|learnlm|gemma|native/i;
 const gUrl = m => 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent';
 async function geminiList(key, ms) {
