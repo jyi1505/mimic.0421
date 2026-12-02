@@ -1400,6 +1400,37 @@ body.booting #intro#intro#intro,body.booting #intro#intro#intro *,body.booting #
  text-shadow:0 .05em 0 rgba(5,15,70,.55),0 .1em .14em rgba(0,0,40,.55),0 0 .32em rgba(90,170,255,.95),0 0 .7em rgba(60,130,255,.7)!important}
 #intro .ititle .tco{color:#e8a300!important;-webkit-text-fill-color:#e8a300!important;
  text-shadow:0 .05em 0 rgba(90,50,0,.55),0 0 .3em rgba(255,210,90,.9)!important}
+
+/* ---- v54: 인강 고르기 · 전환 화면 배경 꾸미기 ---- */
+.fdeco{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#flow>.fhead,#flow>.fbody{position:relative;z-index:2}
+.fdeco .fg{position:absolute;width:84vmax;height:84vmax;border-radius:50%;opacity:.3;background:radial-gradient(closest-side,var(--gc),transparent);animation:fbr 9s ease-in-out infinite alternate}
+.fdeco .g1{left:-46vmax;top:-46vmax;--gc:#1c6dff}.fdeco .g2{right:-46vmax;top:-46vmax;--gc:#5a62e0;animation-delay:-2s}
+.fdeco .g3{left:-46vmax;bottom:-46vmax;--gc:#12b3a6;animation-delay:-4s}.fdeco .g4{right:-46vmax;bottom:-46vmax;--gc:#8d9bbd;animation-delay:-6s}
+@keyframes fbr{from{opacity:.2;transform:scale(.94)}to{opacity:.42;transform:scale(1.06)}}
+.fdeco .fwm{position:absolute;background:#fff;opacity:.08;-webkit-mask:var(--wm) center/contain no-repeat;mask:var(--wm) center/contain no-repeat;animation:fwf 15s ease-in-out infinite alternate}
+.fdeco .w1{left:-4%;top:30%;width:44%;height:22%;--r:-7deg}.fdeco .w2{right:-5%;top:24%;width:42%;height:22%;--r:6deg;animation-delay:-3s}
+.fdeco .w3{left:-3%;bottom:7%;width:42%;height:22%;--r:5deg;animation-delay:-6s}.fdeco .w4{right:-4%;bottom:9%;width:44%;height:22%;--r:-6deg;animation-delay:-9s}
+@keyframes fwf{from{transform:translateY(-1.2vh) rotate(var(--r))}to{transform:translateY(1.4vh) rotate(calc(var(--r) + 2deg))}}
+.fdeco .fr{position:absolute;left:50%;top:22%;width:min(72vmin,640px);aspect-ratio:1;margin:calc(min(72vmin,640px) / -2) 0 0 calc(min(72vmin,640px) / -2);border-radius:50%;border:2px dashed rgba(190,215,255,.3);animation:lspin 40s linear infinite}
+.fdeco .fr.r2{width:min(48vmin,430px);margin:calc(min(48vmin,430px) / -2) 0 0 calc(min(48vmin,430px) / -2);border:1.5px solid rgba(190,215,255,.24);animation-direction:reverse;animation-duration:28s}
+.fdeco .fray{position:absolute;left:50%;top:22%;width:150vmin;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(170,215,255,.2) 0 3deg,transparent 3deg 12deg);-webkit-mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 30%,transparent 62%);mask-image:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 30%,transparent 62%);animation:fray 90s linear infinite}
+@keyframes fray{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.fdeco .fsw{position:absolute;top:-20%;bottom:-20%;left:0;width:18%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-200%) skewX(-14deg);animation:fsw 11s ease-in-out infinite}
+@keyframes fsw{0%,55%{transform:translateX(-200%) skewX(-14deg)}100%{transform:translateX(700%) skewX(-14deg)}}
+.txf .fr,.txf .fray{top:50%}
+.txf .fwm{opacity:.12}
+.txl{position:absolute;left:50%;top:50%;width:min(24vmin,190px);height:auto;margin:calc(min(24vmin,190px) / -2) 0 0 calc(min(24vmin,190px) / -2);border-radius:22%;box-shadow:0 0 3rem rgba(130,185,255,.9),0 .8rem 1.6rem rgba(0,0,0,.4);animation:txp .8s cubic-bezier(.2,1.25,.3,1) both}
+@keyframes txp{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+/* 사용방법 꼭 읽어봐: 눈에 확 띄게 */
+#intro .ugb{margin-top:1.5rem;padding:.2rem .6rem;gap:.15rem}
+#intro .ugb span{padding:.6rem 1.7rem;font-size:1.22rem;font-weight:900;letter-spacing:.04em;color:#3a2200;border:2px solid #fff3c4;background:linear-gradient(180deg,#ffe58a,#ffbf3a);box-shadow:0 0 0 .22rem rgba(255,215,100,.28),0 .5rem 1.4rem rgba(0,0,0,.4),0 0 2.2rem rgba(255,200,70,.7);animation:ugPulse 1.8s ease-in-out infinite}
+#intro .ugb:active span{background:linear-gradient(180deg,#ffd35c,#f2a91e)}
+#intro .ugb em{position:absolute;z-index:4;right:-.2rem;top:-.55rem;font-style:normal;font-size:.8rem;font-weight:900;color:#fff;background:#ff2d3d;border:2px solid #fff;border-radius:99px;padding:.12rem .6rem;transform:rotate(8deg);box-shadow:0 .2rem .6rem rgba(0,0,0,.4);animation:ugWob 1.8s ease-in-out infinite}
+#intro .ugb small{display:block;margin-top:.15rem;font-size:.86rem;font-weight:700;color:#ffe9a8;letter-spacing:.02em;text-shadow:0 .1em .4em rgba(0,0,0,.6)}
+#intro .ugb i{color:#ffd45e;font-size:1.6rem;text-shadow:0 0 .8rem rgba(255,200,70,.9)}
+@keyframes ugPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ugWob{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-4deg) scale(1.1)}}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -1450,7 +1481,7 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
       <div class="isub">2028학년도 수능 인강 커리</div>
       <h1 class="ititle">메가맥 <span class="tco">:</span> 인강 관리</h1>
       <button class="start" id="start"><span>시작하기</span></button>
-      <button class="ugb" id="ugBtn" type="button"><span>📖 사용방법 보기</span><i>⌄</i></button>
+      <button class="ugb" id="ugBtn" type="button"><em>필독!</em><span>📖 사용방법 꼭 읽어봐</span><small>처음이면 먼저 보면 훨씬 쉬워!</small><i>⌄</i></button>
     </div>
   </div>
 </section>
@@ -1487,7 +1518,7 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
 </div>
 
 <section id="flow" aria-label="강좌 고르기">
-  <div class="fband"></div><div class="fsp" id="fSp"></div>
+  <div class="fband"></div><div class="fdeco" aria-hidden="true"><i class="fg g1"></i><i class="fg g2"></i><i class="fg g3"></i><i class="fg g4"></i><i class="fray"></i><i class="fr"></i><i class="fr r2"></i><b class="fwm w1" style="--wm:url(sites/wd-mega.png)"></b><b class="fwm w2" style="--wm:url(sites/wd-mimac.png)"></b><b class="fwm w3" style="--wm:url(sites/wd-etoos.png)"></b><b class="fwm w4" style="--wm:url(sites/wd-sidae.png)"></b><i class="fsw"></i></div><div class="fsp" id="fSp"></div>
   <header class="fbar"><button id="fBack">← 이전</button><span class="sp"></span><div class="fdots" id="fDots"></div><span class="sp"></span><button class="x" id="fClose" aria-label="닫기">✕</button></header>
   <div class="fhead"><div class="fkick" id="fKick"></div><h2 id="fTitle"></h2><p id="fSub"></p><div class="fcrumb" id="fCrumb"></div></div>
   <div class="fbody" id="fBody"></div>
@@ -2938,13 +2969,14 @@ render();
   const sp=document.getElementById('spark');
   if(sp){ let h=''; for(let i=0;i<54;i++){ const L=i%2===0; const x=L?Math.random()*52:48+Math.random()*52; h+=`<i style="--sc:${L?'#6fa8ff':'#6fe3ee'};left:${x}%;top:${20+Math.random()*75}%;--d:${(3+Math.random()*4).toFixed(1)}s;--l:${((L?.8:2.0)+Math.random()*4).toFixed(1)}s"></i>`; } sp.innerHTML=h; }
   const intro=document.getElementById('intro');
+  const FDECO='<i class="fg g1"></i><i class="fg g2"></i><i class="fg g3"></i><i class="fg g4"></i><i class="fray"></i><i class="fr"></i><i class="fr r2"></i><b class="fwm w1" style="--wm:url(sites/wd-mega.png)"></b><b class="fwm w2" style="--wm:url(sites/wd-mimac.png)"></b><b class="fwm w3" style="--wm:url(sites/wd-etoos.png)"></b><b class="fwm w4" style="--wm:url(sites/wd-sidae.png)"></b><i class="fsw"></i>';
   let going=false;
   document.getElementById('start').onclick=(ev)=>{
     if(going) return; going=true;
     const r=ev.currentTarget.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
     const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
     const mk=(cls)=>{ const d=document.createElement('div'); d.className='tx '+cls; d.style.clipPath=d.style.webkitClipPath=`circle(0px at ${x}px ${y}px)`; document.body.appendChild(d); return d; };
-    const ring=mk('txr'), fill=mk('txf');
+    const ring=mk('txr'), fill=mk('txf'); fill.innerHTML='<div class="fdeco">'+FDECO+'</div><img class="txl" src="logo.png" alt="">';
     intro.classList.add('zoomout');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       const go=(d,rad)=>{ d.style.clipPath=d.style.webkitClipPath=`circle(${rad}px at ${x}px ${y}px)`; };
