@@ -9,7 +9,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MEGAMAC">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>html,body{background:#050a1c}body.booting{background:#050a1c}</style>
+<style>html,body{background:#050a1c}body.booting{background:#050a1c}
+details.subsec{margin:14px 0 6px;border-radius:18px;background:#fff;box-shadow:0 2px 12px rgba(20,40,90,.08);border-left:7px solid var(--ac,#2f9e44);overflow:hidden}
+details.subsec>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.subsec>summary::-webkit-details-marker{display:none}
+details.subsec .caret{display:inline-block;transition:transform .2s;color:var(--ac,#2f9e44);font-size:16px}
+details.subsec[open]>summary .caret{transform:rotate(90deg)}
+details.subsec .sstt{font-size:22px;font-weight:800;color:#12233f}
+details.subsec .ssn{padding:3px 11px;border-radius:99px;background:color-mix(in srgb,var(--ac,#2f9e44) 14%,#fff);color:var(--ac,#2f9e44);font-weight:700;font-size:13px}
+details.subsec .ssd{margin-left:auto;font-size:13px;color:#6b7893}
+details.subsec .ssp{font-weight:800;font-size:15px;color:#12233f;min-width:42px;text-align:right}
+details.subsec .subbody{padding:2px 14px 14px;background:rgba(20,40,90,.025)}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2113,7 +2124,10 @@ function setProgress(c, p){
 
 /* ---------- render ---------- */
 function render(){
-  renderHero(); renderTabs(); renderSubs(); renderChips(); renderMain(); renderSide();
+  /* 한 부분에서 오류가 나도 나머지(특히 목록/현황)는 꼭 다시 그리기 */
+  let bad=null;
+  for(const f of [renderHero,renderTabs,renderSubs,renderChips,renderMain,renderSide]){ try{ f(); }catch(e){ bad=bad||e; console.error(e); } }
+  if(bad){ try{ toast('화면 갱신 오류: '+(bad.message||bad)); }catch(_){} }
 }
 
 function renderHero(){
@@ -2184,16 +2198,17 @@ function renderMain(){
       if(sub && ui.tab===subj && ui.sub!=='전체' && ui.sub!==sub) continue;
       const base = state.courses.filter(c=>c.subject===subj && (!sub || subOf(c)===sub));
       const areas = [...new Set([...(AREA_ORDER[subj]||[]), ...base.map(c=>c.area)])];
+      const filtering = ui.q.trim() || ui.st!=='전체';
+      const groups = [];
       for(const area of areas){
         const all = base.filter(c=>c.area===area);
         const list = all.filter(matches);
-        const filtering = ui.q.trim() || ui.st!=='전체';
         if(!all.length) continue;
         if(!list.length && filtering) continue;
         const key = subj+'/'+(sub||'')+'/'+area;
         const isOpen = key in ui.open ? ui.open[key] : true;
-        const title = (ui.tab==='전체'?sl(subj)+' · ':'')+(sub?sub+' · ':'')+area;
-        const det = h('details',{class:'area',dataset:{key},open:isOpen,ontoggle:e=>{ui.open[key]=e.target.open}},
+        const title = sub ? area : (ui.tab==='전체'?sl(subj)+' · ':'')+area;
+        groups.push(h('details',{class:'area',dataset:{key},open:isOpen,ontoggle:e=>{ui.open[key]=e.target.open}},
           h('summary',{},
             h('span',{class:'caret'},'▸'),
             h('div',{}, h('div',{class:'area-title'}, title),
@@ -2202,9 +2217,22 @@ function renderMain(){
             h('span',{class:'area-sub pc'}, pctOf(all)+'%')),
           h('div',{class:'list'},
             list.map(card),
-            filtering ? null : h('button',{class:'addbtn',onclick:()=>openEdit(null,{subject:subj,area,sub,type:AREA_ORDER[subj].includes(area)?area:'개념'})}, '＋ 직접 추가')));
-        out.push(det);
+            filtering ? null : h('button',{class:'addbtn',onclick:()=>openEdit(null,{subject:subj,area,sub,type:AREA_ORDER[subj].includes(area)?area:'개념'})}, '＋ 직접 추가'))));
       }
+      if(!sub){ out.push(...groups); continue; }
+      if(!base.length || !groups.length) continue;
+      const skey = 'S/'+subj+'/'+sub;
+      const onlyOne = ui.tab===subj && ui.sub!=='전체';
+      const sOpen = filtering || onlyOne || (skey in ui.open ? ui.open[skey] : false);
+      const dn = base.filter(c=>c.status==='완료').length;
+      out.push(h('details',{class:'subsec',dataset:{skey},style:'--ac:'+((SUBJ[subj]&&SUBJ[subj][2])||'#2f9e44'),open:sOpen,ontoggle:e=>{ ui.open[skey]=e.target.open; }},
+        h('summary',{},
+          h('span',{class:'caret'},'▸'),
+          h('b',{class:'sstt'}, (ui.tab==='전체'?sl(subj)+' · ':'')+sub),
+          h('span',{class:'ssn'}, base.length+'강좌'),
+          h('span',{class:'ssd'}, dn+'/'+base.length+' 완료'),
+          h('span',{class:'ssp'}, pctOf(base)+'%')),
+        h('div',{class:'subbody'}, ...groups)));
     }
   }
   main.replaceChildren(...(out.length?out:[h('div',{class:'empty'},'조건에 맞는 강좌가 없어요')]));
@@ -2217,6 +2245,12 @@ function updateAreas(){
     d.querySelector('.cnt').textContent=`${all.filter(c=>c.status==='완료').length}/${all.length} 완료`;
     d.querySelector('.mini i').style.width=pctOf(all)+'%';
     d.querySelector('.pc').textContent=pctOf(all)+'%';
+  });
+  document.querySelectorAll('details.subsec').forEach(d=>{
+    const [,subj,sub]=d.dataset.skey.split('/');
+    const b=state.courses.filter(c=>c.subject===subj&&subOf(c)===sub);
+    d.querySelector('.ssd').textContent=b.filter(c=>c.status==='완료').length+'/'+b.length+' 완료';
+    d.querySelector('.ssp').textContent=pctOf(b)+'%';
   });
 }
 
