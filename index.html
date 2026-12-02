@@ -1292,7 +1292,7 @@ body.intro-on,body.booting{background:#050a1c!important}
 @media (max-width:640px){.mrc{min-height:76px}.cv{width:36px;height:36px}.cv.e u,.cv.o u{width:16px;height:16px;margin:-8px 0 0 -8px}.cv.e u:nth-child(1),.cv.o u:nth-child(1){transform:translate(0,-7.5px)}.cv.e u:nth-child(2),.cv.o u:nth-child(2){transform:translate(0,7.5px)}.cv.e u:nth-child(3),.cv.o u:nth-child(3){transform:translate(-7.5px,0)}.cv.e u:nth-child(4),.cv.o u:nth-child(4){transform:translate(7.5px,0)}.cv.m u{width:20px;height:20px;margin:-10px 0 0 -10px}.cv .ck{font-size:14px}.pwc small{display:none}.pbar b{font-size:11px}.pbar{padding:0 5px}}
 
 /* ---- v50: 1년 블록 편집 · 저장/취소 · 귀여운 안내 ---- */
-.ygb{grid-auto-rows:76px!important}
+.ygb{grid-auto-rows:76px}
 .hintc{display:flex;align-items:center;gap:9px;margin:8px 16px 4px;padding:9px 14px;border-radius:14px;background:linear-gradient(135deg,#f3f6ff,#eaf5ff);border:1.5px dashed #c3d3f6;color:#4a5b8f;font-size:13px;font-weight:700;line-height:1.45}
 .hintc .e{font-size:18px;flex:none}
 .hintc.in{margin:0}
@@ -1443,6 +1443,84 @@ body.booting #intro#intro#intro,body.booting #intro#intro#intro *,body.booting #
 .mtb button:active{transform:scale(.98)}
 .mtp{animation:mtIn .35s ease both}
 @keyframes mtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---- v57: 사용방법·데이터 버튼, 데이터 옮기기 창 ---- */
+.fbt{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:45;display:flex;gap:8px}
+body.intro-on .fbt,body.booting .fbt{display:none}
+.fbt button{border:1.5px solid rgba(255,255,255,.7);border-radius:99px;padding:.55em 1em;font-size:13px;font-weight:800;font-family:inherit;color:#fff;background:rgba(20,40,120,.82);box-shadow:0 6px 18px rgba(10,20,70,.35);cursor:pointer}
+.fbt button:first-child{background:linear-gradient(180deg,#ffd45e,#ffb02e);color:#3a2200;border-color:#fff3c4}
+#syncDlg{border:0;border-radius:22px;padding:0;max-width:min(92vw,520px);width:100%;box-shadow:0 24px 60px rgba(0,0,30,.5)}
+#syncDlg::backdrop{background:rgba(5,10,40,.6)}
+.sdl{padding:20px;display:grid;gap:12px;font-family:inherit;color:#1a2250}
+.sdl h3{margin:0;font-size:20px}.sdl p{margin:0;font-size:13.5px;line-height:1.55;color:#4a5584}
+.sds{display:grid;gap:6px;padding:12px;border-radius:16px;background:#f2f5fd}.sds b{font-size:15px}
+.sdl textarea{width:100%;box-sizing:border-box;border:1.5px solid #d3dcf3;border-radius:12px;padding:10px;font-size:12px;font-family:monospace;resize:none;background:#fff;color:#1a2250}
+.sdl button{border:0;border-radius:12px;padding:.7em 1em;font-weight:800;font-family:inherit;font-size:14px;color:#fff;background:linear-gradient(135deg,#1f3fc8,#2f6bff);cursor:pointer}
+.sdl .sdx{background:#e7ecf8;color:#34406e}
+
+/* ---- v57: 등급 칩 안내 · 선생님 선택 네온 ---- */
+.lvh{text-align:center;color:#ffe9a8;font-size:.9em;font-weight:700;margin:-.2em 0 .6em}
+#flow .fdeco .fray,#flow .fdeco .fr{display:none}
+#flow .fdeco::before{content:"";position:absolute;inset:max(14px,env(safe-area-inset-top)) 14px 14px;pointer-events:none;opacity:.9;animation:nbr 3s ease-in-out infinite;filter:drop-shadow(0 0 5px #5ce1ff) drop-shadow(0 0 12px rgba(92,225,255,.6));
+ background:linear-gradient(#7be8ff,#7be8ff) left top/52px 2px no-repeat,linear-gradient(#7be8ff,#7be8ff) left top/2px 52px no-repeat,linear-gradient(#b987ff,#b987ff) right top/52px 2px no-repeat,linear-gradient(#b987ff,#b987ff) right top/2px 52px no-repeat,linear-gradient(#b987ff,#b987ff) left bottom/52px 2px no-repeat,linear-gradient(#b987ff,#b987ff) left bottom/2px 52px no-repeat,linear-gradient(#7be8ff,#7be8ff) right bottom/52px 2px no-repeat,linear-gradient(#7be8ff,#7be8ff) right bottom/2px 52px no-repeat}
+@keyframes nbr{0%,100%{opacity:.6}50%{opacity:1}}
+#flow .fdeco .fsw{left:0;width:3px;top:-20%;bottom:-20%;background:linear-gradient(180deg,transparent,#5ce1ff 35%,#b987ff 65%,transparent);box-shadow:0 0 14px 3px rgba(92,225,255,.65),0 0 34px 6px rgba(130,110,255,.35);transform:translateX(-10vw) rotate(16deg);animation:fswn 10s ease-in-out infinite}
+@keyframes fswn{0%,45%{transform:translateX(-10vw) rotate(16deg);opacity:0}52%{opacity:1}92%{opacity:1}100%{transform:translateX(112vw) rotate(16deg);opacity:0}}
+#flow .fhead h2{text-shadow:0 0 .08em #fff,0 0 .28em #5ce1ff,0 0 .7em rgba(61,123,255,.95),0 .1em .2em rgba(0,0,40,.5)}
+#flow .fhead h2::after{content:"";display:block;margin:.14em auto 0;width:3.4em;height:3px;border-radius:3px;background:linear-gradient(90deg,#5ce1ff,#b987ff);box-shadow:0 0 .6em #5ce1ff,0 0 1.3em rgba(92,160,255,.9);animation:nbr 2.6s ease-in-out infinite}
+#flow .fkick{text-shadow:0 0 .6em rgba(92,225,255,.9)}
+
+/* ---- v57: 1년 계획 = 한 화면 전체 ---- */
+body[data-view=plan] .left{display:none!important}
+body[data-view=plan] .wrap{max-width:none!important;display:block!important;padding:0 14px 60px!important}
+body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px)!important}
+.ytop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 2px}
+.ytt{flex:1;min-width:220px}.ytt h2{margin:0;font-size:22px;letter-spacing:-.02em;color:var(--ink)}.ytt p{margin:3px 0 0;font-size:12.5px;font-weight:700;color:var(--sub)}
+.yback{border:0;border-radius:99px;padding:11px 18px;font-weight:900;font-size:15px;font-family:inherit;color:#fff;background:linear-gradient(135deg,#1f3fc8,#2f6bff);box-shadow:0 8px 18px rgba(40,90,255,.35);cursor:pointer}
+.ynav{display:flex;gap:6px}.ynav button{border:1.5px solid #cfd9f3;background:#fff;color:#2f4bd0;border-radius:99px;padding:9px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer}
+.vplan .yg{--lw:72px}
+.vplan .ygbar{padding:6px 8px 10px;margin:0 2px;border-radius:12px}
+.vplan .ygbar b{font-size:12.5px;-webkit-line-clamp:3}.vplan .ygbar small{font-size:10.5px}
+.vplan .ygb{grid-auto-rows:80px;gap:6px 0}
+.vplan .ygh span{font-size:12.5px}.vplan .ygn b{font-size:14px}.vplan .ygn{padding-left:9px}
+
+.vplan .ygb:not(.emp){grid-auto-rows:var(--rh,80px)}
+.vplan .yg0{display:flex;flex-wrap:wrap;align-items:center;padding-top:10px}
+.vplan .yge{padding:0 6px 8px 14px}.vplan .ygl{flex:1;padding:0 12px 8px;align-items:center}
+.vplan .ygscroll,.vplan .yg0>.hintc{flex:0 0 100%;min-width:0}
+.vplan .pc0{padding:10px 16px}
+.vplan.cp .ygbar{padding:3px 7px 7px}.vplan.cp .ygbar b{-webkit-line-clamp:2;font-size:12px}.vplan.cp .ygbar small{font-size:10px}
+.vplan .ygs{padding:7px 0}
+
+.vplan .ygs:has(.ygb.emp){padding:3px 0}
+.vplan .ygb.emp{padding:0!important;min-height:0!important}
+.vplan .ygb.emp button{padding:7px 14px;font-size:13px}
+.vplan .ygs{min-height:0!important}
+
+/* ---- v57: 월간 계획 직접 배치 ---- */
+.mpq{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 8px}
+.mpq button{border:0;border-radius:99px;padding:9px 16px;font-weight:900;font-size:13.5px;font-family:inherit;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7b3ff2,#2f6bff);box-shadow:0 6px 14px rgba(80,70,240,.3)}
+.mpq button[data-mpclr]{background:#fff;color:#c0344f;border:1.5px solid #f0c4cc;box-shadow:none}
+.mpl{margin:0 4px 6px;font-size:12.5px;font-weight:800;color:var(--sub)}
+.mpt{display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 4px 10px;margin-bottom:4px}
+.mpc{flex:0 0 auto;max-width:210px;display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);color:var(--ink);border-radius:99px;padding:8px 12px;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.mpc i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.mpc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mpc em{font-style:normal;color:var(--c)}
+.mpc.pl{opacity:.62}
+.mpc.on{opacity:1;background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 6px 14px color-mix(in srgb,var(--c) 45%,transparent)}.mpc.on i{background:#fff}.mpc.on em{color:#fff}
+.mpsb{border-radius:18px;background:linear-gradient(135deg,#f3efff,#eaf3ff);border:1.5px solid #cfc6f7;padding:12px;margin:0 2px 10px;display:grid;gap:8px}
+.mpst{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mpst b{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;color:var(--ink)}.mpst b i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.mpst span{font-size:12.5px;font-weight:800;color:#6a4fd0}
+.mpa{display:flex;gap:6px;flex-wrap:wrap}
+.mpa button{border:1.5px solid #cdc4f4;background:#fff;color:#4a35b4;border-radius:12px;padding:8px 12px;font-weight:800;font-size:12.5px;font-family:inherit;cursor:pointer}
+.mpa button.x{color:#c0344f;border-color:#f0c4cc}
+.mpd{border:0;border-radius:12px;padding:10px;font-weight:900;font-size:14px;font-family:inherit;color:#fff;background:#14226b;cursor:pointer}
+.mps .pwc{touch-action:none;-webkit-user-select:none;user-select:none}
+.pwc.pv{background:#d9ccff!important;box-shadow:inset 0 0 0 2px #7b3ff2}
+.pbar{cursor:pointer}.pbar.sel{outline:3px solid #7b3ff2;outline-offset:1px;filter:brightness(1.06)}
+.mph{display:block;font-size:12px;font-weight:700;color:#6a5aa8}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -1539,8 +1617,14 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
   <div id="fWipe"><div class="wp"></div><div class="wc" id="fWc"></div></div>
 </section>
 
+<dialog id="syncDlg"><div class="sdl"><h3>💾 데이터 옮기기</h3>
+<p>사파리 링크로 쓰던 내용을 설치한 앱으로, 또는 그 반대로 옮길 수 있어! 홈 화면에 추가하면 보통 자동으로 따라오는데, 안 따라오면 이 코드로 옮겨줘.</p>
+<div class="sds"><b>📤 내보내기</b><p>쓰던 기기에서 코드를 복사해.</p><textarea id="syOut" readonly rows="3"></textarea><button id="syCopy" type="button">코드 복사</button></div>
+<div class="sds"><b>📥 가져오기</b><p>새로 연 화면에서 코드를 붙여넣고 눌러줘. (지금 내용은 덮어써져)</p><textarea id="syIn" rows="3" placeholder="여기에 코드를 붙여넣기"></textarea><button id="syGo" type="button">불러오기</button></div>
+<button class="sdx" id="syX" type="button">닫기</button></div></dialog>
 <dialog id="editDlg"><form method="dialog" class="dlg" id="editForm"></form></dialog>
 <div class="toast" id="toast"></div>
+<div class="fbt" id="fbt"><button id="ugBtn2" type="button">📖 사용방법</button><button id="syncBtn" type="button">💾 데이터 옮기기</button></div>
 
 <script>
 const KEY = 'suneung28-curri-v1';
@@ -2477,7 +2561,8 @@ const TREC = {
  '권용기':{t:'이해보다 효율적으로 암기하는 방법을 알려주는 스타일. 직전에 정리하는 컴팩트 강좌 후기가 있어요.',f:'시간이 부족해 효율적으로 암기하고 싶은 학생 · 수능 직전 정리가 필요한 학생',lv:['기초','중위']},
  '연미정':{t:'"한국사, 이걸로 된다고?" — 짧고 핵심만 담은 커리를 내세워요.',f:'최소 시간으로 한국사를 끝내고 싶은 학생',lv:['입문','기초']}
 };
-const TLV = [['입문','처음·노베이스'],['기초','기본기 보완'],['중위','중위권 도약'],['상위','상위권·고득점'],['실전','실전·모의 훈련']];
+const TLV = [['6','6등급↓',['입문'],'6등급 이하 · 백분위 23 이하쯤'],['5','5등급',['입문','기초'],'5등급 · 백분위 40~59쯤'],['4','4등급',['기초'],'4등급 · 백분위 60~76쯤'],['3','3등급',['기초','중위'],'3등급 · 백분위 77~88쯤'],['2','2등급',['중위','상위'],'2등급 · 백분위 89~95쯤'],['1','1등급',['상위','실전'],'1등급 · 백분위 96 이상']];
+const GRADE_LV = Object.fromEntries(TLV.map(t=>[t[0],t[2]]));
 const SUBJ_ORDER = ['국어','영어','수학','통과','통사','한국사'];
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sl = s => (SUBJ[s]||[s])[0];
@@ -2526,7 +2611,7 @@ function fRender(){
     $('fKick').textContent='STEP 2'; $('fTitle').textContent='선생님 선택'; $('fSub').textContent=`${sl(F.subject)} · 선생님을 누르면 커리큘럼이 열려요`;
     const sites=F.filter==='all'?FLOW_SITES:[F.filter];
     let h2=`<div class="fchips">`+['all',...FLOW_SITES].map(k=>`<button class="fchip${F.filter===k?' on':''}" data-f="${k}" style="--c:${k==='all'?'#fff':SITES[k].f1}">${k==='all'?'전체':SITES[k].n}</button>`).join('')+`</div>`;
-    h2+=`<div class="fchips lvc"><span class="lvl">내 상황</span>`+TLV.map(([k,n])=>`<button class="fchip lv${F.lv===k?' on':''}" data-lv="${k}">${n}</button>`).join('')+`</div>`;
+    h2+=`<div class="fchips lvc"><span class="lvl">내 등급</span>`+TLV.map(([k,n])=>`<button class="fchip lv${F.lv===k?' on':''}" data-lv="${k}">${n}</button>`).join('')+`</div>`+(F.lv?`<div class="lvh">📌 ${TLV.find(t=>t[0]===F.lv)[3]} · 맞는 선생님에 👍 표시해줄게!</div>`:'');
     let idx=0, total=0;
     sites.forEach(site=>{
       const list=teachersOf(site,F.subject), t=SITES[site]; if(!list.length) return;
@@ -2534,7 +2619,7 @@ function fRender(){
       list.forEach((tc,i)=>{
         const cs=tc[1]||[], have=haveCount(x=>x.site===site&&x.subject===F.subject&&x.teacher===tc[0]);
         const st=STAGE_ORDER.filter(g=>cs.some(c=>c[0]===g)).slice(0,5).join(' › ');
-        const R=TREC[tc[0]], match=!!(F.lv&&R&&R.lv.includes(F.lv)), dim=!!(F.lv&&!match);
+        const R=TREC[tc[0]], match=!!(F.lv&&R&&R.lv.some(x=>GRADE_LV[F.lv].includes(x))), dim=!!(F.lv&&!match);
         h2+=`<button class="fit tc${have?' have':''}${match?' rec':''}${dim?' dim':''}" data-s="${site}" data-i="${i}" style="${floatStyle(idx++,t.f1)}"><span class="fin">${have?`<em class="ftag">${have}개 담음</em>`:''}${match?'<em class="rtag">👍 추천</em>':''}<i class="tsite">${t.n}</i><b class="fnm">${esc(tc[0])}</b><small>${esc(tc[2]||'')}</small><span class="tflow">${esc(st)}</span><span class="tcnt">강좌 ${cs.length}개</span>${R?`<span class="trc"><b>이런 학생에게</b> ${esc(R.f)}</span>`:''}</span></button>`;
         total++;
       });
@@ -2762,17 +2847,10 @@ function renderMonth(){
   const panelHtml=`<section class="mcS">${panel}</section>`;
   /* --- 계획 달력: 칸 안에 막대 --- */
   const idx=monIdx(y,m), inPlan=idx>=0&&idx<=11;
-  const items=[];
-  if(inPlan){
-    const lo=2*idx, hi=lo+2;
-    SUBJ_ORDER.forEach(sj=>PLAN_STAGES.forEach(st=>planSlots(sj,st).forEach(({c,s:a,e:b})=>{
-      if(c.status==='완료'||b<=lo||a>=hi) return;
-      const f0=(Math.max(a,lo)-lo)/2, f1=(Math.min(b,hi)-lo)/2;
-      const c0=Math.floor(f0*dim)+1, c1=Math.max(c0+1,Math.ceil(f1*dim)+1);
-      items.push({sj,st,c,c0,c1:Math.min(c1,dim+1)});
-    })));
-    items.sort((p,q)=>p.c0-q.c0||SUBJ_ORDER.indexOf(p.sj)-SUBJ_ORDER.indexOf(q.sj));
-  }
+  const MPc=(P().mp&&P().mp[ym])||{}, items=[];
+  Object.keys(MPc).forEach(cid=>{ const c=state.courses.find(x=>x.id===cid); if(!c) return; const o=MPc[cid], a=Math.max(1,Math.min(dim,o.a)), b=Math.max(a,Math.min(dim,o.b)); items.push({sj:c.subject,st:stageOf(c),c,c0:a,c1:b+1}); });
+  items.sort((p,q)=>p.c0-q.c0||SUBJ_ORDER.indexOf(p.sj)-SUBJ_ORDER.indexOf(q.sj));
+  if(ui.mpsel&&!state.courses.some(x=>x.id===ui.mpsel)) ui.mpsel=null;
   const weeks=Math.ceil((off+dim)/7); let wk='';
   for(let w=0;w<weeks;w++){
     const d0=w*7-off+1, lo=Math.max(1,d0), hi=Math.min(dim,d0+6);
@@ -2781,11 +2859,14 @@ function renderMonth(){
       dcs+=`<button class="pwc${k===today?' today':''}${k===sk?' sel':''}${wd===0?' su':wd===6?' sa':''}" data-cal="${k}"><b>${dn}</b>${T.length?`<small>할 일 ${T.length}</small>`:''}</button>`; }
     const segs=items.filter(it=>it.c1>lo&&it.c0<=hi).map(it=>({it,a:Math.max(it.c0,lo)-d0,b:Math.min(it.c1-1,hi)-d0,cl:it.c0<lo,cr:it.c1-1>hi}));
     const lanes=[]; segs.forEach(sg=>{ let L=lanes.findIndex(e=>e<sg.a); if(L<0){ L=lanes.length; lanes.push(-1); } lanes[L]=sg.b; sg.l=L; });
-    const bars=segs.map(sg=>`<div class="pbar${sg.cl?' cl':''}${sg.cr?' cr':''}" style="--c:${sjc(sg.it.sj)};grid-column:${sg.a+1}/${sg.b+2};grid-row:${sg.l+1}" title="${esc(sg.it.c.name)}"><b>${esc(sg.it.c.name)}</b></div>`).join('');
-    wk+=`<div class="pw"><div class="pwd">${dcs}</div>${lanes.length?`<div class="pwb" style="grid-template-rows:repeat(${lanes.length},26px)">${bars}</div>`:'<div class="pwb e"></div>'}</div>`;
+    const bars=segs.map(sg=>`<div class="pbar${sg.cl?' cl':''}${sg.cr?' cr':''}${ui.mpsel===sg.it.c.id?' sel':''}" data-mpb="${sg.it.c.id}" style="--c:${sjc(sg.it.sj)};grid-column:${sg.a+1}/${sg.b+2};grid-row:${sg.l+1}" title="${esc(sg.it.c.name)}"><b>${esc(sg.it.c.name)}</b></div>`).join('');
+    wk+=`<div class="pw" data-d0="${d0}" data-dim="${dim}"><div class="pwd">${dcs}</div>${lanes.length?`<div class="pwb" style="grid-template-rows:repeat(${lanes.length},26px)">${bars}</div>`:'<div class="pwb e"></div>'}</div>`;
   }
-  const stages=[...new Set(items.map(it=>it.st))];
-  const planNote=!inPlan?`<div class="dpe">🗓 1년 계획 기간(2026.12 ~ 2027.11) 밖의 달이야.</div>`:(!items.length?`<div class="dpe">📚 이 달에 맞는 강좌가 없어! 강좌를 담거나 1년 탭에서 계획을 확인해봐.</div>`:'');
+  const planNote=items.length?'':`<div class="dpe">📌 이 달에 올린 강좌가 아직 없어! 위에서 강좌를 고른 뒤 달력의 날짜를 눌러봐. 어렵다면 ✨ 추천 배치를 눌러도 돼!</div>`;
+  const SJI=c=>SUBJ_ORDER.indexOf(c.subject), act=state.courses.filter(c=>c.status!=='완료').sort((p,q)=>SJI(p)-SJI(q)||PLAN_STAGES.indexOf(stageOf(p))-PLAN_STAGES.indexOf(stageOf(q))||subIdx(p)-subIdx(q));
+  const tray=act.length?`<div class="mpt">${act.map(c=>`<button class="mpc${MPc[c.id]?' pl':''}${ui.mpsel===c.id?' on':''}" style="--c:${sjc(c.subject)}" data-mpc="${c.id}"><i></i><span>${esc(c.name)}</span>${MPc[c.id]?'<em>✓</em>':''}</button>`).join('')}</div>`:`<div class="dpe">아직 담은 강좌가 없어! 먼저 강좌를 담아줘 📚</div>`;
+  const sc=ui.mpsel?state.courses.find(x=>x.id===ui.mpsel):null, so=sc&&MPc[sc.id];
+  const selBar=sc?`<div class="mpsb"><div class="mpst"><b style="--c:${sjc(sc.subject)}"><i></i>${esc(sc.name)}</b><span>${so?`${m+1}월 ${so.a}일 ~ ${so.b}일`:'아직 안 올렸어'}</span></div><small class="mph">${so?'👆 다른 날짜를 누르면 그날로 옮겨져! 쭉 끌면 기간이 바뀌어 ✨':'👆 날짜를 누르면 일주일짜리가 올라가! 쭉 끌면 기간을 정할 수 있어 ✨'}</small>${so?`<div class="mpa"><button data-mpa="prv">◀ 하루 앞으로</button><button data-mpa="nxt">하루 뒤로 ▶</button><button data-mpa="shl">− 짧게</button><button data-mpa="gro">＋ 길게</button><button class="x" data-mpa="del">🗑 빼기</button></div>`:''}<button class="mpd" data-mpa="done">✅ 다 정했어</button></div>`:'';
   const G=P().goals[ym]||[], gd=G.filter(x=>x.done).length;
   const gl=G.length?`<ul class="mcSl">${G.map(x=>`<li class="${x.done?'dn':''}" style="--c:#2456f5"><button class="mck" data-gk="${x.id}">${x.done?'✓':''}</button><span>${esc(x.t)}</span><button class="mcx" data-gdel="${x.id}">✕</button></li>`).join('')}</ul>`:`<div class="dpe">🎯 이번 달 목표를 적어봐! (예: 수분감 미적분 완강)</div>`;
   const ev=MON_EVENT[m+1]?`<span class="mev">📌 ${MON_EVENT[m+1]}</span>`:'';
@@ -2794,7 +2875,7 @@ function renderMonth(){
   $('main').innerHTML=`<div class="vmon">
     <section class="mcH"><div class="dpn"><button data-mm="-1" aria-label="이전 달">‹</button><div><b>${y}년 ${m+1}월</b><small>${ev}${items.length?`이번 달 강좌 ${items.length}개`:'이번 달 계획 없음'}</small></div><button data-mm="1" aria-label="다음 달">›</button></div></section>
     <div class="mtb" role="tablist"><button role="tab" class="${mt==='plan'?'on':''}" data-mtab="plan"><i>🗓</i><b>${m+1}월 계획 달력</b><small>이번 달에 들을 강좌</small></button><button role="tab" class="${mt==='rec'?'on':''}" data-mtab="rec"><i>✅</i><b>${m+1}월 공부 기록</b><small>체크한 과목이 색으로!</small></button></div>
-    ${mt==='plan'?`<section class="mcP mtp"><h4>🗓 ${m+1}월 계획 달력 <small>막대 = 이 기간에 들을 강좌야</small></h4>${wdh}<div class="pwk">${wk}</div>${planNote}
+    ${mt==='plan'?`<section class="mcP mtp${sc?' mps':''}"><h4>🗓 ${m+1}월 계획 달력 <small>내가 정하는 이달의 공부 계획</small></h4><div class="mpq"><button data-mprec="1">✨ 추천 배치</button>${items.length?'<button data-mpclr="1">🧹 이 달 비우기</button>':''}</div><div class="mpl">강좌를 고르고 달력 날짜에 올려봐 👇</div>${tray}${selBar}${wdh}<div class="pwk">${wk}</div>${planNote}
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}</div></section>`:`<section class="mcC mtp"><h4>✅ ${m+1}월 공부 기록 <small>${totT?`체크한 할 일 ${totD}/${totT} · 공부한 날 ${active}일`:'체크한 과목이 색으로 쌓여!'}</small></h4>${wdh}<div class="mcg mrg">${cells}</div>
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}<span class="mcl2">✓ = 그날 할 일 모두 완료</span></div></section>`}
     ${panelHtml}
@@ -2802,6 +2883,35 @@ function renderMonth(){
       <form class="dpA" id="goalForm"><input id="goalIn" placeholder="${m+1}월 목표 추가" autocomplete="off" maxlength="80"><button>추가</button></form></section></div>`;
 }
 
+const subIdx=c=>SUBS[c.subject]?SUBS[c.subject].indexOf(subOf(c)):0;
+function mpRec(y,m){
+  effPlan(); const dim=new Date(y,m+1,0).getDate(), ym=y+'-'+pad2(m+1), idx=monIdx(y,m), act=(idx>=0&&idx<=11)?activeStages(idx):[];
+  const pool=state.courses.filter(c=>c.status!=='완료'); let cand=pool.filter(c=>act.includes(stageOf(c))); if(!cand.length) cand=pool;
+  const bySj={}; SUBJ_ORDER.forEach(sj=>{ const L=cand.filter(c=>c.subject===sj).sort((a,b)=>((b.status==='진행 중')-(a.status==='진행 중'))||PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b))||subIdx(a)-subIdx(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4); if(L.length) bySj[sj]=L; });
+  const BASE={'개념':14,'실전개념':12,'기출':10,'N제':9,'실모':7,'파이널':7}, base=c=>BASE[stageOf(c)]||10;
+  const total=Object.values(bySj).reduce((t,L)=>t+L.reduce((u,c)=>u+base(c),0),0), scale=Math.min(1,(dim*2*.92)/Math.max(1,total));
+  const lanes=[1,1], sfree={}, out={}, q=Object.keys(bySj).map(sj=>({sj,i:0}));
+  while(q.length){
+    q.sort((p1,p2)=>(sfree[p1.sj]||1)-(sfree[p2.sj]||1)); const t=q[0], c=bySj[t.sj][t.i], L=lanes[0]<=lanes[1]?0:1, st=Math.max(lanes[L],sfree[t.sj]||1);
+    if(st<=dim){ const en=Math.min(dim,st+Math.max(3,Math.round(base(c)*scale))-1); out[c.id]={a:st,b:en}; lanes[L]=en+1; sfree[t.sj]=en+1; }
+    t.i++; if(t.i>=bySj[t.sj].length) q.shift();
+  }
+  (P().mp=P().mp||{})[ym]=out; ui.mpsel=null;
+}
+(function(){
+  const M=$('main'); let dr=null;
+  const info=()=>{ const {y,m}=ui.mon; return {ym:y+'-'+pad2(m+1), dim:new Date(y,m+1,0).getDate()}; };
+  const dayAt=(x,yy)=>{ for(const w of M.querySelectorAll('.pw[data-d0]')){ const r=w.getBoundingClientRect(); if(yy>=r.top&&yy<=r.bottom){ const col=Math.max(0,Math.min(6,Math.floor((x-r.left)/r.width*7))), d=(+w.dataset.d0)+col; return (d>=1&&d<=+w.dataset.dim)?d:null; } } return null; };
+  const paint=()=>{ const lo=Math.min(dr.a,dr.b), hi=Math.max(dr.a,dr.b); M.querySelectorAll('.pwc[data-cal]').forEach(c=>{ const d=+c.dataset.cal.slice(-2); c.classList.toggle('pv',d>=lo&&d<=hi); }); };
+  M.addEventListener('pointerdown',e=>{ if(!ui.mpsel||ui.view!=='month') return; const c=e.target.closest&&e.target.closest('.pwc[data-cal]'); if(!c) return; const d=+c.dataset.cal.slice(-2); dr={a:d,b:d,mv:false}; paint(); });
+  M.addEventListener('pointermove',e=>{ if(!dr) return; const d=dayAt(e.clientX,e.clientY); if(d&&d!==dr.b){ dr.b=d; dr.mv=true; paint(); } });
+  const end=e=>{ if(!dr) return; const g=dr; dr=null; if(e.type==='pointercancel'){ M.querySelectorAll('.pwc.pv').forEach(c=>c.classList.remove('pv')); return; }
+    const {ym,dim}=info(), cur=((P().mp=P().mp||{})[ym]=P().mp[ym]||{}), cid=ui.mpsel; if(!cid) return;
+    let a=Math.min(g.a,g.b), b=Math.max(g.a,g.b);
+    if(!g.mv){ const o=cur[cid], len=o?(o.b-o.a+1):7; b=Math.min(dim,a+len-1); }
+    cur[cid]={a,b}; save(); render(); };
+  M.addEventListener('pointerup',end); M.addEventListener('pointercancel',end);
+})();
 function planCtl(){
   const p=P(), mode=p.mode, q1=ui.q1||'', q2=ui.q2||'';
   if(!ui.ctl) return `<section class="pctl pc0"><div><b>⚙ 내 계획</b><span>${mode==='custom'?'내가 직접 정한 일정':PRESETS[mode]?PRESETS[mode].n:'기본 (균형형)'}</span></div><button data-ctl="1">바꾸기 · 추천 받기</button></section>`;
@@ -2847,6 +2957,16 @@ function planCtl(){
     if(b=t.closest('[data-cal]')){ ui.msel=b.dataset.cal; render(); return; }
     if(t.closest('[data-copen]')){ ui.day=ui.msel||ymd(new Date()); setView('day'); return; }
     if(b=t.closest('[data-mk]')){ const x=editDay(ui.msel).tasks.find(z=>z.id===b.dataset.mk); if(x){ x.done=!x.done; rerender(); } return; }
+    if(ui.mpsel&&t.closest('.pwc[data-cal]')) return;
+    if(b=t.closest('[data-mpc]')){ ui.mpsel=(ui.mpsel===b.dataset.mpc)?null:b.dataset.mpc; render(); return; }
+    if(b=t.closest('[data-mpb]')){ ui.mpsel=b.dataset.mpb; render(); return; }
+    if(b=t.closest('[data-mprec]')){ const {y,m}=ui.mon||{y:new Date().getFullYear(),m:new Date().getMonth()}; mpRec(y,m); save(); render(); toast('추천대로 올렸어! 마음대로 옮겨도 돼 ✨'); return; }
+    if(b=t.closest('[data-mpclr]')){ const {y,m}=ui.mon; if(confirm('이 달에 올린 강좌를 모두 뺄까?')){ const mp=P().mp||{}; delete mp[y+'-'+pad2(m+1)]; ui.mpsel=null; save(); render(); } return; }
+    if(b=t.closest('[data-mpa]')){ const {y,m}=ui.mon, ym=y+'-'+pad2(m+1), dim=new Date(y,m+1,0).getDate(), mp=(P().mp=P().mp||{}), cur=(mp[ym]=mp[ym]||{}), cid=ui.mpsel, o=cur[cid], a=b.dataset.mpa;
+      if(a==='done') ui.mpsel=null;
+      else if(a==='del') delete cur[cid];
+      else if(o){ if(a==='shl') o.b=Math.max(o.a,o.b-1); if(a==='gro') o.b=Math.min(dim,o.b+1); if(a==='prv'&&o.a>1){ o.a--; o.b--; } if(a==='nxt'&&o.b<dim){ o.a++; o.b++; } }
+      save(); render(); return; }
     if(b=t.closest('[data-mtab]')){ ui.mtab=b.dataset.mtab; render(); return; }
     if(b=t.closest('[data-mm]')){ let {y,m}=ui.mon; m+=+b.dataset.mm; if(m<0){m=11;y--;} if(m>11){m=0;y++;} ui.mon={y,m}; render(); return; }
     if(b=t.closest('[data-gk]')){ const ym=ui.mon.y+'-'+pad2(ui.mon.m+1); const x=(P().goals[ym]||[]).find(z=>z.id===b.dataset.gk); if(x){ x.done=!x.done; rerender(); } return; }
@@ -2964,7 +3084,8 @@ function planCtl(){
     if('IntersectionObserver' in window){ io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{root:box,threshold:.3}); cs.forEach(c=>io.observe(c)); }
     else cs.forEach(c=>c.classList.add('in'));
   }
-  btn.onclick=()=>{ build(); ug.classList.add('on'); ug.setAttribute('aria-hidden','false'); box.scrollTop=0; };
+  const openUg=()=>{ build(); ug.classList.add('on'); ug.setAttribute('aria-hidden','false'); box.scrollTop=0; };
+  btn.onclick=openUg; const b2=document.getElementById('ugBtn2'); if(b2) b2.onclick=openUg;
   x.onclick=()=>{ ug.classList.remove('on'); ug.setAttribute('aria-hidden','true'); };
 })();
 
@@ -2974,6 +3095,50 @@ function planCtl(){
     it.style.setProperty('--av',(90+Math.atan(.12*W/H)*180/Math.PI).toFixed(2)+'deg');
     it.style.setProperty('--ah',(180-Math.atan(.12*H/W)*180/Math.PI).toFixed(2)+'deg'); }
   f(); addEventListener('resize',f); addEventListener('orientationchange',f);
+})();
+
+/* ----- 기기 안 데이터 유지: IndexedDB 백업 · 주소 이월 · 코드 옮기기 ----- */
+(function(){
+  const DBN='megamac-bk', STN='s', standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  const idb=()=>new Promise((ok,no)=>{ try{ const r=indexedDB.open(DBN,1); r.onupgradeneeded=()=>r.result.createObjectStore(STN); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }catch(e){ no(e); } });
+  const idbPut=async v=>{ try{ const d=await idb(); d.transaction(STN,'readwrite').objectStore(STN).put(v,'state'); }catch(e){} };
+  const idbGet=async()=>{ try{ const d=await idb(); return await new Promise(ok=>{ const q=d.transaction(STN).objectStore(STN).get('state'); q.onsuccess=()=>ok(q.result); q.onerror=()=>ok(null); }); }catch(e){ return null; } };
+  const hasData=o=>!!(o&&Array.isArray(o.courses)&&(o.courses.length||(o.pl&&o.pl.days&&Object.keys(o.pl.days).length)));
+  async function enc(obj){
+    let bytes=new TextEncoder().encode(JSON.stringify(obj)), pre='M0.';
+    if(window.CompressionStream){ try{ const cs=new CompressionStream('deflate-raw'), w=cs.writable.getWriter(); w.write(bytes); w.close(); bytes=new Uint8Array(await new Response(cs.readable).arrayBuffer()); pre='M1.'; }catch(e){} }
+    let bin=''; for(let i=0;i<bytes.length;i+=8192) bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+    return pre+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  async function dec(str){
+    str=(str||'').trim(); const pre=str.slice(0,3), b=str.slice(3).replace(/-/g,'+').replace(/_/g,'/');
+    let bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+    if(pre==='M1.'){ const ds=new DecompressionStream('deflate-raw'), w=ds.writable.getWriter(); w.write(bytes); w.close(); bytes=new Uint8Array(await new Response(ds.readable).arrayBuffer()); }
+    else if(pre!=='M0.') throw new Error('bad');
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function adopt(o){ state=o; try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} idbPut(state); try{ render(); }catch(e){} }
+  let tm=null;
+  function sched(){ clearTimeout(tm); tm=setTimeout(async()=>{ idbPut(state); if(!standalone()){ try{ const c=await enc(state); if(c.length<60000) history.replaceState(null,'',location.pathname+location.search+'#sync='+c); }catch(e){} } },700); }
+  const _save=save; save=function(){ _save(); sched(); };
+  (async()=>{
+    if(!hasData(state)){
+      let o=null; const h=location.hash;
+      if(h.indexOf('#sync=')===0){ try{ o=await dec(h.slice(6)); }catch(e){} }
+      if(!hasData(o)){ const b=await idbGet(); if(hasData(b)) o=b; }
+      if(hasData(o)){ adopt(o); try{ toast('저장해둔 내용을 불러왔어'); }catch(e){} }
+    }
+    if(standalone()&&location.hash.indexOf('#sync=')===0) history.replaceState(null,'',location.pathname+location.search);
+    sched();
+  })();
+  const dlg=document.getElementById('syncDlg'), out=document.getElementById('syOut'), inn=document.getElementById('syIn');
+  document.getElementById('syncBtn').onclick=async()=>{ out.value='만드는 중…'; inn.value=''; if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); try{ out.value=await enc(state); }catch(e){ out.value='코드를 만들 수 없어요'; } };
+  document.getElementById('syX').onclick=()=>{ dlg.close?dlg.close():dlg.removeAttribute('open'); };
+  document.getElementById('syCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(out.value); toast('코드를 복사했어'); }catch(e){ out.focus(); out.select(); toast('길게 눌러서 복사해줘'); } };
+  document.getElementById('syGo').onclick=async()=>{
+    try{ const o=await dec(inn.value); if(!o||!Array.isArray(o.courses)) throw 0; if(!confirm('지금 내용이 코드의 내용으로 바뀌어요. 계속할까?')) return; adopt(o); dlg.close&&dlg.close(); toast('불러왔어 ✅'); }
+    catch(e){ toast('코드가 맞는지 확인해줘'); }
+  };
 })();
 try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
 render();
@@ -3125,14 +3290,24 @@ function renderPlan(){
   const hasMan=Object.keys(P().cpos||{}).length>0;
   const pend=ui.snap?`<section class="psv"><div><b>✏️ 계획을 바꾸는 중이야</b><span>저장하면 이 계획으로 바뀌고, 취소하면 원래대로 돌아가!</span></div><button class="no" data-psv="no">취소하기</button><button class="ok" data-psv="ok">이걸로 저장하기</button></section>`:'';
   $('main').innerHTML=`<div class="vplan${ui.pedit?' ed':''}">
-    <section class="phd"><h2>🗓 2028 수능 · 1년 계획</h2><p>2026.12 → 2027.11 · 내가 고른 강좌를 단계별 시기에 맞춰 배치했어요${missing.length?` · 아직 안 담은 과목: <b>${missing.map(sl).join(' · ')}</b>`:''}</p></section>
+    <header class="ytop"><button class="yback" data-view="list">← 내 커리</button><div class="ytt"><h2>🗓 2028 수능 · 1년 계획</h2><p>2026.12 → 2027.11 · 12개월이 한 화면에 다 보여!${missing.length?` · 아직 안 담은 과목: <b>${missing.map(sl).join(' · ')}</b>`:''}</p></div><nav class="ynav"><button data-view="sum">🧾 현황</button><button data-view="day">✅ 오늘</button><button data-view="month">📅 월간</button></nav></header>
     ${pend}${planCtl()}
     <section class="yg0"><div class="yge"><button class="${ui.pedit?'on':''}" data-pedit="1">${ui.pedit?'✅ 다 옮겼어':'✋ 블록 직접 옮기기'}</button>${hasMan?'<button data-pauto="1">↺ 자동 배치로 되돌리기</button>':''}</div><div class="ygl">${legend}</div><div class="ygscroll"><div class="yg" style="--now:${now.pos.toFixed(3)}">
       <div class="ygh"><span></span>${mon}</div>${body}${showNow?'<i class="ygnow"></i>':''}</div></div>
       <p class="hintc"><span class="e">${ui.pedit?'✋':'👉'}</span><span>${ui.pedit?'블록을 잡고 옆으로 끌면 이동, 양쪽 끝을 끌면 길이가 바뀌어! 한 달 단위로 딱딱 맞춰져 ✨':'옆으로 쓱 밀면 전체 일정을 볼 수 있어! 같은 강의 파트는 아래로 차곡차곡 쌓여 있어 📚'}</span></p></section></div>`;
-  const sc=$('main').querySelector('.ygscroll'), yg=$('main').querySelector('.yg');
-  if(sc&&yg&&showNow){ const mw=parseFloat(getComputedStyle(yg).getPropertyValue('--mw'))||200; sc.scrollLeft=Math.max(0,now.pos*mw-24); }
+  fitYear();
 }
+function fitYear(){
+  const m=$('main'), sc=m.querySelector('.ygscroll'), yg=m.querySelector('.yg'); if(!sc||!yg) return;
+  const lw=parseFloat(getComputedStyle(yg).getPropertyValue('--lw'))||72, w=sc.clientWidth;
+  yg.style.setProperty('--mw',Math.max(44,(w-lw)/12).toFixed(2)+'px');
+  /* 세로도 한 화면에: 줄 높이를 남는 공간에 맞춰요 */
+  let R=0,E=0,S=0; yg.querySelectorAll('.ygs').forEach(r=>{ S++; const b=r.querySelector('.ygb'); if(!b||b.classList.contains('emp')){ E++; return; } let mx=1; b.querySelectorAll('.ygbar').forEach(x=>{ const g=parseInt(x.style.gridRow)||1; if(g>mx) mx=g; }); R+=mx; });
+  const top=yg.getBoundingClientRect().top+scrollY, avail=innerHeight-(top-scrollY)-64;
+  const rh=Math.max(34,Math.min(84,(avail-S*20-44-E*34)/Math.max(1,R)));
+  yg.style.setProperty('--rh',rh.toFixed(1)+'px'); m.querySelector('.vplan').classList.toggle('cp',rh<62);
+}
+addEventListener('resize',()=>{ if(ui.view==='plan') fitYear(); });
 
 function renderSide(){
   const box=$('sidep'); if(!box) return;
