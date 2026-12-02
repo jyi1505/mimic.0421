@@ -1677,6 +1677,7 @@ function load(){
       s.courses.forEach(c=>{ if(c.teacher==='김승리' && /^All Of KICE · Origin : 감각 · /.test(c.name||'')) c.name='All Of KICE · Origin : 감각'; });
       { const seen=new Set(); s.courses=s.courses.filter(c=>{ if(c.teacher==='김승리' && c.name==='All Of KICE · Origin : 감각'){ const k=c.site+'|'+c.name; if(seen.has(k)) return false; seen.add(k); } return true; }); }
       s.courses=s.courses.filter(c=>!(c.teacher==='이원준' && /\s·\s(화법과 언어|문학)$/.test(c.name||'')));
+      s.courses.forEach(c=>{ if(c.name) c.name=c.name.replace(/ : 독작$/,' : 독서와 작문').replace(/ : 화언$/,' : 화법과 언어').replace(/수특\/수완/g,'수능특강/수능완성').replace(/수특/g,'수능특강').replace(/수완/g,'수능완성'); });
       s.courses.forEach(c=>{
         if(c.teacher==='손승연' && c.name==='손절' && c.period && c.period.includes('워크북 「오개념을 손절하다」')) c.period=c.period.replace('워크북 「오개념을 손절하다」','「오개념을 손절하다」 · 워크북 「ㅈ간지 ON」');
         if(c.site==='mimac' && c.subject==='수학'){
@@ -1912,8 +1913,8 @@ const SUBJ = {
   '국어':['국어','화법과 언어 · 독서와 작문 · 문학','#2f6bff'],
   '영어':['영어','영어Ⅰ · 영어Ⅱ','#12b5c0'],
   '수학':['수학','대수 · 미적분Ⅰ · 확률과 통계','#6c8cff'],
-  '통과':['통합과학','통과 · 25문항 40분','#0fa3a3'],
-  '통사':['통합사회','통사 · 25문항 40분','#5f7fc4'],
+  '통과':['통합과학','통합과학 · 25문항 40분','#0fa3a3'],
+  '통사':['통합사회','통합사회 · 25문항 40분','#5f7fc4'],
   '한국사':['한국사','필수 · 20문항 30분','#3d6fd9']};
 const SITES = {
   mega:{n:'메가스터디',img:'sites/wd-mega.png',f1:'#1c6dff',f2:'#07205f',url:'https://www.megastudy.net'},
@@ -1946,8 +1947,8 @@ const CAT = {
      ['개념','김동욱의 고전 시가','맞춤 · 과목별 기초 · 고전으로 문학 시작'],
      ['개념','CHECKMATE 언어(문법)','맞춤 · 언어(문법) · 핵심 CHECK'],
      ['파이널','언어(문법) 파이널 클래스','맞춤 · 언어(문법) · 수능 전 최종 정리'],
-     ['N제','EBS 클래스 수특 문학편','맞춤 · EBS 연계 대비책'],
-     ['N제','EBS 클래스 수완 문학편','맞춤 · EBS 연계 대비책'],
+     ['N제','EBS 클래스 수능특강 문학편','맞춤 · EBS 연계 대비책'],
+     ['N제','EBS 클래스 수능완성 문학편','맞춤 · EBS 연계 대비책'],
      ['개념','CHECKMATE 독서','맞춤 · 독서 개념부터 CHECK'],
      ['기출','CHECKMATE 문학','맞춤 · 문학 기출 빠르게 CHECK']],'수능 국어 본질에 맞춰 반응하도록!'],
    ['박석준',[
@@ -1962,11 +1963,11 @@ const CAT = {
      ['실전개념','씽크 UP · 독서와 작문','실력완성 · 박석준의 기출 도약'],
      ['실전개념','씽크 UP · 화법과 언어','실력완성 · 박석준의 기출 도약'],
      ['기출','씽크 UP · 객관적 기준 (다)·(라)','실력완성 · 문제 풀이 연계'],
-     ['N제','씽크 BOOST · 수특 문학','EBS · 박석준의 EBS · AI 영상'],
-     ['N제','씽크 BOOST · 수완 문학','EBS · 박석준의 EBS · AI 영상'],
+     ['N제','씽크 BOOST · 수능특강 문학','EBS · 박석준의 EBS · AI 영상'],
+     ['N제','씽크 BOOST · 수능완성 문학','EBS · 박석준의 EBS · AI 영상'],
      ['N제','씽크 BOOST · 문학 압축','EBS · 박석준의 EBS · AI 영상'],
-     ['N제','씽크 BOOST · 수특 독서와 작문','EBS · 박석준의 EBS · AI 영상'],
-     ['N제','씽크 BOOST · 수완 독서와 작문','EBS · 박석준의 EBS · AI 영상'],
+     ['N제','씽크 BOOST · 수능특강 독서와 작문','EBS · 박석준의 EBS · AI 영상'],
+     ['N제','씽크 BOOST · 수능완성 독서와 작문','EBS · 박석준의 EBS · AI 영상'],
      ['N제','씽크 BOOST · 화법과 언어','EBS · 박석준의 EBS · AI 영상'],
      ['N제','씽크 BOOST · EBS 연계 문제 풀이','EBS · 박석준의 EBS'],
      ['파이널','씽크 FINAL · 행동지침','파이널 · 판단과 독해의 최종 씽크 완성'],
@@ -1983,7 +1984,7 @@ const CAT = {
      ['개념','RNP 비문학','STEP0 입문 · 비문학 독해 입문 · 규칙과 패턴 워밍업'],
      ['개념','브레인크래커 CC','STEP1 개념 · 코드로 쟁점 잡고 빠르게 선지 플레이 · SIGNATURE'],
      ['N제','SCHEMA N제','STEP1.5 개념복습 · CC와 병행하며 코드 체화 · 8주 매일 학습'],
-     ['N제','ECHEMA','STEP2 EBS연계 · 출제 예상 소재 · 수특/수완 연계 강의'],
+     ['N제','ECHEMA','STEP2 EBS연계 · 출제 예상 소재 · 수능특강/수능완성 연계 강의'],
      ['N제','LEET 300제','STEP3 실력완성 · 엄선 리트 기출 300문항 · 100일 · 리트 언어이해 1타'],
      ['N제','하트브레이커','STEP3 실력완성 · 평가원이 출제한 리트 문학 · 역대 리트 문학 전 문항'],
      ['기타','SIR 배경지식','STEP3 실력완성 · 기출 1회독 후 비문학 배경지식 정리'],
@@ -2206,12 +2207,12 @@ const CAT = {
  mimac:{
   '국어':[
    ['김승리',[
-     ['개념','All Of KICE · Origin : 감각','Season 1'],['개념','All Of KICE · Frame : 독작','Season 1'],['개념','All Of KICE · Frame : 문학','Season 1'],['개념','All Of KICE · Frame : 화언','Season 1'],
+     ['개념','All Of KICE · Origin : 감각','Season 1'],['개념','All Of KICE · Frame : 독서와 작문','Season 1'],['개념','All Of KICE · Frame : 문학','Season 1'],['개념','All Of KICE · Frame : 화법과 언어','Season 1'],
      ['실전개념','Test Is rhythM','Season 2 개념완성'],
      ['N제','결격사유','Season 3 심화'],
      ['파이널','아수라일지라도','Season 4 파이널'],
-     ['N제','KBS in VIC-FLIX 수특 (문학)','EBS 연계'],['N제','KBS in VIC-FLIX 수완 (문학)','EBS 연계'],
-     ['N제','EB-Schema in VIC-FLIX 수특 (독서)','EBS 연계'],['N제','EB-Schema in VIC-FLIX 수완 (독서)','EBS 연계'],
+     ['N제','KBS in VIC-FLIX 수능특강 (문학)','EBS 연계'],['N제','KBS in VIC-FLIX 수능완성 (문학)','EBS 연계'],
+     ['N제','EB-Schema in VIC-FLIX 수능특강 (독서)','EBS 연계'],['N제','EB-Schema in VIC-FLIX 수능완성 (독서)','EBS 연계'],
      ['N제','매월승리 1~8호','월간지'],
      ['실모','김승리 실전 모의고사 (4회)',''],['실모','이감 모의고사 (4회)','']],'VIC-TEAM · 김승리 국어 연구소'],
    ['유대종',[
@@ -2228,7 +2229,7 @@ const CAT = {
      ['N제','선지 강화 · 문학 선지','전략'],['N제','선지 강화 · 독서 선지','전략'],
      ['N제','독서 강화 (과학/기술 · 법/경제 · 인문/예술)','집중공략'],['N제','문학 강화 (고전시가 · 고전산문 · 현대시 · 현대산문)','집중공략'],
      ['파이널','최종 선지 둘 중 하나','파이널'],['파이널','FINAL 5일 완성 · 문학 패턴','파이널'],['파이널','FINAL 5일 완성 · 독서 패턴','파이널'],
-     ['N제','듀스트라다무스 (고전문학 · 현대문학 · 수능완성)','수특/수완'],
+     ['N제','듀스트라다무스 (고전문학 · 현대문학 · 수능완성)','수능특강/수능완성'],
      ['실모','이감 신유형 모의고사','이감 모의고사'],['실모','김젬마 X 이감 FINAL 모의고사','이감 모의고사']]],
    ['정석민',[
      ['개념','비문학 독해의 원리 · 베이스','독서 · 2027 커리큘럼'],['개념','비문학 독해의 원리 · 어드밴스드','독서 · 2027 커리큘럼'],
@@ -2300,7 +2301,7 @@ const CAT = {
      ['실전개념','미친개념','실전개념 · 워크북 · 12월 오픈'],
      ['기출','미친기분 완성편','4점기출 · STEP1 일반·준킬러 / STEP2 고난도 4점'],
      ['N제','N티켓 시즌1','2등급 확보 · 2월 오픈'],['N제','N티켓 시즌2','2등급 확보 · 4월 오픈'],
-     ['N제','하루4점10개','1등급 목표 · 6월 오픈 · 대수+미적분1+확통'],
+     ['N제','하루4점10개','1등급 목표 · 6월 오픈 · 대수+미적분Ⅰ+확률과 통계'],
      ['파이널','수직주 (수능 직전 주마등 특강)','마무리 복습 · 9월~수능'],
      ['실모','The IMAGE 모의고사','6모 대비 & 파이널 · 7월 오픈'],
      ['개념','일주일 도형특강','노베이스 · 중학 도형'],['개념','신발끈','노베이스 · 고등 입문']],'이미지 수학연구소 · IMAGEMATH'],
@@ -2317,7 +2318,7 @@ const CAT = {
      ['N제','4의규칙 · 대수','수능수학 4점 극복 실전N제'],['N제','4의규칙 · 미적분Ⅰ','수능수학 4점 극복 실전N제'],['N제','4의규칙 · 확률과 통계','수능수학 4점 극복 실전N제'],
      ['N제','화룡점정 · 대수','극강 N제'],['N제','화룡점정 · 미적분Ⅰ','극강 N제'],['N제','화룡점정 · 확률과 통계','극강 N제'],
      ['실모','JUST MOCK TEST (1st~5th)','22개정 평가원 출제기조 반영 실전모의고사'],
-     ['N제','STOP ERROR! [대수+미적분Ⅰ+확통]','평가원 X 한석원 기출과 N제의 연계']],'필연의 길을 따라 집요하게'],
+     ['N제','STOP ERROR! [대수+미적분Ⅰ+확률과 통계]','평가원 X 한석원 기출과 N제의 연계']],'필연의 길을 따라 집요하게'],
    ['정병호',[
      ['개념','Ace of Base','기본개념 · NEW'],
      ['실전개념','프로메테우스 X','실전개념 · BEST'],
@@ -2378,7 +2379,7 @@ const CAT = {
      ['N제','Problem Solving','문제풀이 · BEST · 3~5월'],
      ['개념','Secret Curriculum 1','실력완성 · 테마 개념 · COMING SOON · 6~7월'],
      ['N제','Secret Curriculum 2','문제풀이 · 테마 N제 · COMING SOON · 8~10월'],
-     ['실모','Big Bang 모의고사 시즌1','BEST · 수특 변형 · 5월'],['실모','Big Bang 모의고사 시즌2','BEST · 6평 변형 · 7월'],['실모','Big Bang 모의고사 시즌3','BEST · 수완 변형 · 8월'],
+     ['실모','Big Bang 모의고사 시즌1','BEST · 수능특강 변형 · 5월'],['실모','Big Bang 모의고사 시즌2','BEST · 6평 변형 · 7월'],['실모','Big Bang 모의고사 시즌3','BEST · 수능완성 변형 · 8월'],
      ['실모','Big Bang 모의고사 시즌4','BEST · 8평 변형 · 9월'],['실모','Big Bang 모의고사 시즌5','BEST · 자체 출제 · 10월']],'모든 과학은 Big Bang에서 시작한다'],
    ['정성태',[
      ['기타','WORD 통합과학 단어장','1단계 읽힌다 · 기초 입문 · NEW · 12~1월'],
@@ -2889,7 +2890,7 @@ function renderMonth(){
   $('main').innerHTML=`<div class="vmon">
     <section class="mcH"><div class="dpn"><button data-mm="-1" aria-label="이전 달">‹</button><div><b>${y}년 ${m+1}월</b><small>${ev}${items.length?`이번 달 강좌 ${items.length}개`:'이번 달 계획 없음'}</small></div><button data-mm="1" aria-label="다음 달">›</button></div></section>
     <div class="mtb" role="tablist"><button role="tab" class="${mt==='plan'?'on':''}" data-mtab="plan"><i>🗓</i><b>${m+1}월 계획 달력</b><small>이번 달에 들을 강좌</small></button><button role="tab" class="${mt==='rec'?'on':''}" data-mtab="rec"><i>✅</i><b>${m+1}월 공부 기록</b><small>체크한 과목이 색으로!</small></button></div>
-    ${mt==='plan'?`<section class="mcP mtp${sc?' mps':''}"><h4>🗓 ${m+1}월 계획 달력 <small>내가 정하는 이달의 공부 계획</small></h4><div class="mpq"><button data-mprec="1">✨ 추천 배치</button>${items.length?'<button data-mpclr="1">🧹 이 달 비우기</button>':''}</div><div class="mpl">강좌를 고르고 달력 날짜에 올려봐 👇</div>${tray}${selBar}${wdh}<div class="pwk">${wk}</div>${planNote}
+    ${mt==='plan'?`<section class="mcP mtp${sc?' mps':''}"><h4>🗓 ${m+1}월 계획 달력 <small>내가 정하는 이달의 공부 계획</small></h4><div class="mpq"><button data-mprec="1">✨ 추천 배치</button>${items.length?'<button data-mpclr="1">🧹 이 달 비우기</button>':''}</div><div class="mpl">강좌를 고르고 달력 날짜에 올려봐 👇</div>${tray}${selBar}${wdh}<div class="pwk">${wk}</div>${planNote}${items.length?'<div class="dpe mpwhy">🧠 <b>이렇게 짰어</b> · 같은 과목은 하나 끝내고 다음으로 넘어가지 않고 <b>번갈아 같이</b> 가게 했어 (국어는 독서와 작문 + 문학). 합격생 후기에서 공통으로 나오는 방식이야 — 국어는 매일 조금씩 감 유지, 수학이 가장 큰 비중, 영어·탐구는 가볍게 꾸준히. 하루에 너무 많이 겹치지 않게 조절했어!'+(act.filter(c=>!MPc[c.id]).length?'<br>📌 이번 달엔 빼둔 강좌: '+act.filter(c=>!MPc[c.id]).map(c=>esc(c.name)).join(', ')+' — 한 과목에서 동시에 가는 건 2개까지로 맞췄어. 필요하면 직접 올려도 돼!':'')+'</div>':''}
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}</div></section>`:`<section class="mcC mtp"><h4>✅ ${m+1}월 공부 기록 <small>${totT?`체크한 할 일 ${totD}/${totT} · 공부한 날 ${active}일`:'체크한 과목이 색으로 쌓여!'}</small></h4>${wdh}<div class="mcg mrg">${cells}</div>
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}<span class="mcl2">✓ = 그날 할 일 모두 완료</span></div></section>`}
     ${panelHtml}
@@ -2898,18 +2899,29 @@ function renderMonth(){
 }
 
 const subIdx=c=>SUBS[c.subject]?SUBS[c.subject].indexOf(subOf(c)):0;
+const MP_PRI=['수학','국어','영어','통합과학','통합사회','한국사'], KOR_PRI=['독서와 작문','문학','화법과 언어'];
 function mpRec(y,m){
+  /* 번갈아 병행: 같은 과목의 파트는 끝내고 넘어가지 않고 2개씩 같이 가고, 하루 부담(가중치 합)은 5.6 이하 */
   effPlan(); const dim=new Date(y,m+1,0).getDate(), ym=y+'-'+pad2(m+1), idx=monIdx(y,m), act=(idx>=0&&idx<=11)?activeStages(idx):[];
   const pool=state.courses.filter(c=>c.status!=='완료'); let cand=pool.filter(c=>act.includes(stageOf(c))); if(!cand.length) cand=pool;
-  const bySj={}; SUBJ_ORDER.forEach(sj=>{ const L=cand.filter(c=>c.subject===sj).sort((a,b)=>((b.status==='진행 중')-(a.status==='진행 중'))||PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b))||subIdx(a)-subIdx(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4); if(L.length) bySj[sj]=L; });
-  const BASE={'개념':14,'실전개념':12,'기출':10,'N제':9,'실모':7,'파이널':7}, base=c=>BASE[stageOf(c)]||10;
-  const total=Object.values(bySj).reduce((t,L)=>t+L.reduce((u,c)=>u+base(c),0),0), scale=Math.min(1,(dim*2*.92)/Math.max(1,total));
-  const lanes=[1,1], sfree={}, out={}, q=Object.keys(bySj).map(sj=>({sj,i:0}));
-  while(q.length){
-    q.sort((p1,p2)=>(sfree[p1.sj]||1)-(sfree[p2.sj]||1)); const t=q[0], c=bySj[t.sj][t.i], L=lanes[0]<=lanes[1]?0:1, st=Math.max(lanes[L],sfree[t.sj]||1);
-    if(st<=dim){ const en=Math.min(dim,st+Math.max(3,Math.round(base(c)*scale))-1); out[c.id]={a:st,b:en}; lanes[L]=en+1; sfree[t.sj]=en+1; }
-    t.i++; if(t.i>=bySj[t.sj].length) q.shift();
-  }
+  const CAP={'국어':2,'수학':2}, capOf=sj=>CAP[sj]||1, W={'국어':1,'수학':1}, wOf=sj=>W[sj]||.4, MAXD=5.6;
+  const BASE={'개념':24,'실전개념':20,'기출':18,'N제':14,'실모':10,'파이널':10};
+  const rank=c=>{ if(c.subject==='국어'){ const i=KOR_PRI.indexOf(subOf(c)); return i<0?9:i; } return subIdx(c); };
+  const load=Array(dim+2).fill(0), out={};
+  MP_PRI.forEach(sj=>{
+    const L=cand.filter(c=>c.subject===sj).sort((a,b)=>PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b))||((b.status==='진행 중')-(a.status==='진행 중'))||rank(a)-rank(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4);
+    if(!L.length) return;
+    const k=Math.min(capOf(sj),L.length), free=Array(k).fill(1), w=wOf(sj);
+    L.forEach(c=>{
+      let li=0; for(let q=1;q<k;q++) if(free[q]<free[li]) li=q;
+      const d=Math.min(dim,Math.max(5,Math.round((BASE[stageOf(c)]||16)*k*.95)));
+      let st=free[li];
+      for(;st<=dim;st++){ const en=Math.min(dim,st+d-1); let ok=true; for(let x=st;x<=en;x++) if(load[x]+w>MAXD+.01){ ok=false; break; } if(ok) break; }
+      if(st>dim) return;
+      const en=Math.min(dim,st+d-1); for(let x=st;x<=en;x++) load[x]+=w;
+      out[c.id]={a:st,b:en}; free[li]=en+1;
+    });
+  });
   (P().mp=P().mp||{})[ym]=out; ui.mpsel=null;
 }
 (function(){
@@ -2974,7 +2986,7 @@ function planCtl(){
     if(ui.mpsel&&t.closest('.pwc[data-cal]')) return;
     if(b=t.closest('[data-mpc]')){ ui.mpsel=(ui.mpsel===b.dataset.mpc)?null:b.dataset.mpc; render(); return; }
     if(b=t.closest('[data-mpb]')){ ui.mpsel=b.dataset.mpb; render(); return; }
-    if(b=t.closest('[data-mprec]')){ const {y,m}=ui.mon||{y:new Date().getFullYear(),m:new Date().getMonth()}; mpRec(y,m); save(); render(); toast('추천대로 올렸어! 마음대로 옮겨도 돼 ✨'); return; }
+    if(b=t.closest('[data-mprec]')){ const {y,m}=ui.mon||{y:new Date().getFullYear(),m:new Date().getMonth()}; mpRec(y,m); save(); render(); toast('번갈아 같이 가도록 짰어! 마음대로 옮겨도 돼 ✨'); return; }
     if(b=t.closest('[data-mpclr]')){ const {y,m}=ui.mon; if(confirm('이 달에 올린 강좌를 모두 뺄까?')){ const mp=P().mp||{}; delete mp[y+'-'+pad2(m+1)]; ui.mpsel=null; save(); render(); } return; }
     if(b=t.closest('[data-mpa]')){ const {y,m}=ui.mon, ym=y+'-'+pad2(m+1), dim=new Date(y,m+1,0).getDate(), mp=(P().mp=P().mp||{}), cur=(mp[ym]=mp[ym]||{}), cid=ui.mpsel, o=cur[cid], a=b.dataset.mpa;
       if(a==='done') ui.mpsel=null;
@@ -3270,14 +3282,15 @@ function renderSummary(){
   $('main').innerHTML = `<div class="vsum">${top}<div class="sgrid">${cards}</div>${cta}</div>`;
 }
 
-const PART_RE=/^(.*) · (화법과 언어|독서와 작문|문학|대수|미적분Ⅰ|확률과 통계)$/;
+const PART_RE=/^(.*)(?: · | : )(화법과 언어|독서와 작문|문학|대수|미적분Ⅰ|확률과 통계)$/;
 function planSlots(subj, stage){
   const list = bySubj(subj).filter(c=>stageOf(c)===stage), p = PLAN[stage], cp = P().cpos||{};
   const A = p.a*2, U = (p.b-p.a+1)*2, groups=[], gi={};
   list.forEach(c=>{ const m=c.name.match(PART_RE), key=m?(c.teacher+'|'+m[1]):c.id; if(gi[key]===undefined){ gi[key]=groups.length; groups.push([]); } groups[gi[key]].push(c); });
   const k=groups.length, out=[];
+  const Lg=U/(1+(k-1)*.5);   /* 서로 다른 강의도 절반쯤 겹쳐서 이어가기(끝내고 넘어가지 않기) */
   groups.forEach((g,i)=>{
-    const s0=A+Math.floor(i*U/k); let e0=A+Math.floor((i+1)*U/k); if(e0<=s0) e0=s0+1;
+    const s0=A+Math.floor(i*Lg*.5); let e0=Math.min(A+U,A+Math.ceil(i*Lg*.5+Lg)); if(e0<=s0) e0=s0+1;
     g.forEach(c=>{ const o=cp[c.id]; out.push({c, s:o?o[0]:s0, e:o?o[1]:e0, man:!!o}); });
   });
   return out;
@@ -3308,7 +3321,7 @@ function renderPlan(){
     ${pend}${planCtl()}
     <section class="yg0"><div class="yge"><button class="${ui.pedit?'on':''}" data-pedit="1">${ui.pedit?'✅ 다 옮겼어':'✋ 블록 직접 옮기기'}</button>${hasMan?'<button data-pauto="1">↺ 자동 배치로 되돌리기</button>':''}</div><div class="ygl">${legend}</div><div class="ygscroll"><div class="yg" style="--now:${now.pos.toFixed(3)}">
       <div class="ygh"><span></span>${mon}</div>${body}${showNow?'<i class="ygnow"></i>':''}</div></div>
-      <p class="hintc"><span class="e">${ui.pedit?'✋':'👉'}</span><span>${ui.pedit?'블록을 잡고 옆으로 끌면 이동, 양쪽 끝을 끌면 길이가 바뀌어! 한 달 단위로 딱딱 맞춰져 ✨':'옆으로 쓱 밀면 전체 일정을 볼 수 있어! 같은 강의 파트는 아래로 차곡차곡 쌓여 있어 📚'}</span></p></section></div>`;
+      <p class="hintc"><span class="e">${ui.pedit?'✋':'👉'}</span><span>${ui.pedit?'블록을 잡고 옆으로 끌면 이동, 양쪽 끝을 끌면 길이가 바뀌어! 한 달 단위로 딱딱 맞춰져 ✨':'옆으로 쓱 밀면 전체 일정을 볼 수 있어! 같은 과목은 하나 끝내고 넘어가지 않고, 서로 겹치게 번갈아 같이 가도록 짰어 📚'}</span></p></section></div>`;
   fitYear();
 }
 function fitYear(){
