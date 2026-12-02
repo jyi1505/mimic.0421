@@ -1952,8 +1952,8 @@ const BADGES=[
   ['🎓','첫 완강','강좌 하나를 완강했어',s=>s.done>=1,'burst','#ff9bd8','#c2308f','강좌','강좌 하나를 "완료"로 바꾸고 📸 진도 인증을 하면 받아요.',1,'완강'],
   ['📚','다섯 강좌 완강','강좌 5개 완강',s=>s.done>=5,'triangle','#a8ec6a','#3d8f1f','강좌','강좌 5개를 "완료"로 바꾸고 📸 진도 인증을 하면 받아요.',2,'5강좌'],
   ['🌈','전 과목 준비','모든 과목에 강좌를 담았어',s=>s.subjAll,'heart','#ff9db0','#e0457b','강좌','국어·수학·영어·탐구 등 모든 과목에 강좌를 하나씩 담으면 받아요.',2,'전과목'],
-  ['1%','센츄리온','성적 인증 · 전국 상위 1%',s=>!!(s.vf&&s.vf.cent),'medal','#ff7a8c','#b3203f','성적 인증','평가원 시험은 국어·수학·탐구(2과목 평균) 백분위 합 291.0 이상, 교육청·사설 모의고사는 전국 상위 1% 이내. 성적표를 사진으로 찍어 올리면 자동 검수 뒤에 지급돼요. (1년 이내 시험만 인정)',3,'TOP 1%'],
-  ['0.1%','에피옵티무스','성적 인증 · 전국 상위 0.1%',s=>!!(s.vf&&s.vf.epi),'sun','#a897ff','#4a2fd6','성적 인증','평가원 시험은 국어·수학·탐구(2과목 평균) 백분위 합 295.5 이상, 교육청·사설 모의고사는 전국 상위 0.1% 이내. 성적표를 사진으로 찍어 올리면 자동 검수 뒤에 지급돼요. (1년 이내 시험만 인정)',4,'TOP 0.1%','halo,shine'],
+  ['1%','센츄리온','성적 인증 · 전국 상위 1%',s=>!!(s.vf&&s.vf.cent),'medal','#ff7a8c','#b3203f','성적 인증','교육청 성적통지표의 국어·수학·탐구(2과목 평균) 백분위 합이 291.0 이상이거나, 기타 참고 자료의 국어+수학+사회·과학탐구 백분위가 전국 상위 1% 이내면 받아요. 성적표를 사진으로 직접 찍어 올리면 자동 검수 뒤에 지급돼요. (공식 시행일의 시험만 인정)',3,'TOP 1%'],
+  ['0.1%','에피옵티무스','성적 인증 · 전국 상위 0.1%',s=>!!(s.vf&&s.vf.epi),'sun','#a897ff','#4a2fd6','성적 인증','교육청 성적통지표의 국어·수학·탐구(2과목 평균) 백분위 합이 295.5 이상이거나, 기타 참고 자료의 국어+수학+사회·과학탐구 백분위가 전국 상위 0.1% 이내면 받아요. 성적표를 사진으로 직접 찍어 올리면 자동 검수 뒤에 지급돼요. (공식 시행일의 시험만 인정)',4,'TOP 0.1%','halo,shine'],
   ['👑','운영자','운영자 전용',s=>!!s.adm,'crown','#ffd76a','#8a5a00','운영','운영자 전용',3,'ADMIN'],
   ['🎯','50개 명중','할 일 50개 완료',s=>s.tasks>=50,'kite','#7ee8c8','#12907a','할 일','할 일을 전부 합쳐서 50개 완료하면 받아요.',0,'50개'],
   ['🚀','300개 로켓','할 일 300개 완료',s=>s.tasks>=300,'decagon','#8fb4ff','#3556e6','할 일','할 일을 전부 합쳐서 300개 완료하면 받아요.',1,'300개'],
@@ -1987,12 +1987,12 @@ const BADGES=[
 /* 과목별 1등급 · 6합 배지 (성적표 등급 인증) — 6합6이 가장 높은 '신화' 등급 */
 const GR=[['국어','국어','📖','squircle','#ff9fb0','#d92f5d','강민철'],['수학','수학','📐','diamond','#86b8ff','#1f4fe0','현우진'],['영어','영어','🔤','pentagon','#cfa2ff','#6a2fe0','이명학'],['통과','통합과학','🔬','hexagon','#72f2cc','#0b8f74','홍준용'],['통사','통합사회','🌏','clover','#ffd37a','#d4800a','임정환'],['한국사','한국사','🏯','arch','#f0c894','#9a5524','이다지']];
 const B_SUB0=BADGES.length, B_SUM0=B_SUB0+GR.length;
-GR.forEach(g=>BADGES.push([g[2],g[6],'성적 인증 · '+g[1]+' 1등급',s=>!!(s.vf&&s.vf.sub&&s.vf.sub[g[0]]),g[3],g[4],g[5],'성적 인증',g[1]+' 1등급 성적표를 사진으로 찍어 올리고 「과목별 등급」에 1을 적으면 자동 검수 뒤에 지급돼요. 과목 하나만 받아도 돼요. (1년 이내 시험만 인정)',2,g[0]+' 1','shine']));
+GR.forEach(g=>BADGES.push([g[2],g[6],'성적 인증 · '+g[1]+' 1등급',s=>!!(s.vf&&s.vf.sub&&s.vf.sub[g[0]]),g[3],g[4],g[5],'성적 인증',g[1]+' 1등급 성적표를 사진으로 직접 찍어 올리고 성적표의 등급·백분위를 그대로 적으면 자동 검수 뒤에 지급돼요. 과목 하나만 1등급이어도 돼요. (공식 시행일의 시험만 인정)',2,g[0]+' 1','shine']));
 [[6,'6합6','신의 영역 — 6과목이 전부 1등급','nova','#ffd45a','#e0600a',4,'ray,halo,crown,shine,laurel','6과목 등급을 모두 더해서 6, 즉 국어·수학·영어·통합과학·통합사회·한국사가 전부 1등급이면 받아요. 한 시험의 성적표로만 인정돼요. 이 앱에서 가장 높은 배지!'],
  [7,'6합7','6과목 등급 합 7 이하','rosette','#ffb0f0','#a022d8',3,'shine,halo','6과목 등급의 합이 7 이하면 받아요. (1등급 5개 + 2등급 1개)'],
  [8,'6합8','6과목 등급 합 8 이하','gem','#8ff4ff','#1488e8',2,'shine,laurel','6과목 등급의 합이 8 이하면 받아요. (예: 1등급 4개 + 2등급 2개)'],
  [9,'6합9','6과목 등급 합 9 이하','decagon','#a0f0b4','#14a050',2,'shine','6과목 등급의 합이 9 이하면 받아요. (예: 1등급 3개 + 2등급 3개)']
-].forEach(q=>BADGES.push([q[1],({'6합6':'옴니아 페르펙타','6합7':'아우구스투스','6합8':'그라디우스','6합9':'레기오'})[q[1]],q[2],s=>!!(s.vf&&s.vf.sum&&s.vf.sum.n<=q[0]),q[3],q[4],q[5],'성적 인증',q[8]+' 6과목 모두 성적표 사진을 올려 「과목별 등급」으로 인증해요. (1년 이내 시험만 인정)',q[6],q[1].replace('6합','6합 '),q[7]]));
+].forEach(q=>BADGES.push([q[1],({'6합6':'옴니아 페르펙타','6합7':'아우구스투스','6합8':'그라디우스','6합9':'레기오'})[q[1]],q[2],s=>!!(s.vf&&s.vf.sum&&s.vf.sum.n<=q[0]),q[3],q[4],q[5],'성적 인증',q[8]+' 6과목 모두 성적표 사진과 등급으로 인증해요. (공식 시행일의 시험만 인정)',q[6],q[1].replace('6합','6합 '),q[7]]));
 /* 한 번 받은 배지는 강좌를 지워도 회수하지 않아요 (운영자 배지만 매번 확인) */
 function gotHas(i){ try{ const p=state&&state.profile; return !!(p&&Array.isArray(p.got)&&p.got.indexOf(i)>=0); }catch(_){ return false; } }
 BADGES.forEach((b,i)=>{ b.raw=b[3]; if(i!==B_ADM) b[3]=s=>b.raw(s)||gotHas(i); });
@@ -3637,7 +3637,7 @@ function planCtl(){
     else if(pre!=='M0.') throw new Error('bad');
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  function adopt(o){ state=o; vMig(); vNorm(); try{ migWM(); }catch(_){} try{ migClean(); }catch(_){} try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} idbPut(state); try{ render(); }catch(e){} }
+  function adopt(o){ state=o; vMig(); vNorm(); try{ migWM(); }catch(_){} try{ migClean(); }catch(_){} try{ migVR(); }catch(_){} try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} idbPut(state); try{ render(); }catch(e){} }
   let tm=null;
   function sched(){ clearTimeout(tm); tm=setTimeout(async()=>{ idbPut(state); if(!standalone()){ try{ const c=await enc(state); if(c.length<60000) history.replaceState(null,'',location.pathname+location.search+'#sync='+c); }catch(e){} } },700); }
   const _save=save; save=function(){ _save(); sched(); };
@@ -3932,7 +3932,7 @@ function blRender(){
     rows+=`<tr class="blg"><td colspan="3"><b>${c}</b><span>${nOn}/${li.length}</span></td></tr>`;
     li.forEach(i=>{ const b=BADGES[i], o=on(i), sp=(i===B_CENT||i===B_EPI||i===B_ADM);
       let ex='';
-      if(i===B_CENT||i===B_EPI){ const r=i===B_EPI?vf.epi:vf.cent; ex=o?`<div class="bhx ok">✅ ${esc(r.exam)} 시험 · ${esc(r.v)}</div>`:((i===B_CENT&&vf.epi)?'<div class="bhx">에피옵티무스를 받아서 필요 없어요</div>':'<button class="blact" data-vf="1" type="button">📸 성적표 인증하기</button>'); }
+      if(i===B_CENT||i===B_EPI){ const r=i===B_EPI?vf.epi:vf.cent; ex=o?`<div class="bhx ok">✅ ${esc(r.exam)} 시험 · ${esc(r.v)}</div>`:'<button class="blact" data-vf="1" type="button">📸 성적표 인증하기</button>'; }
       if(i>=B_SUB0){ const r=i<B_SUM0?(vf.sub||{})[GR[i-B_SUB0][0]]:vf.sum; ex=o?`<div class="bhx ok">✅ ${esc(r?r.exam:'')} 시험${i>=B_SUM0&&r?` · 6합 ${r.n}`:''}</div>`:'<button class="blact" data-vf="g" type="button">📸 성적표 인증하기 (등급)</button>'; }
       if(i===B_ADM){ ex=o?'<div class="bhx ok">✅ 운영자 인증 완료</div>':`<button class="blact adm" data-adm="1" type="button">🔑 운영자 인증</button>${p.adm===ADM_HASH?`<div class="bhx">키는 맞아요! 프로필 이름을 「${ADM_NAME}」으로 저장하면 열려요.</div>`:''}`; }
       rows+=`<tr class="${o?'on':'off'}${sp?' sp':''} bt${b[9]||0}${b[9]>=4?' god':''}${NW.has(i)?' nw':''}" style="--c1:${b[5]};--c2:${b[6]}"><th class="bn"><b>${b[1]}</b><em class="rr t${b[9]}">${TIERN[b[9]]}</em><small>${o?'✅ 받았어':'🔒 잠겨있어'}</small>${NW.has(i)?'<em class="nwt">NEW</em>':''}</th><td class="bi">${badgeEl(i,o,60)}</td><td class="bh"><span>${b[8]}</span>${ex}</td></tr>`;
@@ -3970,42 +3970,60 @@ function vfSharp(im){
   let s=0,s2=0,n=0; for(let y=1;y<h-1;y++) for(let q=1;q<w-1;q++){ const i=y*w+q, v=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w]; s+=v; s2+=v*v; n++; }
   const m=s/n; return s2/n-m*m;
 }
+/* 공식 시행일(교육청 전국연합학력평가) — 이 날짜의 시험만 인정 */
+const VF_EXAMS=[['2026-10-20','2026년 10월 · 고2 (10.20)'],['2026-09-02','2026년 9월 · 고2 (9.2)'],['2026-06-04','2026년 6월 · 고2 (6.4)'],['2026-03-24','2026년 3월 · 고2 (3.24)'],['2025-10-14','2025년 10월 · 고1 (10.14)'],['2025-09-03','2025년 9월 · 고1 (9.3)'],['2025-06-04','2025년 6월 · 고1 (6.4)'],['2025-03-26','2025년 3월 · 고1 (3.26)']];
+const VF_CUT=[96,89,77,60,40,23,11,4,0];
+function vfGradeOk(pct,g){ const lo=VF_CUT[g-1], hi=g===1?100.01:VF_CUT[g-2]; return pct>=lo-2.5&&pct<hi+2.5; }
 function vfForm(){
-  const p=VF.kind==='p', nm=VF.file?esc(VF.file.name):'아직 안 골랐어', gO='<option value="">등급을 골라줘</option>'+[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n}등급</option>`).join('');
-  return `<p class="vfin">성적표를 <b>사진으로 직접 찍어서</b> 올리면 앱이 자동으로 검수해서, 기준이 맞으면 배지를 줘요. 사진은 저장하거나 보내지 않고 이 기기 안에서만 검사해요.</p>
-  <div class="vfseg">${[['p','평가원 백분위'],['s','모의고사 상위 %'],['g','과목별 등급 · 6합']].map(q=>`<button type="button" data-vfk="${q[0]}" class="${VF.kind===q[0]?'on':''}">${q[1]}</button>`).join('')}</div>
-  ${VF.kind==='g'?`<div class="vfg">${GR.map((g,n)=>`<label><span>${g[1]}</span><select id="vG${n}">${gO}</select></label>`).join('')}</div><small class="vfsm"><b>어디서 봐?</b> 성적표 표에서 과목별 <b>「등급」</b> 칸 숫자를 보고 골라요 (점수·백분위 아님). 통합과학은 「통과」, 통합사회는 「통사」 줄이에요.<br>성적표에 적힌 등급을 골라줘. 본 과목만 골라도 돼요 (미응시는 —). 1등급 과목마다 과목 배지, 6과목을 다 고르고 합이 9 이하면 6합 배지를 받아요.</small>`:p?`<div class="vfg"><label><span>국어 백분위</span><input id="vKo" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="국어 백분위를 적어줘"></label><label><span>수학 백분위</span><input id="vMa" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="수학 백분위를 적어줘"></label><label><span>통합사회 백분위</span><input id="vT1" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="통합사회 백분위를 적어줘"></label><label><span>통합과학 백분위</span><input id="vT2" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="통합과학 백분위를 적어줘"></label></div><small class="vfsm"><b>어디서 봐?</b> 성적통지표 표에서 영역별 <b>「백분위」</b> 칸 숫자를 그대로 적어요 (표준점수·등급 아님). 탐구는 통합사회·통합과학을 각각 적어요.<br>백분위 합 = 국어 + 수학 + (통합사회·통합과학 평균). 센츄리온 291.0 이상 · 에피옵티무스 295.5 이상</small>`:`<div class="vfg one"><label><span>전국 상위 몇 %? (100 − 백분위)</span><input id="vTp" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="상위 몇 %인지 적어줘"></label></div><small class="vfsm"><b>어디서 봐?</b> 성적표 표에서 국어·수학·탐구의 <b>「백분위」</b> 칸 숫자를 찾아서 평균을 내고, 100에서 빼면 돼요. 예) 평균 백분위 99.2 → <b>0.8</b>. 성적표에 「전국 석차 / 응시자 수」가 있으면 석차 ÷ 응시자 × 100 으로 구해도 돼요. (표준점수·원점수·등급 아님)<br>센츄리온 상위 1% 이내 · 에피옵티무스 상위 0.1% 이내</small>`}
-  <label class="pff"><span>시험 본 날</span><input id="vfDate" type="date"></label>
+  const nm=VF.file?esc(VF.file.name):'아직 안 골랐어', gO='<option value="">등급을 골라줘</option>'+[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n}등급</option>`).join('');
+  const td=new Date(), tk=`${td.getFullYear()}-${pad2(td.getMonth()+1)}-${pad2(td.getDate())}`;
+  const ex='<option value="">시험을 골라줘</option>'+VF_EXAMS.map(q=>`<option value="${q[0]}"${q[0]>tk?' disabled':''}>${q[1]}${q[0]>tk?' · 아직 안 봤어':''}</option>`).join('');
+  const pi=(id,l)=>`<label><span>${l}</span><input id="${id}" type="text" inputmode="decimal" autocomplete="off" placeholder="소수 둘째 자리까지"></label>`;
+  return `<p class="vfin">교육청 <b>성적통지표(학생용)</b>를 <b>사진으로 직접 찍어서</b> 올리고, 성적표에 적힌 값을 <b>그대로</b> 적어줘요. 공식 시행일의 시험만 인정하고, 등급·백분위가 서로 맞는지, 사진이 직접 찍은 건지 꼼꼼히 검수해요. 사진은 저장하거나 보내지 않고 이 기기 안에서만 검사해요.</p>
+  <label class="pff"><span>어느 시험이에요?</span><select id="vfEx">${ex}</select></label>
+  <div class="vfg">${GR.map((g,n)=>`<label><span>${g[1]} 등급</span><select id="vG${n}">${gO}</select></label>`).join('')}</div>
+  <small class="vfsm"><b>어디서 봐?</b> 맨 위 표의 <b>「등급」</b> 칸이에요. 영어·한국사는 「원점수에 의한 등급」 괄호 안 숫자예요. 통합사회는 「사회」, 통합과학은 「과학」 줄이에요.</small>
+  <div class="vfg">${pi('vKo','국어 백분위')}${pi('vMa','수학 백분위')}${pi('vT1','사회(통합사회) 백분위')}${pi('vT2','과학(통합과학) 백분위')}</div>
+  <small class="vfsm"><b>어디서 봐?</b> 맨 위 표의 <b>「전국백분위」</b> 칸이에요. 성적표에 적힌 소수점 아래 두 자리까지 그대로 적어줘요.</small>
+  <div class="vfg">${pi('vCo','국어+수학+사회·과학탐구 백분위')}</div>
+  <small class="vfsm"><b>어디서 봐?</b> 오른쪽 아래 <b>「기타 참고 자료」</b> 표에서 「국어+수학+사회·과학탐구」 줄의 「백분위」 숫자예요.</small>
   <div class="vfph"><label class="pfup">📷 성적표 사진 올리기<input id="vfFile" type="file" accept="image/*" hidden></label><span id="vfFn">${nm}</span></div>
   <div class="vfcalc" id="vfCalc"></div>
   <button class="pfok" type="button" id="vfGo">검수 요청</button>
   <div class="vflog" id="vfLog"></div>
-  <small class="vfsm">자동 검수는 촬영 정보 · 편집 앱 흔적 · 선명도 · 날짜 · 점수를 확인해요. 1년 안에 본 시험만 인정돼요.</small>`;
+  <small class="vfsm">검수 항목: 공식 시행일 · 사진 촬영 정보 · 편집 앱 흔적 · 선명도 · 같은 사진 재사용 · 등급과 백분위가 서로 맞는지 · 기타 참고 자료와의 일치. 성적표와 다르게 적으면 안 돼요.</small>`;
 }
-function openVf(k){ const d=document.getElementById('vfDlg'); if(!d) return; VF={kind:k==='g'?'g':'p',file:null}; d.querySelector('.vfbody').innerHTML=vfForm(); dlgOpen('vfDlg'); vfCalc(); }
+function openVf(k){ const d=document.getElementById('vfDlg'); if(!d) return; VF={kind:'g',file:null}; d.querySelector('.vfbody').innerHTML=vfForm(); dlgOpen('vfDlg'); vfCalc(); }
+function vfNum(id){ const e=document.getElementById(id), t=e?String(e.value).trim().replace(',','.'):''; return /^\d{1,3}\.\d{2}$/.test(t)&&+t<=100?+t:NaN; }
 function vfTier(){
-  const g=id=>{ const e=document.getElementById(id); return e?parseFloat(e.value):NaN; };
-  if(VF.kind==='g'){ const v=GR.map((q,n)=>g('vG'+n)), got=v.filter(x=>x>=1&&x<=9), subs=GR.filter((q,n)=>v[n]===1).map(q=>q[0]), all=got.length===6, sum=all?got.reduce((a,b)=>a+b,0):null;
-    if(!got.length) return {err:'본 과목의 등급을 하나 이상 골라줘'}; return {kind:'g',subs,sum,label:all?`6합 ${sum}`:`${got.length}과목 등급`}; }
-  if(VF.kind==='p'){ const ko=g('vKo'), ma=g('vMa'), a=g('vT1'), b=g('vT2'); if([ko,ma,a,b].some(x=>!(x>=0&&x<=100))) return {err:'네 과목 백분위를 0~100 사이로 적어줘'}; const sum=ko+ma+(a+b)/2; return {tier:sum>=295.5?'epi':sum>=291?'cent':null,label:`백분위 합 ${sum.toFixed(1)}`}; }
-  const t=g('vTp'); if(!(t>0&&t<=100)) return {err:'전국 상위 %를 적어줘 (예: 0.8)'}; return {tier:t<=0.1?'epi':t<=1?'cent':null,label:`전국 상위 ${t}%`};
+  const gv=GR.map((q,n)=>{ const e=document.getElementById('vG'+n); return e?parseInt(e.value,10):NaN; });
+  if(gv.some(x=>!(x>=1&&x<=9))) return {err:'여섯 과목 등급을 모두 골라줘'};
+  const ko=vfNum('vKo'), ma=vfNum('vMa'), so=vfNum('vT1'), sc=vfNum('vT2'), co=vfNum('vCo');
+  if([ko,ma,so,sc].some(isNaN)) return {err:'국어·수학·사회·과학 백분위를 소수점 아래 두 자리까지 적어줘'};
+  if(isNaN(co)) return {err:'기타 참고 자료의 국어+수학+사회·과학탐구 백분위를 적어줘'};
+  const sum=ko+ma+(so+sc)/2, top=100-co, subs=GR.filter((q,n)=>gv[n]===1).map(q=>q[0]), sg=gv.reduce((a,b)=>a+b,0);
+  const tier=(sum>=295.5||top<=0.1)?'epi':(sum>=291||top<=1)?'cent':null;
+  return {gv,ko,ma,so,sc,co,sum,top,subs,sg,tier,label:`백분위 합 ${sum.toFixed(2)} · 상위 ${top.toFixed(2)}%`};
 }
 function vfCalc(){
   const el=document.getElementById('vfCalc'); if(!el) return; const T=vfTier();
-  if(T.kind==='g'){ const ok=T.subs.length>0, nm=T.subs.map(n=>GR.find(q=>q[0]===n)[1]), sm=(T.sum!=null&&T.sum<=9); el.className='vfcalc'+(ok?' ok':' no'); el.textContent=ok?`✨ ${nm.join('·')} 1등급 배지${sm?` + ${T.sum<=6?'6합6 (신의 영역!)':'6합'+T.sum+'~9'} 배지`:''} 가능`:`${T.label} → 1등급 과목이 없어서 아직 받을 배지가 없어요`; return; }
-  el.className='vfcalc'+(T.err?'':(T.tier?' ok':' no'));
-  el.textContent=T.err?'점수를 적으면 어떤 배지가 가능한지 바로 알려줄게':`${T.label} → ${T.tier==='epi'?'✨ 에피옵티무스 기준 충족':T.tier==='cent'?'✨ 센츄리온 기준 충족':'아직 센츄리온 기준에 못 미쳐요'}`;
+  if(T.err){ el.className='vfcalc'; el.textContent='값을 모두 적으면 어떤 배지가 가능한지 알려줄게'; return; }
+  const out=[]; if(T.tier) out.push(T.tier==='epi'?'에피옵티무스':'센츄리온'); T.subs.forEach(n=>out.push(GR.find(q=>q[0]===n)[6])); if(T.sg<=9) out.push(T.sg<=6?'6합6':'6합'+T.sg+'~9');
+  el.className='vfcalc'+(out.length?' ok':' no'); el.textContent=out.length?`✨ ${out.join(' · ')} 가능 (${T.label} · 6합 ${T.sg})`:`${T.label} · 6합 ${T.sg} → 받을 수 있는 배지가 없어요`;
 }
 const vfSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function vfRun(){
-  const go=document.getElementById('vfGo'), log=document.getElementById('vfLog'), T=vfTier(), dv=(document.getElementById('vfDate')||{}).value;
-  if(T.err){ toast(T.err); return; } if(!dv){ toast('시험 본 날짜를 골라줘'); return; } if(!VF.file){ toast('성적표 사진을 올려줘'); return; }
+  const go=document.getElementById('vfGo'), log=document.getElementById('vfLog'), T=vfTier(), dv=(document.getElementById('vfEx')||{}).value;
+  if(!dv){ toast('어느 시험인지 골라줘'); return; } if(T.err){ toast(T.err); return; } if(!VF.file){ toast('성적표 사진을 올려줘'); return; }
   go.disabled=true; log.innerHTML='';
-  const F=VF.file; let ex={}, im=null, W=0, H=0, sh=0;
-  try{ ex=exifRead(await F.arrayBuffer()); }catch(_){}
+  const F=VF.file; let buf=null, ex={}, im=null, W=0, H=0, sh=0, hash='';
+  try{ buf=await F.arrayBuffer(); ex=exifRead(buf); }catch(_){}
+  try{ const dg=await crypto.subtle.digest('SHA-256',buf); hash=Array.from(new Uint8Array(dg)).map(x=>('0'+x.toString(16)).slice(-2)).join(''); }catch(_){}
   try{ im=await vfImg(F); if(im){ W=im.naturalWidth; H=im.naturalHeight; sh=vfSharp(im); } }catch(_){}
   const C=[], add=(t,ok,m)=>C.push({t,ok,m}), now=new Date(), dayN=d=>Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate())/864e5), tn=dayN(now);
-  const em=/^(\d{4})-(\d\d)-(\d\d)$/.exec(dv), exam=em?new Date(+em[1],+em[2]-1,+em[3]):null, pd=exDate(ex.dto), cam=((ex.make||'')+' '+(ex.model||'')).trim();
+  const em=/^(\d{4})-(\d\d)-(\d\d)$/.exec(dv), exam=em?new Date(+em[1],+em[2]-1,+em[3]):null, pd=exDate(ex.dto), cam=((ex.make||'')+' '+(ex.model||'')).trim(), pfx=PF();
+  const official=VF_EXAMS.find(q=>q[0]===dv);
+  add('공식 시행일',!!official&&!!exam&&dayN(exam)<=tn,official?(dayN(exam)<=tn?official[1]:'아직 안 본 시험이에요'):'공식 시행일이 아니에요');
   add('사진 크기',!!im&&Math.min(W,H)>=900,im?(Math.min(W,H)>=900?`${W}×${H}`:`${W}×${H} · 너무 작아요. 성적표에 가까이 다가가서 크게 찍어줘`):'사진을 열 수 없어요. 다른 사진으로 해봐');
   add('글씨 선명도',!!im&&sh>=VF_SHARP,(im&&sh>=VF_SHARP)?'글씨가 또렷해요':'흐릿해서 글씨를 읽을 수 없어요. 초점을 맞춰서 다시 찍어줘');
   add('촬영 정보',!!cam,cam?cam:(ex.jpeg?'촬영 정보가 없어요. 메신저로 받은 사진은 정보가 지워져요. 카메라로 찍은 원본을 올려줘':'카메라로 찍은 사진이 아니에요(캡처·변환 이미지). 직접 찍은 사진이 필요해'));
@@ -4015,33 +4033,27 @@ async function vfRun(){
   if(!pd) add('촬영 날짜',false,'촬영 날짜 정보가 없어요');
   else { const n=dayN(pd), en=exam?dayN(exam):0, ds=`${pd.getFullYear()}.${pad2(pd.getMonth()+1)}.${pad2(pd.getDate())}`;
     if(n>tn+1) add('촬영 날짜',false,`${ds} · 미래 날짜예요`); else if(exam&&n<en) add('촬영 날짜',false,`${ds} · 시험 날짜보다 먼저 찍힌 사진이에요`); else if(tn-n>365) add('촬영 날짜',false,`${ds} · 찍은 지 1년이 넘었어요`); else add('촬영 날짜',true,`${ds} 촬영`); }
-  { const en=exam?dayN(exam):0; if(!exam) add('시험 날짜',false,'날짜를 확인할 수 없어요'); else if(en>tn) add('시험 날짜',false,'아직 안 본 시험이에요'); else if(tn-en>365) add('시험 날짜',false,'1년이 넘은 시험은 인정되지 않아요'); else add('시험 날짜',true,`${dv} 시험`); }
-  const have=(PF().vf||{}); let tier=T.tier, sc=true, sm='', gNew=[];
-  if(T.kind==='g'){
-    const hs=have.sub||{}; T.subs.forEach(n=>{ if(!hs[n]) gNew.push(B_SUB0+GR.findIndex(q=>q[0]===n)); });
-    if(T.sum!=null&&T.sum<=9){ for(let N=Math.max(6,T.sum);N<=9;N++){ if(!(have.sum&&have.sum.n<=N)) gNew.push(B_SUM0+N-6); } }
-    if(!T.subs.length){ sc=false; sm=`${T.label} · 1등급 과목이 없어서 받을 배지가 없어요`; }
-    else if(!gNew.length){ sc=false; sm='이미 가지고 있는 배지예요'; }
-    else sm=`${T.label} → 새 배지 ${gNew.length}개 가능`;
-  }
-  else if(!tier){ sc=false; sm=`${T.label} · 센츄리온 기준에 못 미쳐요`; }
-  else if(tier==='cent'&&have.epi){ sc=false; sm='이미 에피옵티무스를 가지고 있어요'; }
-  else sm=`${T.label} → ${tier==='epi'?'에피옵티무스':'센츄리온'} 기준 충족`;
+  const usedH=pfx.vfh||[]; add('사진 중복',!(hash&&usedH.indexOf(hash)>=0),(hash&&usedH.indexOf(hash)>=0)?'이미 인증에 쓴 사진이에요. 새로 찍은 사진이 필요해요':'처음 쓰는 사진이에요');
+  const bad1=[]; [['국어',T.gv[0],T.ko],['수학',T.gv[1],T.ma],['통합사회',T.gv[4],T.so],['통합과학',T.gv[3],T.sc]].forEach(q=>{ if(!vfGradeOk(q[2],q[1])) bad1.push(`${q[0]} 백분위 ${q[2].toFixed(2)}와 ${q[1]}등급이 서로 안 맞아요`); });
+  add('등급·백분위 일치',!bad1.length,bad1.length?bad1.join(' / '):'네 과목 등급과 백분위가 서로 맞아요');
+  const avg=(T.ko+T.ma+(T.so+T.sc)/2)/3; add('기타 참고 자료 일치',Math.abs(T.co-avg)<=6,Math.abs(T.co-avg)<=6?`국어+수학+탐구 ${T.co.toFixed(2)}`:`국어+수학+탐구 ${T.co.toFixed(2)}는 위 과목 백분위(평균 ${avg.toFixed(2)})와 너무 달라요`);
+  const have=(pfx.vf||{}); let gNew=[], sm='', sc=true;
+  if(T.tier){ const bi=T.tier==='epi'?B_EPI:B_CENT; if(!have.cent) gNew.push(B_CENT); if(T.tier==='epi'&&!have.epi) gNew.push(B_EPI); }
+  const hs=have.sub||{}; T.subs.forEach(n=>{ if(!hs[n]) gNew.push(B_SUB0+GR.findIndex(q=>q[0]===n)); });
+  if(T.sg<=9){ for(let N=Math.max(6,T.sg);N<=9;N++){ if(!(have.sum&&have.sum.n<=N)) gNew.push(B_SUM0+N-6); } }
+  if(!gNew.length){ sc=false; sm=`${T.label} · 6합 ${T.sg} → 새로 받을 배지가 없어요`; } else sm=`${T.label} · 6합 ${T.sg} → 새 배지 ${gNew.length}개 가능`;
   add('점수 기준',sc,sm);
   for(const c of C){ await vfSleep(380); log.insertAdjacentHTML('beforeend',`<div class="vfl ${c.ok===true?'ok':c.ok==='warn'?'wr':'no'}"><i>${c.ok===true?'✅':c.ok==='warn'?'⚠️':'❌'}</i><b>${c.t}</b><span>${esc(c.m)}</span></div>`); }
   await vfSleep(380);
   const bad=C.filter(c=>c.ok===false);
-  if(bad.length){ log.insertAdjacentHTML('beforeend',`<div class="vfres no"><b>이번엔 통과하지 못했어 🙏</b><span>빨간 항목을 고쳐서 다시 요청해줘. 성적표를 밝은 곳에서 가까이, 흔들리지 않게 찍으면 잘 돼요!</span></div>`); go.disabled=false; return; }
-  if(T.kind==='g'){
-    const p=PF(); p.vf=p.vf||{}; p.vf.sub=p.vf.sub||{}; const ts=Date.now();
-    T.subs.forEach(n=>{ if(!p.vf.sub[n]) p.vf.sub[n]={ts,exam:dv}; });
-    if(T.sum!=null&&T.sum<=9&&(!p.vf.sum||T.sum<p.vf.sum.n)) p.vf.sum={ts,exam:dv,n:T.sum};
-    save(); gNew.sort((a,b)=>(BADGES[b][9]||0)-(BADGES[a][9]||0));
-    log.insertAdjacentHTML('beforeend',`<div class="vfres ok"><div class="vfrow">${gNew.map((i,q)=>badgeEl(i,true,q===0?110:76)).join('')}</div><b>${gNew.length>1?`배지 ${gNew.length}개 획득! 🎉`:`${BADGES[gNew[0]][1]} 배지 획득! 🎉`}</b><span>${gNew.map(i=>BADGES[i][1]).join(' · ')} · 검수 통과</span><button class="lvgo" data-bl="1" type="button">📋 전체 배지 목록에서 보기</button></div>`);
-    render(); go.disabled=true; return;
-  }
-  const p=PF(); p.vf=p.vf||{}; const rec={ts:Date.now(),exam:dv,v:T.label}; if(tier==='epi'){ p.vf.epi=rec; delete p.vf.cent; } else p.vf.cent=rec;
-  save(); const bi=tier==='epi'?B_EPI:B_CENT; log.insertAdjacentHTML('beforeend',`<div class="vfres ok">${badgeEl(bi,true,110)}<b>${BADGES[bi][1]} 배지 획득! 🎉</b><span>${T.label} · 검수 통과</span><button class="lvgo" data-bl="1" type="button">📋 전체 배지 목록에서 보기</button></div>`);
+  if(bad.length){ log.insertAdjacentHTML('beforeend',`<div class="vfres no"><b>이번엔 통과하지 못했어 🙏</b><span>빨간 항목을 고쳐서 다시 요청해줘. 성적표에 적힌 값 그대로, 밝은 곳에서 가까이 직접 찍은 사진이어야 해요.</span></div>`); go.disabled=false; return; }
+  const p=PF(); p.vf=p.vf||{}; p.vf.sub=p.vf.sub||{}; const ts=Date.now(), rec={ts,exam:dv,v:T.label};
+  if(T.tier){ p.vf.cent=p.vf.cent||rec; if(T.tier==='epi') p.vf.epi=p.vf.epi||rec; }
+  T.subs.forEach(n=>{ if(!p.vf.sub[n]) p.vf.sub[n]={ts,exam:dv}; });
+  if(T.sg<=9&&(!p.vf.sum||T.sg<p.vf.sum.n)) p.vf.sum={ts,exam:dv,n:T.sg};
+  p.vfh=(p.vfh||[]).concat(hash?[hash]:[]).slice(-60);
+  save(); gNew.sort((a,b)=>(BADGES[b][9]||0)-(BADGES[a][9]||0));
+  log.insertAdjacentHTML('beforeend',`<div class="vfres ok"><div class="vfrow">${gNew.map((i,q)=>badgeEl(i,true,q===0?110:76)).join('')}</div><b>${gNew.length>1?`배지 ${gNew.length}개 획득! 🎉`:`${BADGES[gNew[0]][1]} 배지 획득! 🎉`}</b><span>${gNew.map(i=>BADGES[i][1]).join(' · ')} · 검수 통과</span><button class="lvgo" data-bl="1" type="button">📋 전체 배지 목록에서 보기</button></div>`);
   render(); go.disabled=true;
 }
 const VF_SHARP=12;
@@ -4242,6 +4254,17 @@ function migClean(){ try{
   return n;
 }catch(_){ return 0; } }
 migClean();
+function migVR(){ try{
+  const p=PF(); if(p.vrs===1) return 0;
+  const ids=[B_CENT,B_EPI]; for(let i=0;i<GR.length;i++) ids.push(B_SUB0+i); for(let i=0;i<4;i++) ids.push(B_SUM0+i);
+  const had=!!(p.vf&&(p.vf.cent||p.vf.epi||p.vf.sub&&Object.keys(p.vf.sub).length||p.vf.sum));
+  p.vf={}; p.vfh=[]; if(Array.isArray(p.got)) p.got=p.got.filter(i=>ids.indexOf(i)<0);
+  if(ids.indexOf(p.badge)>=0) p.badge=-1;
+  p.vrs=1; save();
+  if(had){ try{ render(); }catch(_){} try{ setTimeout(()=>toast('성적 인증 배지를 새 기준으로 초기화했어요. 다시 인증해 주세요'),1500); }catch(_){} }
+  return had?1:0;
+}catch(_){ return 0; } }
+migVR();
 migWM();
 /* 상태바·하단 영역 색: 시작/로딩/강좌고르기 중엔 어두운 색, 메인은 밝은 색 */
 (function(){
