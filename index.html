@@ -1559,6 +1559,65 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 .lvbd i{font-style:normal;font-size:26px}.lvbd b{font-size:12.5px}.lvbd small{font-size:10.5px;color:#6b77a3;line-height:1.3}
 .lvbd.on{opacity:1;background:linear-gradient(135deg,#fff6d6,#ffeaa3);box-shadow:0 4px 12px rgba(220,160,20,.3)}
 .lvhow{font-size:13px;line-height:1.6;color:#34406e;margin:0}
+
+/* ---- v64: 프로필 · 배지 모양 · 배지함 ---- */
+.lvk{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;border-radius:22px;padding:12px 14px;margin-bottom:12px;color:#fff;background:radial-gradient(120% 100% at 0 0,rgba(255,214,120,.35),transparent 55%),linear-gradient(135deg,#5b2bd6,#2f56f0);box-shadow:0 14px 30px rgba(70,50,200,.3)}
+.pav{flex:none;position:relative;border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.pav em{position:absolute;left:-2px;bottom:-2px;font-style:normal;font-size:12px;background:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.avt{position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:linear-gradient(135deg,#fff6d6,#ffd6f0);border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,30,.35);box-sizing:border-box}
+.avt i{font-style:normal;font-size:calc(var(--s)*.54);line-height:1}.avt img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.avt .avb{position:absolute;right:calc(var(--s)*-.16);bottom:calc(var(--s)*-.12);text-decoration:none;display:block}
+.lvm{flex:1;min-width:0;display:grid;gap:3px;text-align:left;border:0;background:none;color:#fff;font-family:inherit;cursor:pointer;padding:0}
+.lvm .pn{font-size:12px;font-weight:800;opacity:.92}.lvm .tt{font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lvp{font-size:11px;font-weight:900;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 8px}
+.lvm em{font-style:normal;font-size:11px;opacity:.9;font-weight:600}
+.lvs{flex:none;display:grid;justify-items:center;line-height:1.05}
+#lvTop .lvk{margin-bottom:10px}
+.bgx{position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);flex:none}
+.bgx svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,30,.3))}
+.bgx i{position:relative;font-style:normal;font-size:calc(var(--s)*.4);line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bxm{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border:0;cursor:pointer;font-family:inherit;text-align:left;margin-bottom:10px;border-radius:18px;padding:10px 12px;color:#ffe9b8;background:linear-gradient(180deg,#4a2f1b,#2d1b0f);box-shadow:inset 0 0 0 2px #7a4f2c,0 8px 18px rgba(40,20,5,.35)}
+.bxs{display:flex;gap:2px;flex:none;padding-bottom:5px;background:linear-gradient(transparent 88%,#c8935a 88%,#8a5a30 100%);border-radius:2px}
+.bxs .bgx:not(.on){opacity:.45}
+.bxl{display:grid;gap:2px;min-width:0}.bxl b{font-size:14px;color:#fff3d0}.bxl span{font-size:11px;opacity:.85}
+#lvTop .bxm{margin-bottom:10px}
+.ddm{display:flex;align-items:center;justify-content:space-between;border-radius:16px;padding:10px 16px;color:#fff;font-weight:800;background:linear-gradient(135deg,#1a2a7d,#2456f5);box-shadow:0 8px 18px rgba(36,86,245,.25)}
+.ddm span{font-size:13px;opacity:.9}.ddm b{font-size:22px;letter-spacing:-.02em}
+#bxDlg,#pfDlg{border:0;border-radius:22px;padding:0;max-width:min(94vw,560px);width:100%;max-height:90vh;box-shadow:0 24px 60px rgba(0,0,30,.5);color:#1a2250}
+#bxDlg::backdrop,#pfDlg::backdrop{background:rgba(5,10,40,.65)}
+.bxbody{padding:6px 16px 18px}
+.bxcab{border-radius:20px;padding:12px;background:linear-gradient(160deg,#6b4426,#3a2312 60%,#552f17);box-shadow:inset 0 0 0 3px #8c5c33,inset 0 0 24px rgba(0,0,0,.55),0 12px 26px rgba(40,20,5,.4)}
+.bxtop{text-align:center;font-weight:900;letter-spacing:.18em;font-size:12px;color:#ffe29a;margin:0 0 8px;text-shadow:0 1px 0 #2a1608}
+.bxin{position:relative;border-radius:12px;padding:6px 8px 22px;background:radial-gradient(90% 60% at 50% 0,#6a4a30,#241309 75%);box-shadow:inset 0 0 22px rgba(0,0,0,.7);overflow:hidden}
+.bxgl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.14),rgba(255,255,255,0) 28%,rgba(255,255,255,0) 60%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0) 80%)}
+.bxr{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:end;padding:14px 4px 0;margin-bottom:26px}
+.bxr::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-14px;height:14px;background:linear-gradient(#c8935a,#9a6a38 55%,#5e3a1c);border-radius:2px;box-shadow:0 8px 8px rgba(0,0,0,.55)}
+.bxr:last-of-type{margin-bottom:6px}
+.bxit{position:relative;z-index:1;display:grid;justify-items:center;gap:7px;border:0;background:none;cursor:pointer;font-family:inherit;padding:0 0 4px;transform:translateY(-2px)}
+.bxit .bgx{transition:transform .2s}.bxit:active .bgx{transform:scale(.94)}
+.bxit.on::before{content:"";position:absolute;top:-14px;left:50%;width:84px;height:84px;margin-left:-42px;background:radial-gradient(circle,rgba(255,224,140,.35),transparent 68%);pointer-events:none}
+.bxit:not(.on) .bgx{opacity:.5;filter:brightness(.7)}
+.bxit.sel .bgx{transform:translateY(-4px) scale(1.08)}
+.bxp{position:relative;font-size:10.5px;font-weight:900;color:#3a2200;background:linear-gradient(#ffe9b0,#d8a13c);padding:2px 7px;border-radius:4px;box-shadow:0 1px 0 #7a5214;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.bxit:not(.on) .bxp{filter:grayscale(.8);opacity:.7}
+.bxcap{margin:12px 2px 0;text-align:center;font-size:13.5px;color:#34406e;min-height:20px}
+.lvgo{width:100%;margin-top:14px;border:0;border-radius:14px;padding:12px;font-weight:900;font-family:inherit;font-size:14px;color:#3a2200;background:linear-gradient(#ffe9b0,#e9b44c);cursor:pointer}
+.pfbody{padding:4px 18px 20px;display:grid;gap:10px}
+.pfav{display:grid;place-items:center;padding:6px 0 10px}
+.pff{display:grid;gap:4px;font-size:12px;font-weight:800;color:#5a6690}
+.pff input{border:1.5px solid #d3dcf3;border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;color:#1a2250;background:#fff}
+.pfh{font-size:13px;font-weight:900;margin-top:4px}.pfh small{color:#6b77a3;font-weight:600}
+.pfph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pfph small{color:#6b77a3;font-size:11px}
+.pfup,.pfph button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;background:#e7ecf8;color:#34406e}
+.pfup{background:linear-gradient(135deg,#1f3fc8,#2f6bff);color:#fff}
+.pfem{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pfem button{aspect-ratio:1;border:2px solid transparent;border-radius:12px;background:#f2f5fd;font-size:22px;cursor:pointer}
+.pfem button.on{border-color:#2456f5;background:#e3ecff}
+.pfbd{display:flex;gap:8px;flex-wrap:wrap}
+.pfbd button{display:grid;justify-items:center;gap:2px;border:2px solid transparent;border-radius:14px;background:#f2f5fd;padding:6px 8px;cursor:pointer;font-family:inherit;font-weight:800;font-size:12px;color:#34406e}
+.pfbd button small{font-size:10px;color:#6b77a3}.pfbd button.on{border-color:#2456f5;background:#e3ecff}
+.pfnone{font-size:12px;color:#6b77a3}
+.pfok{border:0;border-radius:14px;padding:14px;font-weight:900;font-size:15px;font-family:inherit;color:#fff;background:linear-gradient(135deg,#1f3fc8,#2f6bff);cursor:pointer;margin-top:4px}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -1656,7 +1715,9 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
   <div id="fWipe"><div class="wp"></div><div class="wc" id="fWc"></div></div>
 </section>
 
-<dialog id="lvDlg"><div class="lvh2"><h3>🏅 내 레벨 · 칭호</h3><button type="button" id="lvX" aria-label="닫기">✕</button></div><div class="lvbody"></div></dialog>
+<dialog id="lvDlg"><div class="lvh2"><h3>⭐ 내 레벨 · 칭호</h3><button type="button" data-dx="lvDlg" aria-label="닫기">✕</button></div><div class="lvbody"></div></dialog>
+<dialog id="bxDlg"><div class="lvh2 bxh"><h3>🏅 배지함</h3><button type="button" data-dx="bxDlg" aria-label="닫기">✕</button></div><div class="bxbody"></div></dialog>
+<dialog id="pfDlg"><div class="lvh2"><h3>🙂 내 프로필</h3><button type="button" data-dx="pfDlg" aria-label="닫기">✕</button></div><div class="pfbody"></div></dialog>
 <dialog id="syncDlg"><div class="sdl"><h3>💾 데이터 옮기기</h3>
 <p>사파리 링크로 쓰던 내용을 설치한 앱으로, 또는 그 반대로 옮길 수 있어! 홈 화면에 추가하면 보통 자동으로 따라오는데, 안 따라오면 이 코드로 옮겨줘.</p>
 <div class="sds"><b>📤 내보내기</b><p>쓰던 기기에서 코드를 복사해.</p><textarea id="syOut" readonly rows="3"></textarea><button id="syCopy" type="button">코드 복사</button></div>
@@ -1668,20 +1729,27 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
 
 <script>
 const LVS=[[0,'🌱','개념 새싹'],[100,'📘','개념 수집가'],[300,'✏️','기출 탐험가'],[600,'🔍','기출 사냥꾼'],[1000,'🧩','N제 장인'],[1600,'⏱️','실전 모의고사 전사'],[2400,'🔥','파이널 에이스'],[3400,'🏅','상위권 도전자'],[4700,'👑','만점 도전자'],[6500,'🌟','수능 정복자']];
+function poly(n,ro,ri,rot){ const N=ri?n*2:n, pts=[]; for(let i=0;i<N;i++){ const r=ri?(i%2?ri:ro):ro, a=rot+i*Math.PI*2/N; pts.push((50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)); } return 'M'+pts.join('L')+'Z'; }
+const SHAPES={circle:'M50 5a45 45 0 1 0 .01 0z',hexagon:poly(6,46,0,-Math.PI/2),shield:'M50 5L88 17V50C88 74 70 88 50 96C30 88 12 74 12 50V17Z',star:poly(5,49,21,-Math.PI/2),drop:'M50 4C50 4 17 40 17 62A33 33 0 0 0 83 62C83 40 50 4 50 4Z',diamond:'M50 3L95 50L50 97L5 50Z',octagon:poly(8,47,0,Math.PI/8),squircle:'M50 6C86 6 94 14 94 50C94 86 86 94 50 94C14 94 6 86 6 50C6 14 14 6 50 6Z',pentagon:poly(5,47,0,-Math.PI/2),burst:poly(12,49,40,0),triangle:'M50 7L94 87L6 87Z',heart:'M50 91C20 67 7 49 7 32A22 22 0 0 1 50 27A22 22 0 0 1 93 32C93 49 80 67 50 91Z'};
 const BADGES=[
-  ['👣','첫걸음','할 일을 처음으로 체크했어',s=>s.tasks>=1],
-  ['🔟','열 개 클리어','할 일 10개 완료',s=>s.tasks>=10],
-  ['💪','쉼 없는 손','할 일 100개 완료',s=>s.tasks>=100],
-  ['⚡','오늘은 폭주','하루에 할 일 5개 이상 완료',s=>s.maxDay>=5],
-  ['🔥','3일 연속','3일 연속 공부',s=>s.best>=3],
-  ['🔥🔥','7일 연속','일주일 연속 공부',s=>s.best>=7],
-  ['🏆','30일 연속','한 달 연속 공부',s=>s.best>=30],
-  ['⏰','10시간 돌파','실제 공부 10시간',s=>s.hours>=10],
-  ['⌛','50시간 돌파','실제 공부 50시간',s=>s.hours>=50],
-  ['🎓','첫 완강','강좌 하나를 완강했어',s=>s.done>=1],
-  ['📚','다섯 강좌 완강','강좌 5개 완강',s=>s.done>=5],
-  ['🌈','전 과목 준비','모든 과목에 강좌를 담았어',s=>s.subjAll]
+  ['👣','첫걸음','할 일을 처음으로 체크했어',s=>s.tasks>=1,'circle','#6fd0ff','#2b7bff'],
+  ['🔟','열 개 클리어','할 일 10개 완료',s=>s.tasks>=10,'hexagon','#86ee94','#12a150'],
+  ['💪','쉼 없는 손','할 일 100개 완료',s=>s.tasks>=100,'shield','#ffa766','#e0472a'],
+  ['⚡','오늘은 폭주','하루에 할 일 5개 이상 완료',s=>s.maxDay>=5,'star','#ffe873','#f59f00'],
+  ['🔥','3일 연속','3일 연속 공부',s=>s.best>=3,'drop','#ff8a8a','#d6285a'],
+  ['🔥','7일 연속','일주일 연속 공부',s=>s.best>=7,'diamond','#cf9bff','#6a3df0'],
+  ['🏆','30일 연속','한 달 연속 공부',s=>s.best>=30,'octagon','#ffdf63','#c98a00'],
+  ['⏰','10시간 돌파','실제 공부 10시간',s=>s.hours>=10,'squircle','#6df0dc','#119c92'],
+  ['⌛','50시간 돌파','실제 공부 50시간',s=>s.hours>=50,'pentagon','#9fb0ff','#4a58e6'],
+  ['🎓','첫 완강','강좌 하나를 완강했어',s=>s.done>=1,'burst','#ff9bd8','#c2308f'],
+  ['📚','다섯 강좌 완강','강좌 5개 완강',s=>s.done>=5,'triangle','#a8ec6a','#3d8f1f'],
+  ['🌈','전 과목 준비','모든 과목에 강좌를 담았어',s=>s.subjAll,'heart','#ff9db0','#e0457b']
 ];
+let _bgid=0;
+function badgeEl(i,on,sz){
+  const b=BADGES[i], id='bgr'+(++_bgid), d=SHAPES[b[4]];
+  return `<span class="bgx${on?' on':''}" style="--s:${sz}px"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${on?b[5]:'#d3d8e8'}"/><stop offset="1" stop-color="${on?b[6]:'#98a1bb'}"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="${on?'#fff':'#eef0f7'}" stroke-width="4" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.6" stroke-linejoin="round" transform="translate(50 50) scale(.8) translate(-50 -50)"/></svg><i>${on?b[0]:'🔒'}</i></span>`;
+}
 const KEY = 'suneung28-curri-v1';
 const STATUS = ['시작 전','진행 중','완료','보류'];
 const CLS = {'시작 전':'','진행 중':'doing','완료':'done','보류':'hold'};
@@ -3432,10 +3500,24 @@ function gameStat(){
   let li=0; LVS.forEach((v,i)=>{ if(xp>=v[0]) li=i; });
   return {tasks,cells,maxDay,best,cur,done,courses:state.courses.length,subjAll,xp,li,hours:Math.floor(cells/6)};
 }
-function lvCard(){
-  const s=gameStat(), cur=LVS[s.li], nx=LVS[s.li+1], pct=nx?Math.round((s.xp-cur[0])/(nx[0]-cur[0])*100):100;
-  return `<button class="lvk" data-lvk="1" type="button"><div class="lvb"><i>${cur[1]}</i><b>Lv.${s.li+1}</b></div><div class="lvt"><small>내 칭호</small><b>${cur[2]}</b><div class="lvx"><i style="width:${pct}%"></i></div><em>${nx?`다음 칭호 「${nx[2]}」까지 ${nx[0]-s.xp} 경험치`:'최고 레벨이야! 👑'}</em></div><div class="lvs"><span>🔥</span><b>${s.cur}</b><small>일 연속</small></div></button>`;
+var AVE=['🙂','😎','🤓','🦊','🐱','🐶','🐰','🐻','🐼','🦁','🐯','🐸','🐧','🦄','🐲','🌟','🔥','🚀','📚','✏️','☕','🍀','🎧','🏃'];
+function PF(){ if(!state.profile) state.profile={name:'',age:'',emoji:'🙂',photo:'',badge:-1}; return state.profile; }
+function avHtml(sz,withBadge){
+  const p=PF(), s=gameStat(), earned=BADGES.map((b,i)=>b[3](s)?i:-1).filter(i=>i>=0);
+  const bi=(p.badge>=0&&earned.includes(p.badge))?p.badge:-1;
+  return `<span class="avt" style="--s:${sz}px">${p.photo?`<img src="${p.photo}" alt="">`:`<i>${p.emoji||'🙂'}</i>`}${withBadge&&bi>=0?`<u class="avb">${badgeEl(bi,true,Math.round(sz*.5))}</u>`:''}</span>`;
 }
+function lvCard(){
+  const s=gameStat(), cur=LVS[s.li], nx=LVS[s.li+1], pct=nx?Math.round((s.xp-cur[0])/(nx[0]-cur[0])*100):100, p=PF();
+  const who=p.name?`${esc(p.name)}${p.age?` · ${esc(String(p.age))}세`:''}`:'이름을 적어봐 ✏️';
+  return `<div class="lvk"><button class="pav" data-pf="1" type="button" aria-label="프로필 바꾸기">${avHtml(66,true)}<em>✏️</em></button><button class="lvm" data-lvk="1" type="button"><small class="pn">${who}</small><b class="tt"><span class="lvp">Lv.${s.li+1}</span>${cur[1]} ${cur[2]}</b><div class="lvx"><i style="width:${pct}%"></i></div><em>${nx?`다음 칭호 「${nx[2]}」까지 ${nx[0]-s.xp} 경험치`:'최고 레벨이야! 👑'}</em></button><div class="lvs"><span>🔥</span><b>${s.cur}</b><small>일 연속</small></div></div>`;
+}
+function shelfMini(){
+  const s=gameStat(), on=BADGES.map((b,i)=>b[3](s)?i:-1).filter(i=>i>=0), off=BADGES.map((b,i)=>i).filter(i=>!on.includes(i));
+  const show=[...on,...off].slice(0,6);
+  return `<button class="bxm" data-bx="1" type="button"><div class="bxs">${show.map(i=>badgeEl(i,on.includes(i),38)).join('')}</div><div class="bxl"><b>🏅 배지함</b><span>${on.length}/${BADGES.length} · 눌러서 열기</span></div></button>`;
+}
+function ddayMini(){ const d=Math.max(0,Math.ceil((EXAM-new Date())/864e5)); return `<div class="ddm"><span>📅 2028 수능까지</span><b>D-${d}</b></div>`; }
 function lvCheck(){
   try{
     const s=gameStat(), got=BADGES.map((b,i)=>b[3](s)?i:-1).filter(i=>i>=0), K='megamac-game';
@@ -3444,15 +3526,55 @@ function lvCheck(){
     localStorage.setItem(K,JSON.stringify({li:s.li,b:got}));
   }catch(_){}
 }
+function dlgOpen(id){ document.querySelectorAll('dialog[open]').forEach(d=>{ try{ d.close(); }catch(_){} }); const d=document.getElementById(id); if(d) d.showModal(); return d; }
 function openLv(){
   const s=gameStat(), d=document.getElementById('lvDlg'); if(!d) return;
   const lad=LVS.map((v,i)=>`<li class="${i<s.li?'dn':i===s.li?'cu':''}"><i>${v[1]}</i><b>Lv.${i+1} ${v[2]}</b><small>${v[0]} 경험치~</small></li>`).join('');
-  const bd=BADGES.map(b=>`<div class="lvbd${b[3](s)?' on':''}"><i>${b[3](s)?b[0]:'🔒'}</i><b>${b[1]}</b><small>${b[2]}</small></div>`).join('');
-  d.querySelector('.lvbody').innerHTML=`<div class="lvsum"><b>${s.xp}</b> 경험치 · 🔥 연속 ${s.cur}일 (최고 ${s.best}일) · 실제 공부 ${s.hours}시간</div><h4>칭호 올라가는 길</h4><ul class="lvld">${lad}</ul><h4>배지 모음 <small>${BADGES.filter(b=>b[3](s)).length}/${BADGES.length}</small></h4><div class="lvbg">${bd}</div><h4>경험치 얻는 법</h4><p class="lvhow">할 일 하나 완료 +10 · 실제 공부 10분마다 +2 · 강좌 진도 100%당 +50 · 강좌 완강 +100<br>매일 하나라도 해야 🔥 연속이 이어져!</p>`;
-  d.showModal();
+  const n=BADGES.filter(b=>b[3](s)).length;
+  d.querySelector('.lvbody').innerHTML=`<div class="lvsum"><b>${s.xp}</b> 경험치 · 🔥 연속 ${s.cur}일 (최고 ${s.best}일) · 실제 공부 ${s.hours}시간</div><h4>칭호 올라가는 길</h4><ul class="lvld">${lad}</ul><button class="lvgo" data-bx="1" type="button">🏅 배지함 열기 (${n}/${BADGES.length})</button><h4>경험치 얻는 법</h4><p class="lvhow">할 일 하나 완료 +10 · 실제 공부 10분마다 +2 · 강좌 진도 100%당 +50 · 강좌 완강 +100<br>매일 하나라도 해야 🔥 연속이 이어져!</p>`;
+  dlgOpen('lvDlg');
 }
+function openBx(sel){
+  const s=gameStat(), d=document.getElementById('bxDlg'); if(!d) return;
+  const on=i=>BADGES[i][3](s), rows=[0,1,2].map(r=>`<div class="bxr">${[0,1,2,3].map(c=>{ const i=r*4+c; return `<button class="bxit${on(i)?' on':''}${sel===i?' sel':''}" data-bxi="${i}" type="button">${badgeEl(i,on(i),64)}<span class="bxp">${BADGES[i][1]}</span></button>`; }).join('')}</div>`).join('');
+  const cap=sel!=null&&sel>=0?`<b>${on(sel)?BADGES[sel][0]:'🔒'} ${BADGES[sel][1]}</b> · ${BADGES[sel][2]}${on(sel)?' ✅':' — 아직 못 받았어!'}`:`반짝이는 배지를 눌러봐 · 받은 배지 <b>${BADGES.filter((b,i)=>on(i)).length}/${BADGES.length}</b>`;
+  d.querySelector('.bxbody').innerHTML=`<div class="bxcab"><div class="bxtop">🏅 MY BADGES</div><div class="bxin">${rows}<i class="bxgl"></i></div></div><p class="bxcap" id="bxCap">${cap}</p>`;
+  if(!d.open) dlgOpen('bxDlg');
+}
+function openPf(){
+  const d=document.getElementById('pfDlg'); if(!d) return; const p=PF(), s=gameStat(), earned=BADGES.map((b,i)=>b[3](s)?i:-1).filter(i=>i>=0);
+  d.querySelector('.pfbody').innerHTML=`<div class="pfav" id="pfAv">${avHtml(96,true)}</div>
+  <label class="pff"><span>이름</span><input id="pfName" maxlength="10" placeholder="이름 또는 닉네임" value="${esc(p.name||'')}"></label>
+  <label class="pff"><span>나이</span><input id="pfAge" type="number" inputmode="numeric" min="10" max="40" placeholder="예: 18" value="${esc(String(p.age||''))}"></label>
+  <div class="pfh">프로필 사진</div>
+  <div class="pfph"><label class="pfup">📷 사진 고르기<input id="pfFile" type="file" accept="image/*" hidden></label>${p.photo?'<button type="button" id="pfNoPh">사진 지우기</button>':''}<small>사진이 없으면 아래 이모티콘이 보여</small></div>
+  <div class="pfem" id="pfEm">${AVE.map(e=>`<button type="button" class="${!p.photo&&p.emoji===e?'on':''}" data-pfe="${e}">${e}</button>`).join('')}</div>
+  <div class="pfh">프로필 옆에 달 대표 배지 <small>받은 배지 중에서 골라</small></div>
+  <div class="pfbd" id="pfBd"><button type="button" class="${p.badge<0?'on':''}" data-pfb="-1">없음</button>${earned.length?earned.map(i=>`<button type="button" class="${p.badge===i?'on':''}" data-pfb="${i}">${badgeEl(i,true,46)}<small>${BADGES[i][1]}</small></button>`).join(''):'<span class="pfnone">아직 받은 배지가 없어! 공부하면 생겨 💪</span>'}</div>
+  <button class="pfok" type="button" id="pfOk">저장하기</button>`;
+  dlgOpen('pfDlg');
+}
+function pfRefresh(){ const el=document.getElementById('pfAv'); if(el) el.innerHTML=avHtml(96,true); }
+function pfResize(file,cb){
+  const fr=new FileReader(); fr.onload=()=>{ const im=new Image(); im.onload=()=>{ const S=192, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'), m=Math.min(im.width,im.height), sx=(im.width-m)/2, sy=(im.height-m)/2; x.drawImage(im,sx,sy,m,m,0,0,S,S); cb(c.toDataURL('image/jpeg',.82)); }; im.onerror=()=>cb(''); im.src=fr.result; }; fr.onerror=()=>cb(''); fr.readAsDataURL(file);
+}
+document.addEventListener('click',e=>{
+  const t=e.target; if(!t.closest) return; let b;
+  if((b=t.closest('[data-dx]'))){ const d=document.getElementById(b.dataset.dx); if(d) d.close(); return; }
+  if(t.closest('[data-pf]')){ openPf(); return; }
+  if(t.closest('[data-bx]')){ openBx(); return; }
+  if(t.closest('[data-lvk]')){ openLv(); return; }
+  if((b=t.closest('[data-bxi]'))){ openBx(+b.dataset.bxi); return; }
+  if((b=t.closest('[data-pfe]'))){ const p=PF(); p.emoji=b.dataset.pfe; p.photo=''; save(); const em=document.getElementById('pfEm'); em.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); pfRefresh(); render(); return; }
+  if((b=t.closest('[data-pfb]'))){ const p=PF(); p.badge=+b.dataset.pfb; save(); document.getElementById('pfBd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); pfRefresh(); render(); return; }
+  if(t.closest('#pfNoPh')){ const p=PF(); p.photo=''; save(); openPf(); render(); return; }
+  if(t.closest('#pfOk')){ const p=PF(); p.name=(document.getElementById('pfName').value||'').trim().slice(0,10); const a=parseInt(document.getElementById('pfAge').value,10); p.age=(a>=5&&a<=99)?a:''; save(); document.getElementById('pfDlg').close(); render(); toast('프로필 저장했어 ✨'); return; }
+});
+document.addEventListener('change',e=>{
+  if(e.target&&e.target.id==='pfFile'&&e.target.files&&e.target.files[0]){ pfResize(e.target.files[0],u=>{ if(!u){ toast('사진을 못 불러왔어. 다른 사진으로 해봐!'); return; } const p=PF(); p.photo=u; save(); openPf(); render(); }); }
+});
 function renderSide(){
-  { const lt=$('lvTop'); if(lt){ lt.innerHTML=lvCard(); lt.querySelectorAll('[data-lvk]').forEach(b=>b.onclick=openLv); } }
+  { const lt=$('lvTop'); if(lt) lt.innerHTML=lvCard()+shelfMini()+ddayMini(); }
   const box=$('sidep'); if(!box) return;
   const now=new Date(), start=new Date(2026,11,1);
   const days=Math.max(0,Math.ceil((EXAM-now)/86400000));
@@ -3461,12 +3583,12 @@ function renderSide(){
     const l=bySubj(k), ac=SUBJ[k][2];
     return `<button class="sprow" data-tab="${esc(k)}" style="--ac:${ac}"><i></i><span>${esc(sl(k))}</span><small>${l.length?l.length+'강좌':'미선택'}</small><div class="sb"><b style="width:${pctOf(l)}%"></b></div><em>${pctOf(l)}%</em></button>`;
   }).join('');
-  box.innerHTML=`${lvCard()}<div class="dday"><div class="dl">2028 수능까지</div><div class="dn">D-${days}</div><div class="dbar"><i style="width:${pct}%"></i></div><div class="dd">2027.11.18 예상 · 플랜 ${pct}% 지남</div></div>
+  box.innerHTML=`${lvCard()}${shelfMini()}<div class="dday"><div class="dl">2028 수능까지</div><div class="dn">D-${days}</div><div class="dbar"><i style="width:${pct}%"></i></div><div class="dd">2027.11.18 예상 · 플랜 ${pct}% 지남</div></div>
     <div class="spl"><div class="spt">과목별 진도</div>${rows}</div>
     ${(()=>{const t=todayStat();return `<button class="tdw" data-gday="1"><b>✅ 오늘 할 일</b><span>${t.n?`${t.d}/${t.n} 완료`:'아직 없어요 · 눌러서 적기'}</span></button>`})()}
     <div class="spt2">💡 선택 현황에서 빠진 과목을 확인하고, 1년 플랜에서 이번 달 할 일을 확인하세요.</div>`;
   box.querySelectorAll('[data-gday]').forEach(b=>b.onclick=()=>{ ui.day=ymd(new Date()); setView('day'); });
-  box.querySelectorAll('[data-lvk]').forEach(b=>b.onclick=openLv); lvCheck(); { const x=document.getElementById('lvX'); if(x) x.onclick=()=>document.getElementById('lvDlg').close(); }
+  lvCheck();
   box.querySelectorAll('.sprow').forEach(b=>b.onclick=()=>{ ui.view='list'; document.body.dataset.view='list'; document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x.dataset.v==='list')); ui.tab=b.dataset.tab; ui.sub='전체'; render(); window.scrollTo({top:0}); });
 }
 
