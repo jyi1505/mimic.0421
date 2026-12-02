@@ -2022,10 +2022,13 @@ const TYPES = ['개념','실전개념','기출','N제','실모','파이널','EBS
 const TCOL = {'개념':'#2f6bff','실전개념':'#6a5cf0','기출':'#0f9d94','N제':'#e8890c','실모':'#e24a6b','파이널':'#8b46d6','EBS 연계':'#2f9e44','주·월간지':'#0e8fb8'};
 const SUBJECTS = ['국어','영어','수학','통과','통사','한국사'];
 const SUBS = {'국어':['화법과 언어','독서와 작문','문학'],'수학':['대수','미적분Ⅰ','확률과 통계']};
+/* 이름만으로 갈리지 않는 국어 강좌 (독서+문학이 같이 있으면 공통) */
+const SUBFIX = {'박석준의 객관적 기준 · 사설 N제 (문학·독서)':'공통','22개정 T.EX.T [독서+문학]':'공통','씽크 FINAL · THE FINAL PICK':'화법과 언어','LEET 300제':'독서와 작문','하트브레이커':'문학','SIR 배경지식':'독서와 작문','ECHEMA':'공통'};
 function subOf(c){
   const L = SUBS[c.subject]; if(!L) return null;
   if(c.sub && (L.includes(c.sub)||c.sub==='공통')) return c.sub;
   const t = c.name||'';
+  if(c.subject==='국어' && SUBFIX[t]) return SUBFIX[t];
   if(c.subject==='국어'){
     if(/화법|언어|문법|화언/.test(t)) return L[0];
     if(/독서|독해|비문학|독작|작문|RNP/.test(t)) return L[1];
