@@ -1,5 +1,5 @@
 /* 메가맥 : 인강 관리 — 오프라인 지원 서비스워커 */
-const CACHE = 'megamac-v61';
+const CACHE = 'megamac-v62';
 const FILES = ['sites/sq-mega.png','sites/sq-mimac.png','sites/sq-etoos.png','sites/sq-sidae.png','sites/wd-mega.png','sites/wd-mimac.png','sites/wd-etoos.png','sites/wd-sidae.png', './', 'index.html', 'manifest.webmanifest', 'favicon.png', 'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 const FONT_HOSTS = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/;
 

@@ -1535,6 +1535,30 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 
 /* ---- v60: 로딩 문구 = 감동 글꼴 ---- */
 #boot#boot .bm{font-family:'Gowun Batang','Nanum Myeongjo','Noto Serif KR','Apple SD Gothic Neo',serif;font-weight:700;font-size:calc(var(--u)*2.9);letter-spacing:.02em;line-height:1.6;color:#fff7e0;text-shadow:0 0 calc(var(--u)*1.4) rgba(255,214,140,.55),0 calc(var(--u)*.2) calc(var(--u)*.8) rgba(0,0,30,.55)}
+
+/* ---- v62: 레벨 · 칭호 ---- */
+#lvTop{margin-top:14px}#lvTop .lvk{margin-bottom:0}body:not([data-view=list]) #lvTop{display:none}
+.lvk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;font-family:inherit;color:#fff;border-radius:22px;padding:14px 16px;margin-bottom:12px;background:radial-gradient(120% 100% at 0 0,rgba(255,214,120,.35),transparent 55%),linear-gradient(135deg,#5b2bd6,#2f56f0);box-shadow:0 14px 30px rgba(70,50,200,.3)}
+.lvk:active{transform:scale(.99)}
+.lvb{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;align-content:center;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 14px rgba(255,255,255,.25)}
+.lvb i{font-style:normal;font-size:24px;line-height:1}.lvb b{font-size:12px;font-weight:900;letter-spacing:.02em}
+.lvt{flex:1;min-width:0;display:grid;gap:3px}.lvt small{font-size:11px;opacity:.85;font-weight:700}.lvt>b{font-size:17px;letter-spacing:-.01em}
+.lvx{height:7px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}.lvx i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffe38a,#fff)}
+.lvt em{font-style:normal;font-size:11px;opacity:.9;font-weight:600}
+.lvs{flex:none;display:grid;justify-items:center;line-height:1.05}.lvs span{font-size:20px}.lvs b{font-size:20px;font-weight:900}.lvs small{font-size:10px;opacity:.85}
+#lvDlg{border:0;border-radius:22px;padding:0;max-width:min(94vw,560px);width:100%;max-height:88vh;box-shadow:0 24px 60px rgba(0,0,30,.5);color:#1a2250}
+#lvDlg::backdrop{background:rgba(5,10,40,.6)}
+.lvh2{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px;position:sticky;top:0;background:#fff}.lvh2 h3{margin:0;font-size:19px}
+.lvh2 button{width:38px;height:38px;border-radius:50%;border:0;background:#eef1fb;font-size:16px;cursor:pointer}
+.lvbody{padding:4px 18px 20px}.lvbody h4{margin:16px 0 8px;font-size:15px}.lvbody h4 small{color:#6b77a3}
+.lvsum{background:#f2f5fd;border-radius:14px;padding:10px 12px;font-size:13px;color:#34406e}.lvsum b{font-size:20px;color:#2456f5}
+.lvld{list-style:none;margin:0;padding:0;display:grid;gap:6px}.lvld li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#f6f8fe;opacity:.55}
+.lvld li i{font-style:normal;font-size:20px}.lvld li b{flex:1;font-size:14px}.lvld li small{color:#6b77a3;font-size:11px}
+.lvld li.dn{opacity:1}.lvld li.dn b::after{content:' ✓';color:#16a34a}.lvld li.cu{opacity:1;background:linear-gradient(135deg,#efe7ff,#e3ecff);outline:2px solid #6a4cf0}
+.lvbg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lvbd{display:grid;gap:2px;justify-items:center;text-align:center;padding:10px 6px;border-radius:14px;background:#f2f4fa;opacity:.5}
+.lvbd i{font-style:normal;font-size:26px}.lvbd b{font-size:12.5px}.lvbd small{font-size:10.5px;color:#6b77a3;line-height:1.3}
+.lvbd.on{opacity:1;background:linear-gradient(135deg,#fff6d6,#ffeaa3);box-shadow:0 4px 12px rgba(220,160,20,.3)}
+.lvhow{font-size:13px;line-height:1.6;color:#34406e;margin:0}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -1607,6 +1631,7 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
       <div class="bar"><i id="heroBar" style="width:0"></i></div>
       <div class="stats" id="heroStats"></div>
     </div>
+    <div id="lvTop"></div>
   </header>
 
   <div class="views" id="views"><button class="on" data-v="list">📚 강좌</button><button data-v="sum">🧾 현황</button><button data-v="day">✅ 오늘</button><button data-v="month">📅 월간</button><button data-v="plan">🗓 1년</button></div>
@@ -1631,6 +1656,7 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
   <div id="fWipe"><div class="wp"></div><div class="wc" id="fWc"></div></div>
 </section>
 
+<dialog id="lvDlg"><div class="lvh2"><h3>🏅 내 레벨 · 칭호</h3><button type="button" id="lvX" aria-label="닫기">✕</button></div><div class="lvbody"></div></dialog>
 <dialog id="syncDlg"><div class="sdl"><h3>💾 데이터 옮기기</h3>
 <p>사파리 링크로 쓰던 내용을 설치한 앱으로, 또는 그 반대로 옮길 수 있어! 홈 화면에 추가하면 보통 자동으로 따라오는데, 안 따라오면 이 코드로 옮겨줘.</p>
 <div class="sds"><b>📤 내보내기</b><p>쓰던 기기에서 코드를 복사해.</p><textarea id="syOut" readonly rows="3"></textarea><button id="syCopy" type="button">코드 복사</button></div>
@@ -1641,6 +1667,21 @@ fonts(); setTimeout(fonts,300); setTimeout(fonts,1500); window.addEventListener(
 <div class="fbt" id="fbt"><button id="ugBtn2" type="button">📖 사용방법</button><button id="syncBtn" type="button">💾 데이터 옮기기</button></div>
 
 <script>
+const LVS=[[0,'🌱','개념 새싹'],[100,'📘','개념 수집가'],[300,'✏️','기출 탐험가'],[600,'🔍','기출 사냥꾼'],[1000,'🧩','N제 장인'],[1600,'⏱️','실전 모의고사 전사'],[2400,'🔥','파이널 에이스'],[3400,'🏅','상위권 도전자'],[4700,'👑','만점 도전자'],[6500,'🌟','수능 정복자']];
+const BADGES=[
+  ['👣','첫걸음','할 일을 처음으로 체크했어',s=>s.tasks>=1],
+  ['🔟','열 개 클리어','할 일 10개 완료',s=>s.tasks>=10],
+  ['💪','쉼 없는 손','할 일 100개 완료',s=>s.tasks>=100],
+  ['⚡','오늘은 폭주','하루에 할 일 5개 이상 완료',s=>s.maxDay>=5],
+  ['🔥','3일 연속','3일 연속 공부',s=>s.best>=3],
+  ['🔥🔥','7일 연속','일주일 연속 공부',s=>s.best>=7],
+  ['🏆','30일 연속','한 달 연속 공부',s=>s.best>=30],
+  ['⏰','10시간 돌파','실제 공부 10시간',s=>s.hours>=10],
+  ['⌛','50시간 돌파','실제 공부 50시간',s=>s.hours>=50],
+  ['🎓','첫 완강','강좌 하나를 완강했어',s=>s.done>=1],
+  ['📚','다섯 강좌 완강','강좌 5개 완강',s=>s.done>=5],
+  ['🌈','전 과목 준비','모든 과목에 강좌를 담았어',s=>s.subjAll]
+];
 const KEY = 'suneung28-curri-v1';
 const STATUS = ['시작 전','진행 중','완료','보류'];
 const CLS = {'시작 전':'','진행 중':'doing','완료':'done','보류':'hold'};
@@ -3336,7 +3377,43 @@ function fitYear(){
 }
 addEventListener('resize',()=>{ if(ui.view==='plan') fitYear(); });
 
+
+/* ===== 레벨 · 칭호 · 배지 (저장된 기록에서 매번 계산) ===== */
+function gameStat(){
+  const days=P().days||{}, act=new Set(); let tasks=0,cells=0,maxDay=0;
+  Object.keys(days).forEach(k=>{ const D=days[k]||{}, dn=(D.tasks||[]).filter(t=>t.done).length; let cc=0;
+    if(D.tg&&D.tg.length===144) for(let i=0;i<144;i++) if((+D.tg[i])&2) cc++;
+    tasks+=dn; cells+=cc; if(dn>maxDay) maxDay=dn; if(dn>0||cc>0) act.add(k); });
+  const keys=[...act].sort(); let best=0,run=0,prev=null;
+  keys.forEach(k=>{ const d=fromYmd(k); run=(prev&&Math.round((d-prev)/864e5)===1)?run+1:1; prev=d; if(run>best) best=run; });
+  let cur=0; { let d=new Date(); d.setHours(0,0,0,0); if(!act.has(ymd(d))) d=new Date(d.getTime()-864e5); while(act.has(ymd(d))){ cur++; d=new Date(d.getTime()-864e5); } }
+  const done=state.courses.filter(c=>c.status==='완료').length, prog=state.courses.reduce((t,c)=>t+(+c.progress||0),0);
+  const subjAll=SUBJ_ORDER.every(k=>state.courses.some(c=>c.subject===k));
+  const xp=tasks*10+cells*2+Math.round(prog*.5)+done*100;
+  let li=0; LVS.forEach((v,i)=>{ if(xp>=v[0]) li=i; });
+  return {tasks,cells,maxDay,best,cur,done,courses:state.courses.length,subjAll,xp,li,hours:Math.floor(cells/6)};
+}
+function lvCard(){
+  const s=gameStat(), cur=LVS[s.li], nx=LVS[s.li+1], pct=nx?Math.round((s.xp-cur[0])/(nx[0]-cur[0])*100):100;
+  return `<button class="lvk" data-lvk="1" type="button"><div class="lvb"><i>${cur[1]}</i><b>Lv.${s.li+1}</b></div><div class="lvt"><small>내 칭호</small><b>${cur[2]}</b><div class="lvx"><i style="width:${pct}%"></i></div><em>${nx?`다음 칭호 「${nx[2]}」까지 ${nx[0]-s.xp} 경험치`:'최고 레벨이야! 👑'}</em></div><div class="lvs"><span>🔥</span><b>${s.cur}</b><small>일 연속</small></div></button>`;
+}
+function lvCheck(){
+  try{
+    const s=gameStat(), got=BADGES.map((b,i)=>b[3](s)?i:-1).filter(i=>i>=0), K='megamac-game';
+    let old=null; try{ old=JSON.parse(localStorage.getItem(K)); }catch(_){}
+    if(old){ const msg=[]; if(s.li>old.li) msg.push(`🎉 레벨 업! Lv.${s.li+1} 「${LVS[s.li][2]}」`); got.filter(i=>!(old.b||[]).includes(i)).forEach(i=>msg.push(`${BADGES[i][0]} 새 배지: ${BADGES[i][1]}`)); if(msg.length) toast(msg.join(' · ')); }
+    localStorage.setItem(K,JSON.stringify({li:s.li,b:got}));
+  }catch(_){}
+}
+function openLv(){
+  const s=gameStat(), d=document.getElementById('lvDlg'); if(!d) return;
+  const lad=LVS.map((v,i)=>`<li class="${i<s.li?'dn':i===s.li?'cu':''}"><i>${v[1]}</i><b>Lv.${i+1} ${v[2]}</b><small>${v[0]} 경험치~</small></li>`).join('');
+  const bd=BADGES.map(b=>`<div class="lvbd${b[3](s)?' on':''}"><i>${b[3](s)?b[0]:'🔒'}</i><b>${b[1]}</b><small>${b[2]}</small></div>`).join('');
+  d.querySelector('.lvbody').innerHTML=`<div class="lvsum"><b>${s.xp}</b> 경험치 · 🔥 연속 ${s.cur}일 (최고 ${s.best}일) · 실제 공부 ${s.hours}시간</div><h4>칭호 올라가는 길</h4><ul class="lvld">${lad}</ul><h4>배지 모음 <small>${BADGES.filter(b=>b[3](s)).length}/${BADGES.length}</small></h4><div class="lvbg">${bd}</div><h4>경험치 얻는 법</h4><p class="lvhow">할 일 하나 완료 +10 · 실제 공부 10분마다 +2 · 강좌 진도 100%당 +50 · 강좌 완강 +100<br>매일 하나라도 해야 🔥 연속이 이어져!</p>`;
+  d.showModal();
+}
 function renderSide(){
+  { const lt=$('lvTop'); if(lt){ lt.innerHTML=lvCard(); lt.querySelectorAll('[data-lvk]').forEach(b=>b.onclick=openLv); } }
   const box=$('sidep'); if(!box) return;
   const now=new Date(), start=new Date(2026,11,1);
   const days=Math.max(0,Math.ceil((EXAM-now)/86400000));
@@ -3345,11 +3422,12 @@ function renderSide(){
     const l=bySubj(k), ac=SUBJ[k][2];
     return `<button class="sprow" data-tab="${esc(k)}" style="--ac:${ac}"><i></i><span>${esc(sl(k))}</span><small>${l.length?l.length+'강좌':'미선택'}</small><div class="sb"><b style="width:${pctOf(l)}%"></b></div><em>${pctOf(l)}%</em></button>`;
   }).join('');
-  box.innerHTML=`<div class="dday"><div class="dl">2028 수능까지</div><div class="dn">D-${days}</div><div class="dbar"><i style="width:${pct}%"></i></div><div class="dd">2027.11.18 예상 · 플랜 ${pct}% 지남</div></div>
+  box.innerHTML=`${lvCard()}<div class="dday"><div class="dl">2028 수능까지</div><div class="dn">D-${days}</div><div class="dbar"><i style="width:${pct}%"></i></div><div class="dd">2027.11.18 예상 · 플랜 ${pct}% 지남</div></div>
     <div class="spl"><div class="spt">과목별 진도</div>${rows}</div>
     ${(()=>{const t=todayStat();return `<button class="tdw" data-gday="1"><b>✅ 오늘 할 일</b><span>${t.n?`${t.d}/${t.n} 완료`:'아직 없어요 · 눌러서 적기'}</span></button>`})()}
     <div class="spt2">💡 선택 현황에서 빠진 과목을 확인하고, 1년 플랜에서 이번 달 할 일을 확인하세요.</div>`;
   box.querySelectorAll('[data-gday]').forEach(b=>b.onclick=()=>{ ui.day=ymd(new Date()); setView('day'); });
+  box.querySelectorAll('[data-lvk]').forEach(b=>b.onclick=openLv); lvCheck(); { const x=document.getElementById('lvX'); if(x) x.onclick=()=>document.getElementById('lvDlg').close(); }
   box.querySelectorAll('.sprow').forEach(b=>b.onclick=()=>{ ui.view='list'; document.body.dataset.view='list'; document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x.dataset.v==='list')); ui.tab=b.dataset.tab; ui.sub='전체'; render(); window.scrollTo({top:0}); });
 }
 
