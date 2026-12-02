@@ -1957,7 +1957,7 @@ GR.forEach(g=>BADGES.push([g[2],g[6],'성적 인증 · '+g[1]+' 1등급',s=>!!(s
  [7,'6합7','6과목 등급 합 7 이하','rosette','#ffb0f0','#a022d8',3,'shine,halo','6과목 등급의 합이 7 이하면 받아요. (1등급 5개 + 2등급 1개)'],
  [8,'6합8','6과목 등급 합 8 이하','gem','#8ff4ff','#1488e8',2,'shine,laurel','6과목 등급의 합이 8 이하면 받아요. (예: 1등급 4개 + 2등급 2개)'],
  [9,'6합9','6과목 등급 합 9 이하','decagon','#a0f0b4','#14a050',2,'shine','6과목 등급의 합이 9 이하면 받아요. (예: 1등급 3개 + 2등급 3개)']
-].forEach(q=>BADGES.push([q[1],q[1].replace('6합','6합 '),q[2],s=>!!(s.vf&&s.vf.sum&&s.vf.sum.n<=q[0]),q[3],q[4],q[5],'성적 인증',q[8]+' 6과목 모두 성적표 사진을 올려 「과목별 등급」으로 인증해요. (1년 이내 시험만 인정)',q[6],q[1].replace('6합','6합 '),q[7]]));
+].forEach(q=>BADGES.push([q[1],({'6합6':'옴니아 페르펙타','6합7':'아우구스투스','6합8':'그라디우스','6합9':'레기오'})[q[1]],q[2],s=>!!(s.vf&&s.vf.sum&&s.vf.sum.n<=q[0]),q[3],q[4],q[5],'성적 인증',q[8]+' 6과목 모두 성적표 사진을 올려 「과목별 등급」으로 인증해요. (1년 이내 시험만 인정)',q[6],q[1].replace('6합','6합 '),q[7]]));
 /* 한 번 받은 배지는 강좌를 지워도 회수하지 않아요 (운영자 배지만 매번 확인) */
 function gotHas(i){ try{ const p=state&&state.profile; return !!(p&&Array.isArray(p.got)&&p.got.indexOf(i)>=0); }catch(_){ return false; } }
 BADGES.forEach((b,i)=>{ b.raw=b[3]; if(i!==B_ADM) b[3]=s=>b.raw(s)||gotHas(i); });
