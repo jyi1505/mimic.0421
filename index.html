@@ -1548,7 +1548,7 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 .lvs{flex:none;display:grid;justify-items:center;line-height:1.05}.lvs span{font-size:20px}.lvs b{font-size:20px;font-weight:900}.lvs small{font-size:10px;opacity:.85}
 #lvDlg{border:0;border-radius:22px;padding:0;max-width:min(94vw,560px);width:100%;max-height:88vh;box-shadow:0 24px 60px rgba(0,0,30,.5);color:#1a2250}
 #lvDlg::backdrop{background:rgba(5,10,40,.6)}
-.lvh2{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px;position:sticky;top:0;background:#fff}.lvh2 h3{margin:0;font-size:19px}
+.lvh2{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px;position:sticky;top:0;z-index:6;background:#fff}.lvh2 h3{margin:0;font-size:19px}
 .lvh2 button{width:38px;height:38px;border-radius:50%;border:0;background:#eef1fb;font-size:16px;cursor:pointer}
 .lvbody{padding:4px 18px 20px}.lvbody h4{margin:16px 0 8px;font-size:15px}.lvbody h4 small{color:#6b77a3}
 .lvsum{background:#f2f5fd;border-radius:14px;padding:10px 12px;font-size:13px;color:#34406e}.lvsum b{font-size:20px;color:#2456f5}
@@ -1668,6 +1668,12 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 .bgx.on.t4 svg{filter:drop-shadow(0 2px 2px rgba(0,0,20,.4)) drop-shadow(0 0 6px #ffd54a) drop-shadow(0 0 14px rgba(255,140,40,.6))}
 .bgx.t4 i{text-shadow:0 0 8px #fff,0 1px 3px rgba(0,0,0,.8)}.bgx.t4.tx i{font-size:calc(var(--s)*.22)}
 .blt tr.god.on{background:linear-gradient(90deg,#fff6d2,#fff)}
+/* 스크롤 렉 방지: 목록·배지함에서는 필터/그림자를 쓰지 않아요 */
+.blt .bgx svg,.bxit .bgx svg,.bxs .bgx svg,.nbd .bgx svg{filter:none!important}
+.blt tr.off .bn,.blt tr.off .bh span{filter:none!important;opacity:1;color:#8993b3}
+.blt tr.off.sp .bn{color:#e6e9f3}
+.bxit:not(.on) .bxp{filter:none;opacity:.7}
+.bgx:not(.on) i{filter:none;opacity:.7}
 .vfrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .frw{overflow-x:auto;border-radius:14px;border:2px solid #3a4a8a}
 .frt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
@@ -1905,7 +1911,7 @@ const BADGES=[
 /* 과목별 1등급 · 6합 배지 (성적표 등급 인증) — 6합6이 가장 높은 '신화' 등급 */
 const GR=[['국어','국어','📖','squircle','#ff9fb0','#d92f5d'],['수학','수학','📐','diamond','#86b8ff','#1f4fe0'],['영어','영어','🔤','pentagon','#cfa2ff','#6a2fe0'],['통과','통합과학','🔬','hexagon','#72f2cc','#0b8f74'],['통사','통합사회','🌏','clover','#ffd37a','#d4800a'],['한국사','한국사','🏯','arch','#f0c894','#9a5524']];
 const B_SUB0=BADGES.length, B_SUM0=B_SUB0+GR.length;
-GR.forEach(g=>BADGES.push([g[2],g[1]+' 1등급','성적 인증 · '+g[1]+' 1등급',s=>!!(s.vf&&s.vf.sub&&s.vf.sub[g[0]]),g[3],g[4],g[5],'성적 인증',g[1]+' 1등급 성적표를 사진으로 찍어 올리고 「과목별 등급」에 1을 적으면 자동 검수 뒤에 지급돼요. 과목 하나만 받아도 돼요. (1년 이내 시험만 인정)',2,g[1].slice(0,3)+' 1','shine']));
+GR.forEach(g=>BADGES.push([g[2],g[1]+' 1등급','성적 인증 · '+g[1]+' 1등급',s=>!!(s.vf&&s.vf.sub&&s.vf.sub[g[0]]),g[3],g[4],g[5],'성적 인증',g[1]+' 1등급 성적표를 사진으로 찍어 올리고 「과목별 등급」에 1을 적으면 자동 검수 뒤에 지급돼요. 과목 하나만 받아도 돼요. (1년 이내 시험만 인정)',2,g[0]+' 1','shine']));
 [[6,'6합6','신의 영역 — 6과목이 전부 1등급','nova','#ffd45a','#e0600a',4,'ray,halo,crown,shine,laurel','6과목 등급을 모두 더해서 6, 즉 국어·수학·영어·통합과학·통합사회·한국사가 전부 1등급이면 받아요. 한 시험의 성적표로만 인정돼요. 이 앱에서 가장 높은 배지!'],
  [7,'6합7','6과목 등급 합 7 이하','rosette','#ffb0f0','#a022d8',3,'shine,halo','6과목 등급의 합이 7 이하면 받아요. (1등급 5개 + 2등급 1개)'],
  [8,'6합8','6과목 등급 합 8 이하','gem','#8ff4ff','#1488e8',2,'shine,laurel','6과목 등급의 합이 8 이하면 받아요. (예: 1등급 4개 + 2등급 2개)'],
@@ -1916,12 +1922,12 @@ const RIMS=[['#ffe0c2','#d38a4b','#7a431a','#f4bd8a'],['#ffffff','#c5cde0','#6b7
 const WING='M33 58C22 58 11 51 3 36C11 39 18 39 24 37C16 34 11 29 8 21C16 27 23 30 31 31C26 27 24 22 24 15C31 25 37 31 41 38Z';
 let _bgid=0;
 function badgeEl(i,on,sz){
-  const b=BADGES[i], id='b'+(++_bgid), d=SHAPES[b[4]], T=b[9]||0, big=sz>=48, lab=b[10]||'', txt=/^[0-9.%A-Z합]+$/.test(b[0]), fx=b[11]||'', hf=q=>on&&fx.indexOf(q)>=0;
+  const b=BADGES[i], id='b'+(++_bgid), d=SHAPES[b[4]], T=b[9]||0, big=sz>=48, lab=b[10]||'', txt=/^[0-9.%A-Z합]+$/.test(b[0]), fx=b[11]||'', hf=q=>on&&fx.indexOf(q)>=0, anim=sz>=100;
   const sc=(k,y)=>`translate(50 ${y||50}) scale(${k}) translate(-50 -50)`;
   const c1=on?b[5]:'#8d95ab', c2=on?b[6]:'#4a5168';
   const rim=on?(T>=4?['#fff2a8','#ff6b81','#ffd36b','#7dffb2','#6bd2ff','#b07bff','#fff2a8']:T===3?['#ff6b81','#ffd36b','#7dffb2','#6bd2ff','#b07bff','#ff6b81']:RIMS[T]):['#d5d9e4','#9aa2b8','#5d647c','#b7bdcf'];
   const rs=rim.map((c,k)=>`<stop offset="${(k/(rim.length-1)).toFixed(2)}" stop-color="${c}"/>`).join('');
-  const an=(on&&T>=3)?`<animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="${T>=4?2.6:5}s" repeatCount="indefinite"/>`:'';
+  const an=(on&&T>=3&&anim)?`<animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="${T>=4?2.6:5}s" repeatCount="indefinite"/>`:'';
   const k=T>=4?.7:T>=2?.8:.9, y=T>=4?(big&&lab?50:52):(big&&lab?46:51), rb=big&&lab;
   const wp=`<path d="${WING}"/><path d="${WING}" transform="translate(100 0) scale(-1 1)"/>`;
   const wing=T>=2?(T>=4?`<g fill="url(#${id}r)" stroke="rgba(0,0,0,.4)" stroke-width=".8" stroke-linejoin="round" transform="translate(50 ${y}) rotate(-17) scale(.9) translate(-50 -50)" opacity=".92">${wp}</g>`:'')+`<g fill="url(#${id}r)" stroke="rgba(0,0,0,.4)" stroke-width=".8" stroke-linejoin="round" transform="translate(50 ${T>=4?y+4:50}) scale(${T>=4?1.02:1}) translate(-50 -50)">${wp}</g>`:'';
@@ -1929,11 +1935,11 @@ function badgeEl(i,on,sz){
   const body=`<g transform="${sc(k,y)}"><path d="${d}" fill="url(#${id}r)" stroke="url(#${id}r)" stroke-width="5.5" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.3" stroke-linejoin="round" transform="${sc(.9)}"/><path d="${d}" fill="url(#${id}p)" transform="${sc(.86)}"/><path d="${d}" fill="url(#${id}g)" transform="${sc(.86)}"/><path d="${d}" fill="none" stroke="${c1}" stroke-opacity="${on?.7:.25}" stroke-width="1.6" stroke-linejoin="round" transform="${sc(.72)}"/></g>`;
   const star=`M0-6Q0 0 6 0Q0 0 0 6Q0 0-6 0Q0 0 0-6Z`;
   let ray='',halo='',crown='',shine='',xd='';
-  if(hf('ray')){ let t=''; for(let q=0;q<12;q++) t+=`<path d="M50 ${y}L46 ${y-50}L54 ${y-50}Z" transform="rotate(${q*30} 50 ${y})"/>`; ray=`<g fill="url(#${id}y)" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="0 50 ${y}" to="360 50 ${y}" dur="18s" repeatCount="indefinite"/>${t}</g>`; xd+=`<radialGradient id="${id}y" gradientUnits="userSpaceOnUse" cx="50" cy="${y}" r="50"><stop offset=".3" stop-color="#fff6c0" stop-opacity=".95"/><stop offset="1" stop-color="#ffc83a" stop-opacity="0"/></radialGradient>`; }
-  if(hf('halo')){ halo=`<circle cx="50" cy="${y}" r="48" fill="url(#${id}h)"><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></circle>`; xd+=`<radialGradient id="${id}h" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="${b[5]}" stop-opacity="0"/><stop offset=".86" stop-color="${b[5]}" stop-opacity=".55"/><stop offset="1" stop-color="${b[5]}" stop-opacity="0"/></radialGradient>`; }
+  if(hf('ray')){ let t=''; for(let q=0;q<12;q++) t+=`<path d="M50 ${y}L46 ${y-50}L54 ${y-50}Z" transform="rotate(${q*30} 50 ${y})"/>`; ray=`<g fill="url(#${id}y)" opacity=".8">${anim?`<animateTransform attributeName="transform" type="rotate" from="0 50 ${y}" to="360 50 ${y}" dur="18s" repeatCount="indefinite"/>`:''}${t}</g>`; xd+=`<radialGradient id="${id}y" gradientUnits="userSpaceOnUse" cx="50" cy="${y}" r="50"><stop offset=".3" stop-color="#fff6c0" stop-opacity=".95"/><stop offset="1" stop-color="#ffc83a" stop-opacity="0"/></radialGradient>`; }
+  if(hf('halo')){ halo=`<circle cx="50" cy="${y}" r="48" fill="url(#${id}h)"${anim?'':' opacity=".85"'}>${anim?`<animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/>`:''}</circle>`; xd+=`<radialGradient id="${id}h" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="${b[5]}" stop-opacity="0"/><stop offset=".86" stop-color="${b[5]}" stop-opacity=".55"/><stop offset="1" stop-color="${b[5]}" stop-opacity="0"/></radialGradient>`; }
   if(fx.indexOf('crown')>=0){ crown=`<g transform="translate(50 ${y-31})"><path d="M-13 9L-15 -6L-7 1L0 -10L7 1L15 -6L13 9Z" fill="url(#${id}r)" stroke="rgba(0,0,0,.5)" stroke-width=".9" stroke-linejoin="round"/><circle cx="0" cy="-10" r="2.1" fill="${on?'#ff4f78':'#8d95ab'}"/><circle cx="-15" cy="-6" r="1.7" fill="${on?'#5fe0ff':'#8d95ab'}"/><circle cx="15" cy="-6" r="1.7" fill="${on?'#5fe0ff':'#8d95ab'}"/></g>`; }
-  if(hf('shine')){ shine=`<g clip-path="url(#${id}c)"><rect x="-50" y="-20" width="26" height="150" fill="url(#${id}s)" transform="rotate(22 50 50)"><animate attributeName="x" values="-50;125" dur="3.4s" repeatCount="indefinite"/></rect></g>`; xd+=`<clipPath id="${id}c"><path d="${d}" transform="${sc(k,y)} ${sc(.86)}"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`; }
-  let spk=''; if(on&&T>=1){ [[88,17,'0s'],[11,73,'.9s']].concat(T>=3?[[91,62,'1.7s']]:[]).concat(T>=4?[[15,31,'.5s'],[85,27,'1.3s'],[50,3,'2.1s']]:[]).forEach(q=>{ spk+=`<path d="${star}" fill="#fff" transform="translate(${q[0]} ${q[1]})" opacity=".9"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${q[2]}" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" additive="sum" values="0.4;1;0.4" dur="2.4s" begin="${q[2]}" repeatCount="indefinite"/></path>`; }); }
+  if(hf('shine')&&anim){ shine=`<g clip-path="url(#${id}c)"><rect x="-50" y="-20" width="26" height="150" fill="url(#${id}s)" transform="rotate(22 50 50)"><animate attributeName="x" values="-50;125" dur="3.4s" repeatCount="indefinite"/></rect></g>`; xd+=`<clipPath id="${id}c"><path d="${d}" transform="${sc(k,y)} ${sc(.86)}"/></clipPath><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`; }
+  let spk=''; if(on&&T>=1){ [[88,17,'0s'],[11,73,'.9s']].concat(T>=3?[[91,62,'1.7s']]:[]).concat(T>=4?[[15,31,'.5s'],[85,27,'1.3s'],[50,3,'2.1s']]:[]).forEach(q=>{ spk+=`<path d="${star}" fill="#fff" transform="translate(${q[0]} ${q[1]})" opacity=".9">${anim?`<animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${q[2]}" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" additive="sum" values="0.4;1;0.4" dur="2.4s" begin="${q[2]}" repeatCount="indefinite"/>`:''}</path>`; }); }
   const rbn=rb?`<g><path d="M14 80h72l-7 8 7 8H14l7-8z" fill="url(#${id}r)" stroke="rgba(0,0,0,.45)" stroke-width=".8" stroke-linejoin="round"/><text x="50" y="91.6" text-anchor="middle" font-size="${lab.length>5?7.2:8.6}" font-weight="900" fill="${on?'#2a1a00':'#2a2f40'}" font-family="Pretendard,Apple SD Gothic Neo,sans-serif">${lab}</text></g>`:'';
   return `<span class="bgx${on?' on':''}${T>=4?' t4':''}${txt?' tx'+(b[0].length>3?' l':''):''}${rb?' rb':''}" style="--s:${sz}px;--g:${b[5]}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1">${rs}${an}</linearGradient><radialGradient id="${id}p" cx=".5" cy=".32" r=".85"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="#0a0e2e"/></radialGradient><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/></linearGradient>${xd}</defs>${ray}${halo}${wing}${lau}${body}${shine}${crown}${spk}${rbn}</svg><i>${on?b[0]:'🔒'}</i></span>`;
 }
