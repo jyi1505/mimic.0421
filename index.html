@@ -24,6 +24,21 @@ details.subsec .subbody{padding:2px 14px 14px;background:rgba(20,40,90,.025)}
 .blt tr:not(.sp):not(.blg) .bn{background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 50%,var(--c2)),var(--c2));color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.28)}
 .blt tr:not(.sp):not(.blg) .bn small{color:#fff}
 .blt tr.off:not(.sp):not(.blg) .bn{color:#fff;filter:none!important;opacity:1}
+
+/* 등급별 권위감: 높을수록 광택·테두리·입체감이 강해짐 (색은 배지 고유색 그대로) */
+.blt tr:not(.blg) .bn{position:relative;overflow:hidden}
+.blt tr:not(.blg) .bn>*{position:relative;z-index:1}
+.blt tr:not(.blg) .bn::before,.blt tr:not(.blg) .bn::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0}
+.blt tr.bt1 .bn::before{background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 46%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.blt tr.bt2 .bn::before{background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 50%,rgba(0,0,0,.16));box-shadow:inset 0 0 0 2px rgba(255,214,102,.9),inset 0 -6px 12px rgba(0,0,0,.14)}
+.blt tr.bt3 .bn::before{background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 52%,rgba(0,0,0,.2));box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 0 0 4px rgba(150,120,255,.45),inset 0 0 16px rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.18)}
+.blt tr.bt3 .bn::after{background:linear-gradient(115deg,rgba(255,120,200,.22),rgba(255,230,120,.2) 35%,rgba(120,255,220,.2) 65%,rgba(120,160,255,.24))}
+.blt tr.bt4 .bn::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 48%,rgba(0,0,0,.26));box-shadow:inset 0 0 0 2px #ffe27a,inset 0 0 0 4px rgba(110,64,0,.6),inset 0 0 0 5px rgba(255,238,170,.9),inset 0 0 20px rgba(255,236,160,.55),inset 0 -12px 18px rgba(0,0,0,.25)}
+.blt tr.bt4 .bn::after{background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:btShine 3.4s ease-in-out infinite}
+.blt tr.bt4 .bn b{text-shadow:0 0 8px rgba(255,236,160,.9),0 1px 2px rgba(0,0,0,.45);font-size:14px;letter-spacing:.2px}
+.blt tr.bt3 .bn b{text-shadow:0 0 6px rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.4)}
+@keyframes btShine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.blt tr.bt4 .bn::after{animation:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -3904,7 +3919,7 @@ function blRender(){
       if(i===B_CENT||i===B_EPI){ const r=i===B_EPI?vf.epi:vf.cent; ex=o?`<div class="bhx ok">✅ ${esc(r.exam)} 시험 · ${esc(r.v)}</div>`:((i===B_CENT&&vf.epi)?'<div class="bhx">에피옵티무스를 받아서 필요 없어요</div>':'<button class="blact" data-vf="1" type="button">📸 성적표 인증하기</button>'); }
       if(i>=B_SUB0){ const r=i<B_SUM0?(vf.sub||{})[GR[i-B_SUB0][0]]:vf.sum; ex=o?`<div class="bhx ok">✅ ${esc(r?r.exam:'')} 시험${i>=B_SUM0&&r?` · 6합 ${r.n}`:''}</div>`:'<button class="blact" data-vf="g" type="button">📸 성적표 인증하기 (등급)</button>'; }
       if(i===B_ADM){ ex=o?'<div class="bhx ok">✅ 운영자 인증 완료</div>':`<button class="blact adm" data-adm="1" type="button">🔑 운영자 인증</button>${p.adm===ADM_HASH?`<div class="bhx">키는 맞아요! 프로필 이름을 「${ADM_NAME}」으로 저장하면 열려요.</div>`:''}`; }
-      rows+=`<tr class="${o?'on':'off'}${sp?' sp':''}${b[9]>=4?' god':''}${NW.has(i)?' nw':''}" style="--c1:${b[5]};--c2:${b[6]}"><th class="bn"><b>${b[1]}</b><em class="rr t${b[9]}">${TIERN[b[9]]}</em><small>${o?'✅ 받았어':'🔒 잠겨있어'}</small>${NW.has(i)?'<em class="nwt">NEW</em>':''}</th><td class="bi">${badgeEl(i,o,60)}</td><td class="bh"><span>${b[8]}</span>${ex}</td></tr>`;
+      rows+=`<tr class="${o?'on':'off'}${sp?' sp':''} bt${b[9]||0}${b[9]>=4?' god':''}${NW.has(i)?' nw':''}" style="--c1:${b[5]};--c2:${b[6]}"><th class="bn"><b>${b[1]}</b><em class="rr t${b[9]}">${TIERN[b[9]]}</em><small>${o?'✅ 받았어':'🔒 잠겨있어'}</small>${NW.has(i)?'<em class="nwt">NEW</em>':''}</th><td class="bi">${badgeEl(i,o,60)}</td><td class="bh"><span>${b[8]}</span>${ex}</td></tr>`;
     });
   });
   const tot=BADGES.filter((b,i)=>on(i)).length;
