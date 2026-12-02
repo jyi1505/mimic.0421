@@ -1,0 +1,3 @@
+{
+  "functions": { "api/verify.js": { "maxDuration": 30 } }
+}
