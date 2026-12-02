@@ -2805,7 +2805,7 @@ function activeStages(idx){ return PLAN_STAGES.filter(s=>PLAN[s].a<=idx && idx<=
 function recTasks(){
   const now=new Date(), idx=Math.max(0,Math.min(11,monIdx(now.getFullYear(),now.getMonth()))), act=activeStages(idx), out=[];
   SUBJ_ORDER.forEach(s=>{
-    const c=bySubj(s).find(c=>c.status!=='완료' && act.includes(stageOf(c)));
+    const c=bySubj(s).find(c=>c.status!=='완료' && mpClass(c,monIdx(now.getFullYear(),now.getMonth()))==='now');
     if(c) out.push({t:`${c.name} 이어서 듣기`+(c.teacher?` (${c.teacher})`:''), cid:c.id, sj:s});
   });
   return out.slice(0,6);
@@ -2931,7 +2931,7 @@ function renderMonth(){
   $('main').innerHTML=`<div class="vmon">
     <section class="mcH"><div class="dpn"><button data-mm="-1" aria-label="이전 달">‹</button><div><b>${y}년 ${m+1}월</b><small>${ev}${items.length?`이번 달 강좌 ${items.length}개`:'이번 달 계획 없음'}</small></div><button data-mm="1" aria-label="다음 달">›</button></div></section>
     <div class="mtb" role="tablist"><button role="tab" class="${mt==='plan'?'on':''}" data-mtab="plan"><i>🗓</i><b>${m+1}월 계획 달력</b><small>이번 달에 들을 강좌</small></button><button role="tab" class="${mt==='rec'?'on':''}" data-mtab="rec"><i>✅</i><b>${m+1}월 공부 기록</b><small>체크한 과목이 색으로!</small></button></div>
-    ${mt==='plan'?`<section class="mcP mtp${sc?' mps':''}"><h4>🗓 ${m+1}월 계획 달력 <small>내가 정하는 이달의 공부 계획</small></h4><div class="mpq"><button data-mprec="1">✨ 추천 배치</button>${items.length?'<button data-mpclr="1">🧹 이 달 비우기</button>':''}</div><div class="mpl">강좌를 고르고 달력 날짜에 올려봐 👇</div>${tray}${selBar}${wdh}<div class="pwk">${wk}</div>${planNote}${items.length?'<div class="dpe mpwhy">🧠 <b>이렇게 짰어</b> · 같은 과목은 하나 끝내고 다음으로 넘어가지 않고 <b>번갈아 같이</b> 가게 했어 (국어는 독서와 작문 + 문학). 합격생 후기에서 공통으로 나오는 방식이야 — 국어는 매일 조금씩 감 유지, 수학이 가장 큰 비중, 영어·탐구는 가볍게 꾸준히. 하루에 너무 많이 겹치지 않게 조절했어!'+(act.filter(c=>!MPc[c.id]).length?'<br>📌 이번 달엔 빼둔 강좌: '+act.filter(c=>!MPc[c.id]).map(c=>esc(c.name)).join(', ')+' — 한 과목에서 동시에 가는 건 2개까지로 맞췄어. 필요하면 직접 올려도 돼!':'')+'</div>':''}
+    ${mt==='plan'?`<section class="mcP mtp${sc?' mps':''}"><h4>🗓 ${m+1}월 계획 달력 <small>내가 정하는 이달의 공부 계획</small></h4><div class="mpq"><button data-mprec="1">✨ 추천 배치</button>${items.length?'<button data-mpclr="1">🧹 이 달 비우기</button>':''}</div><div class="mpl">강좌를 고르고 달력 날짜에 올려봐 👇</div>${tray}${selBar}${wdh}<div class="pwk">${wk}</div>${planNote}${mpWhy(y,m,items.length)}
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}</div></section>`:`<section class="mcC mtp"><h4>✅ ${m+1}월 공부 기록 <small>${totT?`체크한 할 일 ${totD}/${totT} · 공부한 날 ${active}일`:'체크한 과목이 색으로 쌓여!'}</small></h4>${wdh}<div class="mcg mrg">${cells}</div>
       <div class="mcl">${SUBJ_ORDER.map(k=>`<span><i style="background:${sjc(k)}"></i>${esc(sl(k))}</span>`).join('')}<span class="mcl2">✓ = 그날 할 일 모두 완료</span></div></section>`}
     ${panelHtml}
@@ -2941,22 +2941,47 @@ function renderMonth(){
 
 const subIdx=c=>SUBS[c.subject]?SUBS[c.subject].indexOf(subOf(c)):0;
 const MP_PRI=['수학','국어','영어','통합과학','통합사회','한국사'], KOR_PRI=['독서와 작문','문학','화법과 언어'];
+/* ---- 강사 커리큘럼에 적힌 시기(오픈·예정·N~M월)와 단계별 시기로 '그 달에 들을 강좌'와 분량을 정한다 ---- */
+const WORK={'개념':60,'실전개념':45,'기출':40,'N제':32,'실모':24,'파이널':24,'기타':8};
+const monOf=i=>PLAN_MON[((i%12)+12)%12];
+function curPeriod(c){
+  if(c.period) return c.period;
+  try{ const T=teachersOf(c.site,c.subject).find(t=>t[0]===c.teacher); if(T){ const mm=(c.name||'').match(PART_RE), base=mm?mm[1]:null; const r=T[1].find(x=>x[1]===c.name||x[1]===base); if(r) return r[2]||''; } }catch(_){}
+  return '';
+}
+function monthHint(c){
+  const t=curPeriod(c); let m;
+  if((m=t.match(/(\d{1,2})\s*~\s*(\d{1,2})월/))){ let a=+m[1]%12,b=+m[2]%12; if(a>b) a-=12; return {a,b,fix:1}; }
+  if((m=t.match(/(\d{1,2})월\s*~\s*수능/))) return {a:+m[1]%12,b:11,fix:1};
+  if((m=t.match(/(\d{1,2})월\s*(오픈|예정|개강)/))) return {a:+m[1]%12,open:1};
+  return null;
+}
+function winOf(c){
+  const st=stageOf(c), p=st?PLAN[st]:null, h=monthHint(c);
+  if(h&&h.fix) return {a:h.a,b:h.b};
+  if(!p) return h?{a:h.a,b:h.a}:null;
+  const len=p.b-p.a+1;
+  if(h&&h.open) return {a:Math.max(h.a,p.a), b:(h.a>p.b)?h.a+len-1:p.b};
+  return {a:p.a,b:p.b};
+}
+function mpClass(c,idx){ const w=winOf(c); if(!w) return 'none'; if(idx<w.a) return 'future'; if(idx>w.b) return 'late'; return 'now'; }
+function mpDays(c,idx,dim){
+  const w=winOf(c), W=(WORK[stageOf(c)||'기타']||30)*(1-(+c.progress||0)/100), late=idx>w.b, left=late?3:Math.max(1,w.b-idx+1);
+  let d=Math.ceil(W/left); if(late) d=Math.min(d,12); return Math.max(4,Math.min(dim,d));
+}
 function mpRec(y,m){
-  /* 번갈아 병행: 같은 과목의 파트는 끝내고 넘어가지 않고 2개씩 같이 가고, 하루 부담(가중치 합)은 5.6 이하 */
-  effPlan(); const dim=new Date(y,m+1,0).getDate(), ym=y+'-'+pad2(m+1), idx=monIdx(y,m), act=(idx>=0&&idx<=11)?activeStages(idx):[];
-  const pool=state.courses.filter(c=>c.status!=='완료'); let cand=pool.filter(c=>act.includes(stageOf(c))); if(!cand.length) cand=pool;
+  /* 번갈아 병행 + 그 달 분량만큼만: 한 과목 동시 2개까지, 하루 부담(가중치 합) 5.6 이하 */
+  effPlan(); const dim=new Date(y,m+1,0).getDate(), ym=y+'-'+pad2(m+1), idx=monIdx(y,m);
   const CAP={'국어':2,'수학':2}, capOf=sj=>CAP[sj]||1, W={'국어':1,'수학':1}, wOf=sj=>W[sj]||.4, MAXD=5.6;
-  const BASE={'개념':24,'실전개념':20,'기출':18,'N제':14,'실모':10,'파이널':10};
   const rank=c=>{ if(c.subject==='국어'){ const i=KOR_PRI.indexOf(subOf(c)); return i<0?9:i; } return subIdx(c); };
-  const load=Array(dim+2).fill(0), out={};
+  const CL={now:0,late:1}, load=Array(dim+2).fill(0), out={};
   MP_PRI.forEach(sj=>{
-    const L=cand.filter(c=>c.subject===sj).sort((a,b)=>PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b))||((b.status==='진행 중')-(a.status==='진행 중'))||rank(a)-rank(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4);
+    const L=state.courses.filter(c=>c.subject===sj&&c.status!=='완료'&&mpClass(c,idx) in CL).sort((a,b)=>CL[mpClass(a,idx)]-CL[mpClass(b,idx)]||((b.status==='진행 중')-(a.status==='진행 중'))||(PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b)))||rank(a)-rank(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4);
     if(!L.length) return;
     const k=Math.min(capOf(sj),L.length), free=Array(k).fill(1), w=wOf(sj);
     L.forEach(c=>{
       let li=0; for(let q=1;q<k;q++) if(free[q]<free[li]) li=q;
-      const d=Math.min(dim,Math.max(5,Math.round((BASE[stageOf(c)]||16)*k*.95)));
-      let st=free[li];
+      const d=mpDays(c,idx,dim); let st=(li%2&&free[li]===1)?Math.max(1,dim-d+1):free[li];
       for(;st<=dim;st++){ const en=Math.min(dim,st+d-1); let ok=true; for(let x=st;x<=en;x++) if(load[x]+w>MAXD+.01){ ok=false; break; } if(ok) break; }
       if(st>dim) return;
       const en=Math.min(dim,st+d-1); for(let x=st;x<=en;x++) load[x]+=w;
@@ -2964,6 +2989,19 @@ function mpRec(y,m){
     });
   });
   (P().mp=P().mp||{})[ym]=out; ui.mpsel=null;
+}
+function mpWhy(y,m,n){
+  effPlan(); const idx=monIdx(y,m), MPc=(P().mp||{})[y+'-'+pad2(m+1)]||{}, rows=state.courses.filter(c=>c.status!=='완료');
+  const fut=rows.filter(c=>mpClass(c,idx)==='future'), late=rows.filter(c=>mpClass(c,idx)==='late'&&!MPc[c.id]), none=rows.filter(c=>mpClass(c,idx)==='none'), cap=rows.filter(c=>mpClass(c,idx)==='now'&&!MPc[c.id]), lateIn=rows.filter(c=>mpClass(c,idx)==='late'&&MPc[c.id]);
+  const nm=L=>L.map(c=>esc(c.name)).join(', ');
+  const fw=c=>{ const w=winOf(c); return esc(c.name)+' ('+monOf(w.a)+'~)'; };
+  if(!n&&!fut.length&&!late.length&&!none.length) return '';
+  return '<div class="dpe mpwhy">🧠 <b>이렇게 짰어</b> · 강사 커리큘럼에 적힌 시기(오픈·예정 월)와 단계별 시기를 같이 보고, <b>이 달에 들을 강좌만</b> 올렸어. 남은 분량을 남은 달 수로 나눠서 길이를 정했고, 같은 과목은 하나 끝내고 넘어가지 않고 <b>번갈아 같이</b> 가게 했어 (국어는 독서와 작문 + 문학). 합격생 후기에서 공통으로 나오는 방식이야 — 국어는 매일 조금씩 감 유지, 수학이 가장 큰 비중, 영어·탐구는 가볍게 꾸준히.'
+   +(lateIn.length?'<br>⚠️ 시기가 지났는데 아직 안 끝난 강좌는 가볍게 이어가도록 짧게 넣었어: '+nm(lateIn):'')
+   +(cap.length?'<br>📌 한 과목에서 동시에 가는 건 2개까지로 맞춰서 이번 달엔 뺐어: '+nm(cap):'')
+   +(fut.length?'<br>⏳ 아직 때가 아닌 강좌: '+fut.map(fw).join(', '):'')
+   +(late.length?'<br>⚠️ 시기 지난 강좌(안 올림): '+nm(late):'')
+   +(none.length?'<br>❔ 들을 시기 정보가 없어서 안 올린 강좌(특강 등): '+nm(none)+' — 필요하면 직접 올려줘!':'')+'</div>';
 }
 (function(){
   const M=$('main'); let dr=null;
@@ -3328,10 +3366,11 @@ function planSlots(subj, stage){
   const list = bySubj(subj).filter(c=>stageOf(c)===stage), p = PLAN[stage], cp = P().cpos||{};
   const A = p.a*2, U = (p.b-p.a+1)*2, groups=[], gi={};
   list.forEach(c=>{ const m=c.name.match(PART_RE), key=m?(c.teacher+'|'+m[1]):c.id; if(gi[key]===undefined){ gi[key]=groups.length; groups.push([]); } groups[gi[key]].push(c); });
-  const k=groups.length, out=[];
-  const Lg=U/(1+(k-1)*.5);   /* 서로 다른 강의도 절반쯤 겹쳐서 이어가기(끝내고 넘어가지 않기) */
-  groups.forEach((g,i)=>{
-    const s0=A+Math.floor(i*Lg*.5); let e0=Math.min(A+U,A+Math.ceil(i*Lg*.5+Lg)); if(e0<=s0) e0=s0+1;
+  const out=[], plain=groups.filter(g=>!monthHint(g[0])), k=plain.length, Lg=U/(1+(k-1)*.5);   /* 시기 정보가 없는 강의는 서로 절반쯤 겹쳐서 이어가기 */
+  groups.forEach(g=>{
+    let s0,e0; const h=monthHint(g[0]);
+    if(h){ const w=winOf(g[0]); s0=Math.max(0,Math.min(22,w.a*2)); e0=Math.min(24,Math.max(s0+2,(w.b+1)*2)); }   /* 강사 커리큘럼에 적힌 시기 그대로 */
+    else { const i=plain.indexOf(g); s0=A+Math.floor(i*Lg*.5); e0=Math.min(A+U,A+Math.ceil(i*Lg*.5+Lg)); if(e0<=s0) e0=s0+1; }
     g.forEach(c=>{ const o=cp[c.id]; out.push({c, s:o?o[0]:s0, e:o?o[1]:e0, man:!!o}); });
   });
   return out;
