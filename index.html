@@ -50,6 +50,11 @@ details.subsec .subbody{padding:2px 14px 14px;background:rgba(20,40,90,.025)}
 .blt tr.off:not(.blg) .bh span,.blt tr.on:not(.blg) .bh span{color:#46517a}
 .blt tr.bt4 .bi{box-shadow:inset 0 0 22px rgba(255,236,160,.55)}
 .blt tr.bt3 .bi{box-shadow:inset 0 0 18px rgba(255,255,255,.55)}
+
+/* 에피옵티무스·센츄리온 등 특별 배지: 잠겨 있어도 흐리지 않고 선명하게 */
+.blt tr.off.sp .bn{opacity:1!important;filter:none!important;color:#fff}
+.blt tr.off.sp .bn small{color:#fff}
+.blt tr.sp .bn::before{background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 45%,rgba(0,0,0,.2))}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png" type="image/png">
