@@ -8,6 +8,7 @@
  */
 const MODEL = process.env.VERIFY_MODEL || 'claude-sonnet-5-5';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+const GEMINI_FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-latest,gemini-2.5-flash').split(',').map(x => x.trim()).filter(Boolean);
 const MAX_B64 = 3600000;            // 약 2.7MB (Vercel 본문 한도 4.5MB 안쪽)
 const PER_IP_HOUR = 30, PER_DAY = 600;
 const hits = new Map();
@@ -152,17 +153,27 @@ module.exports = async function handler(req, res) {
       const data = await r.json();
       text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
     } else {
-      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(GEMINI_MODEL) + ':generateContent', {
-        method: 'POST', signal: ac.signal,
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYS_COMMON }] },
-          contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
-          generationConfig: { maxOutputTokens: 8192, responseMimeType: 'application/json' }
-        })
+      const models = [GEMINI_MODEL].concat(GEMINI_FALLBACKS).filter((m, i, arr) => m && arr.indexOf(m) === i);
+      const gbody = JSON.stringify({
+        systemInstruction: { parts: [{ text: SYS_COMMON }] },
+        contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
+        generationConfig: { maxOutputTokens: 8192, responseMimeType: 'application/json' }
       });
-      if (!r.ok) return out(502, { error: 'upstream', status: r.status, detail: await errDetail(r) });
-      const data = await r.json();
+      let last = null, gdata = null;
+      outer: for (const m of models) {
+        for (let t = 0; t < 2; t++) {
+          r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
+            method: 'POST', signal: ac.signal,
+            headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey }, body: gbody
+          });
+          if (r.ok) { gdata = await r.json(); break outer; }
+          last = { status: r.status, detail: await errDetail(r) };
+          if ((r.status === 503 || r.status === 500 || r.status === 429) && t === 0) { await new Promise(z => setTimeout(z, 1500)); continue; }
+          break; // 다음 모델로
+        }
+      }
+      if (!gdata) return out(502, { error: 'upstream', status: last ? last.status : 0, detail: last ? last.detail : '' });
+      const data = gdata;
       const cand = (data.candidates || [])[0];
       text = ((cand && cand.content && cand.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('\n');
       if (!text.trim()) why = clip((cand && cand.finishReason) || (data.promptFeedback && data.promptFeedback.blockReason) || 'empty', 60);
