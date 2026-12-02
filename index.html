@@ -1344,6 +1344,58 @@ body.intro-on,body.booting{background:#050a1c!important}
 @keyframes penD{to{stroke-dashoffset:0}}@keyframes penF{to{opacity:1}}
 .ugc p{margin:14px 4px 0;color:#d6e2ff;font-size:.98rem;line-height:1.6;font-weight:500}
 @media (max-width:640px){.ugi .pr,.ugi .pa{stroke-width:8}.ugi .pn{stroke-width:10}}
+
+/* ---- v52: 시작 화면 연출 (순차 등장 · 부드러운 경계 · 동시 등장) ---- */
+#intro{--av:100deg;--ah:175deg;--s:clamp(10px,1.7vmin,20px);--o:calc(var(--s) * 3.2);--cg:2.7s}
+#intro .zones .z1{--zd:.1s}#intro .zones .z2{--zd:.6s}#intro .zones .z3{--zd:1.1s}#intro .zones .z4{--zd:1.6s}
+#intro .zones .zq{animation:zinH 1.25s cubic-bezier(.16,1,.3,1) var(--zd) both!important;transform-origin:var(--gx) var(--gy);will-change:clip-path,transform;
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+@keyframes zinH{0%{clip-path:polygon(var(--p0));transform:scale(1.14)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
+/* 경계를 아주 살짝 번지게 (직선 2개가 중앙에서 교차하는 구조라 마스크로 처리) */
+#intro .zones .z1{-webkit-mask-image:linear-gradient(var(--av),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s))),linear-gradient(var(--ah),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)));
+ mask-image:linear-gradient(var(--av),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s))),linear-gradient(var(--ah),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)))}
+#intro .zones .z2{-webkit-mask-image:linear-gradient(var(--av),transparent calc(50% - var(--s)),#000 calc(50% + var(--s))),linear-gradient(var(--ah),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)));
+ mask-image:linear-gradient(var(--av),transparent calc(50% - var(--s)),#000 calc(50% + var(--s))),linear-gradient(var(--ah),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)))}
+#intro .zones .z3{-webkit-mask-image:linear-gradient(var(--ah),transparent calc(50% - var(--s)),#000 calc(50% + var(--s))),linear-gradient(var(--av),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)));
+ mask-image:linear-gradient(var(--ah),transparent calc(50% - var(--s)),#000 calc(50% + var(--s))),linear-gradient(var(--av),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)))}
+#intro .zones .z4{-webkit-mask-image:linear-gradient(var(--ah),transparent calc(50% - var(--s)),#000 calc(50% + var(--s))),linear-gradient(var(--av),transparent calc(50% - var(--s)),#000 calc(50% + var(--s)));
+ mask-image:linear-gradient(var(--ah),transparent calc(50% - var(--s)),#000 calc(50% + var(--s))),linear-gradient(var(--av),transparent calc(50% - var(--s)),#000 calc(50% + var(--s)))}
+/* 등장 순간: 빛줄기 쓸고 지나가기 + 섬광 */
+#intro .zones .zq::before{content:"";display:block!important;position:absolute;inset:0;opacity:0;
+ background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.38) 50%,transparent 64%)!important;animation:zsh 1.5s cubic-bezier(.3,.6,.2,1) calc(var(--zd) + .2s) both}
+#intro .zones .z2::before,#intro .zones .z4::before{animation-name:zshR}
+@keyframes zsh{0%{opacity:1;transform:translateX(-110%)}100%{opacity:1;transform:translateX(110%)}}
+@keyframes zshR{0%{opacity:1;transform:translateX(110%)}100%{opacity:1;transform:translateX(-110%)}}
+#intro .zones .zq::after{content:"";display:block!important;position:absolute;inset:0;opacity:0;
+ background:radial-gradient(60% 70% at var(--gx) var(--gy),rgba(255,255,255,.8),rgba(255,255,255,0) 70%);animation:zfl 1.2s ease-out var(--zd) both}
+@keyframes zfl{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+/* 4대 인강사 로고: 크게 튀어나와 안착 + 퍼지는 링 + 불꽃 */
+#intro .qz.q1{--dl:.5s!important}#intro .qz.q2{--dl:1s!important}#intro .qz.q3{--dl:1.5s!important}#intro .qz.q4{--dl:2s!important}
+#intro .qz{animation:qzin .5s ease-out calc(var(--dl) - .1s) both!important}
+#intro .istage .qz .sl{animation:slgr 1.2s cubic-bezier(.3,1.25,.4,1) var(--dl) both,slbob 3.8s ease-in-out calc(var(--dl) + 1.3s) infinite!important}
+@keyframes slgr{0%{opacity:0;transform:scale(.12) rotate(-16deg) translateY(2.4rem)}45%{opacity:1;transform:scale(1.24) rotate(3deg) translateY(-.4rem)}72%{transform:scale(.93) rotate(-1deg)}100%{opacity:1;transform:none}}
+#intro .qz::before,#intro .qz::after{content:"";display:block!important;position:absolute;left:50%;top:50%;width:min(23vw,48vh);height:min(23vw,48vh);margin:calc(min(23vw,48vh) / -2) 0 0 calc(min(23vw,48vh) / -2);right:auto;bottom:auto;
+ border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 0 1.4rem var(--zc),inset 0 0 1.4rem var(--zc);filter:none;opacity:0;pointer-events:none;z-index:1;
+ animation:qring 1.4s cubic-bezier(.1,.7,.3,1) var(--dl) both}
+#intro .qz::before{border-width:1.5px!important;border-color:var(--zc)!important;animation-delay:calc(var(--dl) + .18s)}
+@keyframes qring{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(2.5)}}
+#intro .istage .qz .qh{display:block!important;position:absolute;z-index:3;left:50%;top:50%;width:.55rem;height:.55rem;margin:-.28rem 0 0 -.28rem;border-radius:50%;background:#fff;opacity:0;pointer-events:none;
+ box-shadow:0 -4.6rem 0 #fff,3.3rem -3.3rem 0 var(--zc),4.6rem 0 0 #fff,3.3rem 3.3rem 0 var(--zc),0 4.6rem 0 #fff,-3.3rem 3.3rem 0 var(--zc),-4.6rem 0 0 #fff,-3.3rem -3.3rem 0 var(--zc);
+ animation:qsp 1.1s ease-out calc(var(--dl) + .15s) both}
+@keyframes qsp{0%{opacity:1;transform:scale(.15)}70%{opacity:.9}100%{opacity:0;transform:scale(2.1)}}
+#intro .qz .qw{animation:qwin 1.5s ease-out var(--dl) both}
+@keyframes qwin{0%{opacity:0;transform:scale(1.7) rotate(-9deg)}100%{opacity:.11;transform:none}}
+/* 가운데 로고 · 제목 · 시작하기: 동시에 */
+#intro .lw,#intro .isub,#intro .start{animation:cgIn .95s cubic-bezier(.2,1.1,.3,1) var(--cg) both!important}
+#intro .start{animation:cgIn .95s cubic-bezier(.2,1.1,.3,1) var(--cg) both,pulse2 2.6s ease-in-out calc(var(--cg) + 1.2s) infinite!important}
+#intro .ititle{animation:cgInT .95s cubic-bezier(.2,1.1,.3,1) var(--cg) both!important}
+#intro .ititle::after{animation:uline .9s ease-out calc(var(--cg) + .55s) forwards!important}
+@keyframes cgIn{0%{opacity:0;transform:scale(.6) translateY(1.4rem)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:none}}
+@keyframes cgInT{0%{opacity:0;transform:scale(.6) translateY(1.4rem) skewX(-9deg)}60%{opacity:1;transform:scale(1.07) skewX(-9deg)}100%{opacity:1;transform:skewX(-9deg)}}
+#intro .ic::before{content:"";position:absolute;left:50%;top:42%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:3px solid rgba(215,232,255,.9);box-shadow:0 0 2rem rgba(120,170,255,.85),inset 0 0 2rem rgba(120,170,255,.5);opacity:0;pointer-events:none;animation:cring 1.5s cubic-bezier(.1,.7,.3,1) var(--cg) both}
+@keyframes cring{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(3.4)}}
+#intro .ugb{animation-delay:calc(var(--cg) + 1.3s)!important}
+body.booting #intro::before,body.booting #intro::after,body.booting #intro *::before,body.booting #intro *::after{animation-play-state:paused!important}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
@@ -2867,6 +2919,13 @@ function planCtl(){
   x.onclick=()=>{ ug.classList.remove('on'); ug.setAttribute('aria-hidden','true'); };
 })();
 
+
+(function(){ const it=document.getElementById('intro'); if(!it) return;
+  function f(){ const W=it.clientWidth||innerWidth, H=it.clientHeight||innerHeight;
+    it.style.setProperty('--av',(90+Math.atan(.12*W/H)*180/Math.PI).toFixed(2)+'deg');
+    it.style.setProperty('--ah',(180-Math.atan(.12*H/W)*180/Math.PI).toFixed(2)+'deg'); }
+  f(); addEventListener('resize',f); addEventListener('orientationchange',f);
+})();
 try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
 render();
 
