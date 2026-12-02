@@ -86,6 +86,8 @@ function cleanProgress(j) {
   };
 }
 
+async function errDetail(r) { try { const e = await r.json(); return clip((e && e.error && (e.error.message || e.error.type)) || '', 160); } catch (_) { return ''; } }
+
 function parseJson(text) {
   const a = text.indexOf('{'), b = text.lastIndexOf('}');
   if (a < 0 || b <= a) return null;
@@ -133,7 +135,7 @@ module.exports = async function handler(req, res) {
   const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 45000);
   try {
     const prompt = kind === 'transcript' ? PROMPT_TRANSCRIPT : promptProgress(course);
-    let r, text;
+    let r, text, why = '';
     if (key) {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: ac.signal,
@@ -146,7 +148,7 @@ module.exports = async function handler(req, res) {
           ] }]
         })
       });
-      if (!r.ok) return out(502, { error: 'upstream', status: r.status });
+      if (!r.ok) return out(502, { error: 'upstream', status: r.status, detail: await errDetail(r) });
       const data = await r.json();
       text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
     } else {
@@ -156,16 +158,17 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYS_COMMON }] },
           contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
-          generationConfig: { temperature: 0, maxOutputTokens: 1500, responseMimeType: 'application/json' }
+          generationConfig: { maxOutputTokens: 8192, responseMimeType: 'application/json' }
         })
       });
-      if (!r.ok) return out(502, { error: 'upstream', status: r.status });
+      if (!r.ok) return out(502, { error: 'upstream', status: r.status, detail: await errDetail(r) });
       const data = await r.json();
       const cand = (data.candidates || [])[0];
-      text = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('\n');
+      text = ((cand && cand.content && cand.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('\n');
+      if (!text.trim()) why = clip((cand && cand.finishReason) || (data.promptFeedback && data.promptFeedback.blockReason) || 'empty', 60);
     }
     const j = parseJson(text);
-    if (!j) return out(502, { error: 'unparsable' });
+    if (!j) return out(502, { error: 'unparsable', detail: why });
     return out(200, { ok: true, kind, data: kind === 'transcript' ? cleanTranscript(j) : cleanProgress(j) });
   } catch (e) {
     return out(504, { error: e && e.name === 'AbortError' ? 'timeout' : 'network' });

@@ -4116,7 +4116,7 @@ async function vfServer(kind,file,course){
     if(r.status===503||r.status===404||r.status===405) return {nc:true};
     if(r.status===429) return {err:'요청이 너무 많아요. 잠시 뒤에 다시 해줘'};
     if(r.status===413) return {err:'사진이 너무 커요. 다른 사진으로 해봐'};
-    if(!r.ok) return {err:'검수 서버가 응답하지 않아요 ('+r.status+'). 조금 뒤에 다시 해줘'};
+    if(!r.ok){ let e2=null; try{ e2=await r.json(); }catch(_){} return {err:'검수 서버가 응답하지 않아요 ('+r.status+(e2&&e2.error?' '+e2.error:'')+(e2&&e2.status?' '+e2.status:'')+')'+(e2&&e2.detail?' · '+e2.detail:'')+'. 조금 뒤에 다시 해줘'}; }
     const j=await r.json(); if(!j||!j.ok||!j.data) return {err:'검수 결과를 읽지 못했어요. 다시 해줘'};
     return {d:j.data};
   }catch(e){ return {err:'검수 서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해줘'}; }
