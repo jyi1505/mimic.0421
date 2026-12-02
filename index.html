@@ -39,6 +39,17 @@ details.subsec .subbody{padding:2px 14px 14px;background:rgba(20,40,90,.025)}
 .blt tr.bt3 .bn b{text-shadow:0 0 6px rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.4)}
 @keyframes btShine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
 @media (prefers-reduced-motion:reduce){.blt tr.bt4 .bn::after{animation:none}}
+
+/* 옆 칸(모양·설명)도 배지 고유색으로, 등급이 높을수록 진하게 */
+.blt tr:not(.blg){--ti:34%;--tj:20%;--tb:12%}
+.blt tr.bt2{--ti:42%;--tj:26%;--tb:16%}
+.blt tr.bt3{--ti:50%;--tj:32%;--tb:20%}
+.blt tr.bt4{--ti:58%;--tj:38%;--tb:25%}
+.blt tr:not(.blg) .bi{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c1) var(--ti),#fff),color-mix(in srgb,var(--c2) var(--tj),#fff))}
+.blt tr:not(.blg) .bh{background:linear-gradient(90deg,color-mix(in srgb,var(--c2) var(--tb),#fff),color-mix(in srgb,var(--c1) 5%,#fff))}
+.blt tr.off:not(.blg) .bh span,.blt tr.on:not(.blg) .bh span{color:#46517a}
+.blt tr.bt4 .bi{box-shadow:inset 0 0 22px rgba(255,236,160,.55)}
+.blt tr.bt3 .bi{box-shadow:inset 0 0 18px rgba(255,255,255,.55)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png" type="image/png">
