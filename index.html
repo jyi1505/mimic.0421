@@ -3058,8 +3058,8 @@ function openSheet(site,idx){
     sh.innerHTML=`<div class="shh"><div class="shi"><h3>직접 추가</h3><p class="tn">${esc(sl(F.subject))} · 목록에 없는 선생님·강좌</p></div><button class="shx" data-close="1" aria-label="닫기">✕</button></div>
       <div class="shf add"><label>인강 사이트<select id="mS">${FLOW_SITES.map(k=>`<option value="${k}">${SITES[k].n}</option>`).join('')}</select></label>
       <label>선생님<input id="mT" placeholder="선생님 이름" autocomplete="off"></label>
-      <label>강좌명<input id="mN" placeholder="강좌명 (비우면 선생님 이름 + 단계)" autocomplete="off"></label>
-      <label>단계<select id="mG">${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label>
+      <label>강좌명<input id="mN" placeholder="강좌명을 적어줘" autocomplete="off"></label>
+      <label>단계<select id="mG"><option value="">단계를 직접 골라줘</option>${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label>
       <button class="mgo" data-manual="1">담기</button></div>`;
   } else {
     const t=SITES[site], tc=teachersOf(site,F.subject)[+idx], cs=tc[1]||[]; setTheme(site);
@@ -3071,7 +3071,7 @@ function openSheet(site,idx){
     sh.innerHTML=`<div class="shh"><img class="shl" src="${t.img}" alt="${t.n}"><div class="shi"><h3>${esc(tc[0])}</h3><p class="tn">${esc(sl(F.subject))} · ${esc(tc[2]||'2028 수능 · 22개정')}</p></div><span class="shc">강좌 ${cs.length}개</span><button class="shx" data-close="1" aria-label="닫기">✕</button></div>
       ${TREC[tc[0]]?`<div class="recbox"><div><b>👍 이런 학생에게 추천</b><p>${esc(TREC[tc[0]].f)}</p></div><div><b>🔎 특징</b><p>${esc(TREC[tc[0]].t)}</p></div><small>공개 후기·소개 글을 정리한 참고용이에요. 샘플 강의를 꼭 들어보세요.</small></div>`:''}
       <div class="road">${road||'<p class="mnote">확인된 강좌가 없어요. 아래에서 직접 입력해 담아요.</p>'}</div>
-      <div class="shf"><label>강좌명 직접 입력<input id="mN" placeholder="${esc(tc[0])} 강좌명" autocomplete="off"></label><label>단계<select id="mG">${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label><button class="mgo" data-manual="1">담기</button>${t.url?`<a class="slink" href="${t.url}" target="_blank" rel="noopener">${esc(t.n)} ↗</a>`:''}</div>`;
+      <div class="shf"><label>강좌명 직접 입력<input id="mN" placeholder="강좌명을 적어줘" autocomplete="off"></label><label>단계<select id="mG"><option value="">단계를 직접 골라줘</option>${STAGE_ORDER.map(g=>`<option>${g}</option>`).join('')}</select></label><button class="mgo" data-manual="1">담기</button>${t.url?`<a class="slink" href="${t.url}" target="_blank" rel="noopener">${esc(t.n)} ↗</a>`:''}</div>`;
   }
   $('fSheet').classList.add('on'); sh.scrollTop=0;
 }
@@ -3102,8 +3102,9 @@ $('fSh').addEventListener('click',e=>{
     if(isAdd) site=$('mS').value;
     const teacher=isAdd?($('mT').value||'').trim():tc[0];
     if(!teacher){ toast('선생님 이름을 적어 주세요'); $('mT').focus(); return; }
-    const stage=$('mG').value;
-    const name=($('mN').value||'').trim()||`${teacher} ${stage}`;
+    const stage=$('mG').value, name=($('mN').value||'').trim();
+    if(!name){ toast('강좌명을 적어 주세요'); $('mN').focus(); return; }
+    if(!stage){ toast('단계를 직접 골라 주세요'); return; }
     if(addCourse({site,subject:F.subject,stage,teacher,name})){ closeSheet(); fRender(); }
   }
 });
@@ -3567,7 +3568,7 @@ function planCtl(){
     else if(pre!=='M0.') throw new Error('bad');
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  function adopt(o){ state=o; vMig(); vNorm(); try{ migWM(); }catch(_){} try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} idbPut(state); try{ render(); }catch(e){} }
+  function adopt(o){ state=o; vMig(); vNorm(); try{ migWM(); }catch(_){} try{ migClean(); }catch(_){} try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} idbPut(state); try{ render(); }catch(e){} }
   let tm=null;
   function sched(){ clearTimeout(tm); tm=setTimeout(async()=>{ idbPut(state); if(!standalone()){ try{ const c=await enc(state); if(c.length<60000) history.replaceState(null,'',location.pathname+location.search+'#sync='+c); }catch(e){} } },700); }
   const _save=save; save=function(){ _save(); sched(); };
@@ -4155,6 +4156,23 @@ function renderSide(){
 
 /* 이미 담은 주간지·월간지는 N제에서 새 칸으로 옮김 */
 function migWM(){ try{ let ch=0; (state.courses||[]).forEach(c=>{ if(c.type!=='N제') return; const tc=teachersOf(c.site,c.subject).find(t=>t[0]===c.teacher); const en=tc&&(tc[1]||[]).find(e=>(e[0]==='주·월간지'||e[0]==='EBS 연계')&&e[1]===c.name); if(en){ c.type=en[0]; c.area=en[0]; ch++; } }); if(ch){ save(); render(); } }catch(_){} }
+function migClean(){ try{
+  if(!state||!Array.isArray(state.courses)||state.cleanV===1) return 0;
+  const used=c=>(c.progress>0)||(c.vp>0)||c.vd||c.vlast||c.vts||(c.memo&&String(c.memo).trim())||(c.status&&c.status!=='시작 전');
+  const inCat=c=>{ const tc=teachersOf(c.site,c.subject).find(t=>t[0]===c.teacher); return !!(tc&&(tc[1]||[]).some(e=>e[1]===c.name)); };
+  const before=state.courses.length;
+  state.courses=state.courses.filter(c=>{
+    if(used(c)) return true;
+    if(c.name===(c.teacher+' '+c.type)) return false;
+    if(/ · (화법과 언어|독서와 작문|문학|대수|미적분Ⅰ|확률과 통계|미적분|기하)$/.test(c.name||'') && !inCat(c)) return false;
+    return true;
+  });
+  state.cleanV=1;
+  const n=before-state.courses.length;
+  save(); if(n){ try{ render(); }catch(_){} try{ setTimeout(()=>toast('직접 고르지 않은 강좌 '+n+'개를 정리했어요'),1200); }catch(_){} }
+  return n;
+}catch(_){ return 0; } }
+migClean();
 migWM();
 /* 상태바·하단 영역 색: 시작/로딩/강좌고르기 중엔 어두운 색, 메인은 밝은 색 */
 (function(){
