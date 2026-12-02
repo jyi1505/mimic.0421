@@ -40,7 +40,8 @@ Return this JSON object:
  "confidence": "high"|"medium"|"low",
  "notes": string            // at most 100 characters, no personal info
 }
-Grades are integers 1-9. Percentiles are numbers 0-100.`;
+Grades are integers 1-9. Percentiles are numbers 0-100.
+Only copy numbers that are actually printed. Some exams (e.g. 고1 3월) grade 통합사회/통합과학 on an absolute scale, so those rows have a 등급 but NO 백분위: return percentile null for them and never guess one.`;
 
 function promptProgress(course) {
   return `The image should be a screenshot from a Korean online-lecture site or app showing the progress (진도율, %) of lectures.

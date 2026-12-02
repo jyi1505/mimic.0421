@@ -4099,6 +4099,8 @@ function vfSharp(im){
 /* 공식 시행일(교육청 전국연합학력평가) — 이 날짜의 시험만 인정 */
 const VF_EXAMS=[['2026-10-20','2026년 10월 · 고2 (10.20)'],['2026-09-02','2026년 9월 · 고2 (9.2)'],['2026-06-04','2026년 6월 · 고2 (6.4)'],['2026-03-24','2026년 3월 · 고2 (3.24)'],['2025-10-14','2025년 10월 · 고1 (10.14)'],['2025-09-03','2025년 9월 · 고1 (9.3)'],['2025-06-04','2025년 6월 · 고1 (6.4)'],['2025-03-26','2025년 3월 · 고1 (3.26)']];
 const VF_CUT=[96,89,77,60,40,23,11,4,0];
+/* 통합사회·통합과학이 절대평가라 백분위가 없는 시험 */
+const VF_ABS=['2025-03-26'];
 function vfGradeOk(pct,g){ const lo=VF_CUT[g-1], hi=g===1?100.01:VF_CUT[g-2]; return pct>=lo-2.5&&pct<hi+2.5; }
 /* ---- 검수 서버(/api/verify) 호출: 사진을 줄여서 보내고, AI가 읽은 값만 받아요 ---- */
 async function vfShrink(file){
@@ -4153,9 +4155,9 @@ function vfCalc(){}
 function vfCompute(d){
   const g=[d.korean.grade,d.math.grade,d.english.grade,d.science.grade,d.social.grade,d.korean_history.grade]; /* GR 순서: 국어,수학,영어,통과,통사,한국사 */
   const ko=d.korean.percentile, ma=d.math.percentile, so=d.social.percentile, sc=d.science.percentile, co=d.combo;
-  const sum=ko+ma+(so+sc)/2, top=(co==null)?null:100-co, subs=GR.filter((q,n)=>g[n]===1).map(q=>q[0]), sg=g.reduce((a,b)=>a+b,0);
-  const tier=(sum>=295.5||(top!=null&&top<=0.1))?'epi':(sum>=291||(top!=null&&top<=1))?'cent':null;
-  return {gv:g,ko,ma,so,sc,co,sum,top,subs,sg,tier,label:`백분위 합 ${sum.toFixed(2)}${top!=null?` · 상위 ${top.toFixed(2)}%`:''}`};
+  const abs=(so==null||sc==null), sum=abs?ko+ma:ko+ma+(so+sc)/2, top=(co==null)?null:100-co, subs=GR.filter((q,n)=>g[n]===1).map(q=>q[0]), sg=g.reduce((a,b)=>a+b,0);
+  const tier=((!abs&&sum>=295.5)||(top!=null&&top<=0.1))?'epi':((!abs&&sum>=291)||(top!=null&&top<=1))?'cent':null;
+  return {gv:g,ko,ma,so,sc,co,sum,top,subs,sg,tier,abs,label:abs?`국어+수학 백분위 합 ${sum.toFixed(2)}${top!=null?` · 상위 ${top.toFixed(2)}%`:''}`:`백분위 합 ${sum.toFixed(2)}${top!=null?` · 상위 ${top.toFixed(2)}%`:''}`};
 }
 const vfSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function vfRun(){
@@ -4185,7 +4187,7 @@ async function vfRun(){
   if(sv.nc){ log.innerHTML=''; log.insertAdjacentHTML('beforeend','<div class="vfres no"><b>검수 서버가 아직 준비되지 않았어요 🛠</b><span>성적표는 AI가 사진을 직접 읽어서만 검수해요. 서버 설정이 끝나면 인증할 수 있어요.</span></div>'); go.disabled=false; return; }
   if(sv.err){ add('AI 판독',false,sv.err); await fail('잠시 뒤에 다시 시도해줘.'); return; }
   const d=sv.d, miss=[];
-  [['국어 백분위',d.korean.percentile],['국어 등급',d.korean.grade],['수학 백분위',d.math.percentile],['수학 등급',d.math.grade],['영어 등급',d.english.grade],['한국사 등급',d.korean_history.grade],['사회 백분위',d.social.percentile],['사회 등급',d.social.grade],['과학 백분위',d.science.percentile],['과학 등급',d.science.grade]].forEach(q=>{ if(q[1]==null) miss.push(q[0]); });
+  [['국어 백분위',d.korean.percentile],['국어 등급',d.korean.grade],['수학 백분위',d.math.percentile],['수학 등급',d.math.grade],['영어 등급',d.english.grade],['한국사 등급',d.korean_history.grade],['사회 등급',d.social.grade],['과학 등급',d.science.grade]].concat(VF_ABS.indexOf(VF.exam)>=0?[]:[['사회 백분위',d.social.percentile],['과학 백분위',d.science.percentile]]).forEach(q=>{ if(q[1]==null) miss.push(q[0]); });
   add('AI 판독',d.is_transcript&&d.readable&&d.confidence!=='low'&&!miss.length,
     !d.is_transcript?'교육청 성적통지표로 보이지 않아요':(!d.readable||d.confidence==='low')?'글씨를 확신하고 읽을 수 없어요. 더 가까이, 밝게 다시 찍어줘':miss.length?`읽지 못한 칸이 있어요: ${miss.join(', ')}`:'성적통지표를 읽었어요');
   add('위변조 흔적',!d.looks_edited&&!d.is_screen_photo,d.looks_edited?'숫자를 고치거나 덧붙인 흔적이 보여요':d.is_screen_photo?'화면을 찍은 사진이에요. 종이 성적표를 직접 찍어줘':'이상한 흔적이 없어요');
@@ -4199,10 +4201,11 @@ async function vfRun(){
   }
   if(miss.length||!d.is_transcript){ await fail(); return; }
   const T=vfCompute(d);
-  add('읽은 값',true,`국어 ${d.korean.percentile.toFixed(2)}(${d.korean.grade}) · 수학 ${d.math.percentile.toFixed(2)}(${d.math.grade}) · 영어 ${d.english.grade} · 한국사 ${d.korean_history.grade} · 사회 ${d.social.percentile.toFixed(2)}(${d.social.grade}) · 과학 ${d.science.percentile.toFixed(2)}(${d.science.grade})${d.combo!=null?` · 국+수+탐 ${d.combo.toFixed(2)}`:''}`);
-  const bad1=[]; [['국어',T.gv[0],T.ko],['수학',T.gv[1],T.ma],['통합사회',T.gv[4],T.so],['통합과학',T.gv[3],T.sc]].forEach(q=>{ if(!vfGradeOk(q[2],q[1])) bad1.push(`${q[0]} 백분위 ${q[2].toFixed(2)}와 ${q[1]}등급이 서로 안 맞아요`); });
-  add('등급·백분위 일치',!bad1.length,bad1.length?bad1.join(' / '):'네 과목 등급과 백분위가 서로 맞아요');
-  if(T.co!=null){ const avg=(T.ko+T.ma+(T.so+T.sc)/2)/3, okc=Math.abs(T.co-avg)<=6; add('기타 참고 자료 일치',okc,okc?`국어+수학+탐구 ${T.co.toFixed(2)}`:`국어+수학+탐구 ${T.co.toFixed(2)}는 과목 백분위(평균 ${avg.toFixed(2)})와 너무 달라요`); }
+  add('읽은 값',true,`국어 ${d.korean.percentile.toFixed(2)}(${d.korean.grade}) · 수학 ${d.math.percentile.toFixed(2)}(${d.math.grade}) · 영어 ${d.english.grade} · 한국사 ${d.korean_history.grade} · 사회 ${d.social.percentile!=null?d.social.percentile.toFixed(2)+'(':'('}${d.social.grade}) · 과학 ${d.science.percentile!=null?d.science.percentile.toFixed(2)+'(':'('}${d.science.grade})${d.combo!=null?` · 국+수+탐 ${d.combo.toFixed(2)}`:''}`);
+  const bad1=[]; [['국어',T.gv[0],T.ko],['수학',T.gv[1],T.ma],['통합사회',T.gv[4],T.so],['통합과학',T.gv[3],T.sc]].forEach(q=>{ if(q[2]!=null&&!vfGradeOk(q[2],q[1])) bad1.push(`${q[0]} 백분위 ${q[2].toFixed(2)}와 ${q[1]}등급이 서로 안 맞아요`); });
+  add('등급·백분위 일치',!bad1.length,bad1.length?bad1.join(' / '):(T.abs?'국어·수학 등급과 백분위가 서로 맞아요 (통합사회·통합과학은 절대평가라 등급만 봐요)':'네 과목 등급과 백분위가 서로 맞아요'));
+  if(T.co!=null&&!T.abs){ const avg=(T.ko+T.ma+(T.so+T.sc)/2)/3, okc=Math.abs(T.co-avg)<=6; add('기타 참고 자료 일치',okc,okc?`국어+수학+탐구 ${T.co.toFixed(2)}`:`국어+수학+탐구 ${T.co.toFixed(2)}는 과목 백분위(평균 ${avg.toFixed(2)})와 너무 달라요`); }
+  else if(T.abs) add('기타 참고 자료','warn','통합사회·통합과학이 절대평가라 백분위 합 배지는 없고, 과목별 1등급·6합 배지만 받을 수 있어요');
   else add('기타 참고 자료','warn','국어+수학+탐구 백분위를 읽지 못해서 백분위 합만으로 판정해요');
   const have=(pfx.vf||{}); let gNew=[], sm='', sc=true;
   if(T.tier){ if(!have.cent) gNew.push(B_CENT); if(T.tier==='epi'&&!have.epi) gNew.push(B_EPI); }
