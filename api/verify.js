@@ -7,8 +7,6 @@
  *   둘 다 있으면 Claude를 쓴다. 둘 다 없으면 503 not_configured.
  */
 const MODEL = process.env.VERIFY_MODEL || 'claude-sonnet-5-5';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-const GEMINI_FALLBACKS = (process.env.GEMINI_FALLBACKS || 'gemini-flash-latest,gemini-2.5-flash').split(',').map(x => x.trim()).filter(Boolean);
 const MAX_B64 = 3600000;            // 약 2.7MB (Vercel 본문 한도 4.5MB 안쪽)
 const PER_IP_HOUR = 30, PER_DAY = 600;
 const hits = new Map();
@@ -112,8 +110,66 @@ function sameOrigin(req) {
   try { const u = new URL(o); return u.host === host || /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(u.host); } catch (_) { return false; }
 }
 
+
+/* ---- Gemini: 쓸 수 있는 모델을 찾아가며 읽는다 (모델 이름이 바뀌거나 막혀도 자동으로 다음 모델) ---- */
+const GEMINI_STATIC = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest'];
+const G_BAD = /image|tts|embed|live|audio|robot|imagen|veo|aqa|computer|learnlm|gemma|native/i;
+const gUrl = m => 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent';
+async function geminiList(key, ms) {
+  const gc = new AbortController(), gt = setTimeout(() => gc.abort(), ms || 4000);
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key }, signal: gc.signal });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return (j.models || []).filter(m => (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0).map(m => String(m.name || '').replace(/^models\//, ''));
+  } catch (_) { return null; } finally { clearTimeout(gt); }
+}
+const verNum = n => { const m = /(\d+(?:\.\d+)?)/.exec(n); return m ? parseFloat(m[1]) : 0; };
+async function geminiRead(gkey, img, prompt) {
+  const T0 = Date.now(), BUDGET = +process.env.VERIFY_BUDGET_MS || 25000, trail = [], tried = new Set(), order = [];
+  const add = m => { m = String(m || '').trim(); if (m && !tried.has(m)) { tried.add(m); order.push(m); } };
+  const mk = think => JSON.stringify({
+    systemInstruction: { parts: [{ text: SYS_COMMON }] },
+    contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
+    generationConfig: Object.assign({ maxOutputTokens: 8192, responseMimeType: 'application/json' }, think ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
+  });
+  const attempt = async (m, cap) => {
+    for (const think of [true, false]) {
+      const remain = BUDGET - (Date.now() - T0); if (remain < 2500) return { stop: true };
+      const gc = new AbortController(), gt = setTimeout(() => gc.abort(), Math.min(remain, cap));
+      let r;
+      try { r = await fetch(gUrl(m), { method: 'POST', signal: gc.signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey }, body: mk(think) }); }
+      catch (e) { clearTimeout(gt); trail.push(m + ':' + ((e && e.name === 'AbortError') ? 'timeout' : 'net')); return {}; }
+      clearTimeout(gt);
+      if (r.ok) { try { return { data: await r.json(), model: m }; } catch (_) { trail.push(m + ':badjson'); return {}; } }
+      const d = await errDetail(r);
+      if (r.status === 400 && think) continue;      // 이 모델이 생각 설정을 모르면 설정 없이 다시
+      trail.push(m + ':' + r.status + (d ? ' ' + d.slice(0, 70) : '')); return {};
+    }
+    return {};
+  };
+  add(process.env.GEMINI_MODEL); GEMINI_STATIC.forEach(add); String(process.env.GEMINI_FALLBACKS || '').split(',').forEach(add);
+  let first = true;
+  for (const m of order) { const r = await attempt(m, first ? 12000 : 9000); first = false; if (r.data) return { data: r.data, model: r.model, trail }; if (r.stop) return { trail }; }
+  if (BUDGET - (Date.now() - T0) > 6000) {            // 위 모델이 다 안 되면 이 키로 쓸 수 있는 flash 모델을 직접 찾는다
+    const all = await geminiList(gkey, 4000);
+    if (all) {
+      const cand = all.filter(n => /flash/.test(n) && !G_BAD.test(n) && !tried.has(n)).sort((a, b) => (verNum(b) - verNum(a)) || ((/lite/.test(b) ? 1 : 0) - (/lite/.test(a) ? 1 : 0))).slice(0, 3);
+      if (!cand.length) trail.push('목록:' + all.filter(n => !G_BAD.test(n)).slice(0, 6).join(','));
+      for (const m of cand) { const r = await attempt(m, 9000); if (r.data) return { data: r.data, model: r.model, trail }; if (r.stop) break; }
+    } else trail.push('모델목록:실패');
+  }
+  return { trail };
+}
+
 module.exports = async function handler(req, res) {
   const out = (code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(obj)); };
+  if (req.method === 'GET' && /(^|[?&])diag=1/.test(String(req.url || ''))) {      // 설정 점검용: 어떤 키가 있고 어떤 모델을 쓸 수 있는지
+    const ip0 = String((req.headers['x-forwarded-for'] || '').split(',')[0] || 'x').trim();
+    if (!rateOk(ip0)) return out(429, { error: 'rate_limited' });
+    const gk = process.env.GEMINI_API_KEY, list = gk ? await geminiList(gk, 6000) : null;
+    return out(200, { claude_key: !!process.env.ANTHROPIC_API_KEY, gemini_key: !!gk, GEMINI_MODEL: process.env.GEMINI_MODEL || null, static_order: GEMINI_STATIC, flash_models: list ? list.filter(n => /flash/.test(n) && !G_BAD.test(n)) : (gk ? 'list_failed' : null) });
+  }
   if (req.method !== 'POST') return out(405, { error: 'method' });
   if (!sameOrigin(req)) return out(403, { error: 'origin' });
   const key = process.env.ANTHROPIC_API_KEY, gkey = process.env.GEMINI_API_KEY;
@@ -153,33 +209,13 @@ module.exports = async function handler(req, res) {
       const data = await r.json();
       text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
     } else {
-      const models = [GEMINI_MODEL].concat(GEMINI_FALLBACKS).filter((m, i, arr) => m && arr.indexOf(m) === i);
-      const mkBody = think => JSON.stringify({
-        systemInstruction: { parts: [{ text: SYS_COMMON }] },
-        contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
-        generationConfig: Object.assign({ maxOutputTokens: 8192, responseMimeType: 'application/json' }, think ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
-      });
-      const T0 = Date.now(), BUDGET = +process.env.VERIFY_BUDGET_MS || 25000;
-      let last = null, gdata = null;
-      outer: for (let mi = 0; mi < models.length; mi++) {
-        const m = models[mi];
-        for (const think of [true, false]) {          // 생각 수준을 낮춰서 빠르게 → 모델이 그 설정을 모르면 설정 없이 다시
-          const remain = BUDGET - (Date.now() - T0); if (remain < 3000) break outer;
-          const gc = new AbortController(), gt = setTimeout(() => gc.abort(), mi === 0 ? Math.min(remain, 14000) : remain);
-          try {
-            r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
-              method: 'POST', signal: gc.signal,
-              headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey }, body: mkBody(think)
-            });
-          } catch (e) { last = { status: 0, detail: (e && e.name === 'AbortError') ? 'timeout ' + m : 'network' }; clearTimeout(gt); break; }
-          clearTimeout(gt);
-          if (r.ok) { gdata = await r.json(); break outer; }
-          last = { status: r.status, detail: await errDetail(r) };
-          if (r.status === 400 && think) continue;   // 설정 없이 다시
-          break;                                     // 다음 모델로
-        }
+      const g = await geminiRead(gkey, img, prompt);
+      if (!g.data) {
+        const t = g.trail.join(' | ').slice(0, 320), st = parseInt((/:(\d{3})\b/.exec(g.trail[g.trail.length - 1] || '') || [])[1], 10) || 0;
+        const onlyTimeout = g.trail.length && g.trail.every(x => /:timeout$/.test(x));
+        return out(onlyTimeout ? 504 : 502, { error: onlyTimeout ? 'timeout' : 'upstream', status: st, detail: t });
       }
-      if (!gdata) return out(last && last.status === 0 ? 504 : 502, { error: last && last.status === 0 ? 'timeout' : 'upstream', status: last ? last.status : 0, detail: last ? last.detail : '' });
+      const gdata = g.data;
       const data = gdata;
       const cand = (data.candidates || [])[0];
       text = ((cand && cand.content && cand.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('\n');
