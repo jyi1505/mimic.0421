@@ -1352,7 +1352,7 @@ body.intro-on,body.booting{background:#050a1c!important}
 #intro .zones .z1{--zd:.1s}#intro .zones .z2{--zd:.6s}#intro .zones .z3{--zd:1.1s}#intro .zones .z4{--zd:1.6s}
 #intro .zones .zq{animation:zinH 1.25s cubic-bezier(.16,1,.3,1) var(--zd) both!important;transform-origin:var(--gx) var(--gy);will-change:clip-path,transform;
  -webkit-mask-composite:source-in;mask-composite:intersect}
-@keyframes zinH{0%{clip-path:polygon(var(--p0));transform:scale(1.14)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:none}}
+@keyframes zinH{0%{clip-path:polygon(var(--p0));filter:brightness(1.5)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);filter:brightness(1)}}
 /* 경계를 아주 살짝 번지게 (직선 2개가 중앙에서 교차하는 구조라 마스크로 처리) */
 #intro .zones .z1{-webkit-mask-image:linear-gradient(var(--av),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s))),linear-gradient(var(--ah),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)));
  mask-image:linear-gradient(var(--av),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s))),linear-gradient(var(--ah),#000 calc(50% + var(--o) - var(--s)),transparent calc(50% + var(--o) + var(--s)))}
@@ -1380,13 +1380,13 @@ body.intro-on,body.booting{background:#050a1c!important}
  border-radius:50%!important;border:3px solid #fff!important;box-shadow:0 0 1.4rem var(--zc),inset 0 0 1.4rem var(--zc);filter:none;opacity:0;pointer-events:none;z-index:1;
  animation:qring 1.4s cubic-bezier(.1,.7,.3,1) var(--dl) both}
 #intro .qz::before{border-width:1.5px!important;border-color:var(--zc)!important;animation-delay:calc(var(--dl) + .18s)}
-@keyframes qring{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(2.5)}}
+@keyframes qring{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.6)}}
 #intro .istage .qz .qh{display:block!important;position:absolute;z-index:3;left:50%;top:50%;width:.55rem;height:.55rem;margin:-.28rem 0 0 -.28rem;border-radius:50%;background:#fff;opacity:0;pointer-events:none;
  box-shadow:0 -4.6rem 0 #fff,3.3rem -3.3rem 0 var(--zc),4.6rem 0 0 #fff,3.3rem 3.3rem 0 var(--zc),0 4.6rem 0 #fff,-3.3rem 3.3rem 0 var(--zc),-4.6rem 0 0 #fff,-3.3rem -3.3rem 0 var(--zc);
  animation:qsp 1.1s ease-out calc(var(--dl) + .15s) both}
 @keyframes qsp{0%{opacity:1;transform:scale(.15)}70%{opacity:.9}100%{opacity:0;transform:scale(2.1)}}
 #intro .qz .qw{animation:qwin 1.5s ease-out var(--dl) both}
-@keyframes qwin{0%{opacity:0;transform:scale(1.7) rotate(-9deg)}100%{opacity:.11;transform:none}}
+@keyframes qwin{0%{opacity:0;transform:scale(1.25) rotate(-6deg)}100%{opacity:.11;transform:none}}
 /* 가운데 로고 · 제목 · 시작하기: 동시에 */
 #intro .lw,#intro .isub,#intro .start{animation:cgIn .95s cubic-bezier(.2,1.1,.3,1) var(--cg) both!important}
 #intro .start{animation:cgIn .95s cubic-bezier(.2,1.1,.3,1) var(--cg) both,pulse2 2.6s ease-in-out calc(var(--cg) + 1.2s) infinite!important}
@@ -3980,10 +3980,10 @@ function warnOpen(){ const d=document.getElementById('wnDlg'); if(!d) return;
   d.querySelector('.wnb').innerHTML=`<div class="wnbox rd">⚠️ <b>기록이 지워질 수 있어요!</b></div><ul><li>이 앱의 기록은 <em>이 기기 · 이 브라우저 안에만</em> 저장돼요.</li><li>사파리 데이터 삭제, 앱 삭제, 오래 안 열었을 때의 자동 정리, 카카오톡 안에서 연 링크에서는 <em>사라질 수 있어요.</em></li><li>사파리 · 홈 화면 앱 · 카톡 브라우저는 <em>서로 데이터가 따로</em>예요.</li></ul><p>그래서 <b>💾 데이터 옮기기</b>로 코드를 복사해서 카톡 「나에게 보내기」나 메모에 <b>주기적으로 백업</b>해두세요!</p><button class="wnbk" type="button" data-wnbk="1">💾 지금 백업하기</button><button class="wnok" type="button" data-wnok="1">알겠어요 (일주일 뒤 다시 알려줄게요)</button>`;
   dlgOpen('wnDlg'); }
 function warnMark(){ try{ localStorage.setItem('megamac-warn',String(Date.now())); }catch(_){} }
-(function(){ let n=0; const t=setInterval(()=>{ n++; if(n>40){ clearInterval(t); return; }
+(function(){ let n=0; const t=setInterval(()=>{ n++; if(n>1200){ clearInterval(t); return; }
   let last=0; try{ last=+localStorage.getItem('megamac-warn')||0; }catch(_){}
   if(last&&Date.now()-last<7*864e5){ clearInterval(t); return; }
-  const fl=document.getElementById('flow'); if(document.body.classList.contains('intro-on')||document.body.classList.contains('booting')||(fl&&fl.classList.contains('on'))||document.querySelector('dialog[open]')) return;
+  const fl=document.getElementById('flow'); if(document.body.classList.contains('intro-on')||document.body.classList.contains('booting')||(fl&&fl.classList.contains('on'))||document.querySelector('dialog[open]')||(document.getElementById('ug')&&document.getElementById('ug').classList.contains('on'))) return;
   clearInterval(t); warnOpen(); },3000); })();
 setTimeout(()=>{ const sb=document.getElementById('syncBtn'); if(sb) sb.addEventListener('click',warnMark); },0);
 var CP={id:null,file:null};
