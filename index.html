@@ -4211,7 +4211,7 @@ async function vfRun(){
   if(T.tier){ if(!have.cent) gNew.push(B_CENT); if(T.tier==='epi'&&!have.epi) gNew.push(B_EPI); }
   const hs=have.sub||{}; T.subs.forEach(n=>{ if(!hs[n]) gNew.push(B_SUB0+GR.findIndex(q=>q[0]===n)); });
   if(T.sg<=9){ for(let N=Math.max(6,T.sg);N<=9;N++){ if(!(have.sum&&have.sum.n<=N)) gNew.push(B_SUM0+N-6); } }
-  if(!gNew.length){ sc=false; sm=`${T.label} · 6합 ${T.sg} → 새로 받을 배지가 없어요`; } else sm=`${T.label} · 6합 ${T.sg} → 새 배지 ${gNew.length}개`;
+  if(!gNew.length){ sc=false; const nm={통과:'통합과학',통사:'통합사회'}, one=T.subs.map(n=>(nm[n]||n)+(hs[n]?'(이미 받음)':'')).join(' · '); sm=`${T.label} · 6합 ${T.sg} → 새로 받을 배지가 없어요 · 1등급 과목: ${one||'없음'}`; } else sm=`${T.label} · 6합 ${T.sg} → 새 배지 ${gNew.length}개`;
   add('점수 기준',sc,sm);
   if(C.some(c=>c.ok===false)){ await fail(gNew.length||!bad1.length?null:'새로 받을 배지가 없는 성적표예요.'); return; }
   await show();
