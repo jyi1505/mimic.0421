@@ -3,9 +3,11 @@
  * 메가맥 검수 서버 (Vercel 서버리스 함수)
  * - 앱이 보낸 성적표/진도 캡처 사진을 Claude 비전으로 읽어서 "읽은 값"만 JSON으로 돌려준다.
  * - 사진은 저장하지 않는다. 이름·학교는 요청하지도, 돌려주지도 않는다.
- * - Vercel 환경변수 ANTHROPIC_API_KEY 가 없으면 503 not_configured 를 돌려준다.
+ * - Vercel 환경변수: ANTHROPIC_API_KEY(Claude) 또는 GEMINI_API_KEY(구글 Gemini, 무료 할당량 가능).
+ *   둘 다 있으면 Claude를 쓴다. 둘 다 없으면 503 not_configured.
  */
 const MODEL = process.env.VERIFY_MODEL || 'claude-sonnet-5-5';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 const MAX_B64 = 3600000;            // 약 2.7MB (Vercel 본문 한도 4.5MB 안쪽)
 const PER_IP_HOUR = 30, PER_DAY = 600;
 const hits = new Map();
@@ -111,8 +113,8 @@ module.exports = async function handler(req, res) {
   const out = (code, obj) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(obj)); };
   if (req.method !== 'POST') return out(405, { error: 'method' });
   if (!sameOrigin(req)) return out(403, { error: 'origin' });
-  const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return out(503, { error: 'not_configured' });
+  const key = process.env.ANTHROPIC_API_KEY, gkey = process.env.GEMINI_API_KEY;
+  if (!key && !gkey) return out(503, { error: 'not_configured' });
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (_) { body = null; } }
@@ -130,20 +132,38 @@ module.exports = async function handler(req, res) {
 
   const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 45000);
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST', signal: ac.signal,
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({
-        model: MODEL, max_tokens: 1200, system: SYS_COMMON,
-        messages: [{ role: 'user', content: [
-          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img } },
-          { type: 'text', text: kind === 'transcript' ? PROMPT_TRANSCRIPT : promptProgress(course) }
-        ] }]
-      })
-    });
-    if (!r.ok) return out(502, { error: 'upstream', status: r.status });
-    const data = await r.json();
-    const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
+    const prompt = kind === 'transcript' ? PROMPT_TRANSCRIPT : promptProgress(course);
+    let r, text;
+    if (key) {
+      r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST', signal: ac.signal,
+        headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({
+          model: MODEL, max_tokens: 1200, system: SYS_COMMON,
+          messages: [{ role: 'user', content: [
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img } },
+            { type: 'text', text: prompt }
+          ] }]
+        })
+      });
+      if (!r.ok) return out(502, { error: 'upstream', status: r.status });
+      const data = await r.json();
+      text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
+    } else {
+      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(GEMINI_MODEL) + ':generateContent', {
+        method: 'POST', signal: ac.signal,
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SYS_COMMON }] },
+          contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
+          generationConfig: { temperature: 0, maxOutputTokens: 1500, responseMimeType: 'application/json' }
+        })
+      });
+      if (!r.ok) return out(502, { error: 'upstream', status: r.status });
+      const data = await r.json();
+      const cand = (data.candidates || [])[0];
+      text = ((cand && cand.content && cand.content.parts) || []).map(p => p.text || '').join('\n');
+    }
     const j = parseJson(text);
     if (!j) return out(502, { error: 'unparsable' });
     return out(200, { ok: true, kind, data: kind === 'transcript' ? cleanTranscript(j) : cleanProgress(j) });
