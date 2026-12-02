@@ -1346,7 +1346,7 @@ body.intro-on,body.booting{background:#050a1c!important}
 @media (max-width:640px){.ugi .pr,.ugi .pa{stroke-width:8}.ugi .pn{stroke-width:10}}
 
 /* ---- v52: 시작 화면 연출 (순차 등장 · 부드러운 경계 · 동시 등장) ---- */
-#intro{--av:100deg;--ah:175deg;--s:clamp(10px,1.7vmin,20px);--o:calc(var(--s) * 3.2);--cg:2.7s}
+#intro{--av:100deg;--ah:175deg;--s:clamp(10px,1.7vmin,20px);--o:calc(var(--s) * 3.2);--cg:2.8s}
 #intro .zones .z1{--zd:.1s}#intro .zones .z2{--zd:.6s}#intro .zones .z3{--zd:1.1s}#intro .zones .z4{--zd:1.6s}
 #intro .zones .zq{animation:zinH 1.25s cubic-bezier(.16,1,.3,1) var(--zd) both!important;transform-origin:var(--gx) var(--gy);will-change:clip-path,transform;
  -webkit-mask-composite:source-in;mask-composite:intersect}
@@ -1370,7 +1370,7 @@ body.intro-on,body.booting{background:#050a1c!important}
  background:radial-gradient(60% 70% at var(--gx) var(--gy),rgba(255,255,255,.8),rgba(255,255,255,0) 70%);animation:zfl 1.2s ease-out var(--zd) both}
 @keyframes zfl{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
 /* 4대 인강사 로고: 크게 튀어나와 안착 + 퍼지는 링 + 불꽃 */
-#intro .qz.q1{--dl:.5s!important}#intro .qz.q2{--dl:1s!important}#intro .qz.q3{--dl:1.5s!important}#intro .qz.q4{--dl:2s!important}
+#intro .qz.q1{--dl:.25s!important}#intro .qz.q2{--dl:.75s!important}#intro .qz.q3{--dl:1.25s!important}#intro .qz.q4{--dl:1.75s!important}
 #intro .qz{animation:qzin .5s ease-out calc(var(--dl) - .1s) both!important}
 #intro .istage .qz .sl{animation:slgr 1.2s cubic-bezier(.3,1.25,.4,1) var(--dl) both,slbob 3.8s ease-in-out calc(var(--dl) + 1.3s) infinite!important}
 @keyframes slgr{0%{opacity:0;transform:scale(.12) rotate(-16deg) translateY(2.4rem)}45%{opacity:1;transform:scale(1.24) rotate(3deg) translateY(-.4rem)}72%{transform:scale(.93) rotate(-1deg)}100%{opacity:1;transform:none}}
@@ -1392,10 +1392,14 @@ body.intro-on,body.booting{background:#050a1c!important}
 #intro .ititle::after{animation:uline .9s ease-out calc(var(--cg) + .55s) forwards!important}
 @keyframes cgIn{0%{opacity:0;transform:scale(.6) translateY(1.4rem)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:none}}
 @keyframes cgInT{0%{opacity:0;transform:scale(.6) translateY(1.4rem) skewX(-9deg)}60%{opacity:1;transform:scale(1.07) skewX(-9deg)}100%{opacity:1;transform:skewX(-9deg)}}
-#intro .ic::before{content:"";position:absolute;left:50%;top:42%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;border:3px solid rgba(215,232,255,.9);box-shadow:0 0 2rem rgba(120,170,255,.85),inset 0 0 2rem rgba(120,170,255,.5);opacity:0;pointer-events:none;animation:cring 1.5s cubic-bezier(.1,.7,.3,1) var(--cg) both}
-@keyframes cring{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(3.4)}}
 #intro .ugb{animation-delay:calc(var(--cg) + 1.3s)!important}
-body.booting #intro::before,body.booting #intro::after,body.booting #intro *::before,body.booting #intro *::after{animation-play-state:paused!important}
+body.booting #intro#intro#intro,body.booting #intro#intro#intro *,body.booting #intro#intro#intro::before,body.booting #intro#intro#intro::after,body.booting #intro#intro#intro *::before,body.booting #intro#intro#intro *::after{animation-play-state:paused!important}
+
+/* v52b: 제목 가독성 — 진한 남색 글씨 + 흰 테두리 + 푸른 후광 */
+#intro .ititle{color:#0c2a9a!important;-webkit-text-fill-color:#0c2a9a!important;-webkit-text-stroke:.075em #fff!important;paint-order:stroke fill;
+ text-shadow:0 .05em 0 rgba(5,15,70,.55),0 .1em .14em rgba(0,0,40,.55),0 0 .32em rgba(90,170,255,.95),0 0 .7em rgba(60,130,255,.7)!important}
+#intro .ititle .tco{color:#e8a300!important;-webkit-text-fill-color:#e8a300!important;
+ text-shadow:0 .05em 0 rgba(90,50,0,.55),0 0 .3em rgba(255,210,90,.9)!important}
 </style>
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
