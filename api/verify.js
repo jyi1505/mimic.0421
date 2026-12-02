@@ -133,7 +133,7 @@ module.exports = async function handler(req, res) {
   const course = { name: clip(body.course && body.course.name, 120), teacher: clip(body.course && body.course.teacher, 40) };
   if (kind === 'progress' && !course.name) return out(400, { error: 'bad_course' });
 
-  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 45000);
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 27000);
   try {
     const prompt = kind === 'transcript' ? PROMPT_TRANSCRIPT : promptProgress(course);
     let r, text, why = '';
@@ -154,25 +154,32 @@ module.exports = async function handler(req, res) {
       text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
     } else {
       const models = [GEMINI_MODEL].concat(GEMINI_FALLBACKS).filter((m, i, arr) => m && arr.indexOf(m) === i);
-      const gbody = JSON.stringify({
+      const mkBody = think => JSON.stringify({
         systemInstruction: { parts: [{ text: SYS_COMMON }] },
         contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: img } }, { text: prompt }] }],
-        generationConfig: { maxOutputTokens: 8192, responseMimeType: 'application/json' }
+        generationConfig: Object.assign({ maxOutputTokens: 8192, responseMimeType: 'application/json' }, think ? { thinkingConfig: { thinkingLevel: 'low' } } : {})
       });
+      const T0 = Date.now(), BUDGET = +process.env.VERIFY_BUDGET_MS || 25000;
       let last = null, gdata = null;
-      outer: for (const m of models) {
-        for (let t = 0; t < 2; t++) {
-          r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
-            method: 'POST', signal: ac.signal,
-            headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey }, body: gbody
-          });
+      outer: for (let mi = 0; mi < models.length; mi++) {
+        const m = models[mi];
+        for (const think of [true, false]) {          // 생각 수준을 낮춰서 빠르게 → 모델이 그 설정을 모르면 설정 없이 다시
+          const remain = BUDGET - (Date.now() - T0); if (remain < 3000) break outer;
+          const gc = new AbortController(), gt = setTimeout(() => gc.abort(), mi === 0 ? Math.min(remain, 14000) : remain);
+          try {
+            r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent', {
+              method: 'POST', signal: gc.signal,
+              headers: { 'content-type': 'application/json', 'x-goog-api-key': gkey }, body: mkBody(think)
+            });
+          } catch (e) { last = { status: 0, detail: (e && e.name === 'AbortError') ? 'timeout ' + m : 'network' }; clearTimeout(gt); break; }
+          clearTimeout(gt);
           if (r.ok) { gdata = await r.json(); break outer; }
           last = { status: r.status, detail: await errDetail(r) };
-          if ((r.status === 503 || r.status === 500 || r.status === 429) && t === 0) { await new Promise(z => setTimeout(z, 1500)); continue; }
-          break; // 다음 모델로
+          if (r.status === 400 && think) continue;   // 설정 없이 다시
+          break;                                     // 다음 모델로
         }
       }
-      if (!gdata) return out(502, { error: 'upstream', status: last ? last.status : 0, detail: last ? last.detail : '' });
+      if (!gdata) return out(last && last.status === 0 ? 504 : 502, { error: last && last.status === 0 ? 'timeout' : 'upstream', status: last ? last.status : 0, detail: last ? last.detail : '' });
       const data = gdata;
       const cand = (data.candidates || [])[0];
       text = ((cand && cand.content && cand.content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('\n');
