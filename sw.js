@@ -1,5 +1,5 @@
 /* 메가맥 : 인강 관리 — 오프라인 지원 서비스워커 */
-const CACHE = 'megamac-v111';
+const CACHE = 'megamac-v112';
 const FILES = ['sites/sq-mega.png','sites/sq-mimac.png','sites/sq-etoos.png','sites/sq-sidae.png','sites/wd-mega.png','sites/wd-mimac.png','sites/wd-etoos.png','sites/wd-sidae.png', './', 'index.html', 'manifest.webmanifest', 'favicon.png', 'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'sites/guide/g1.jpg','sites/guide/g2.jpg','sites/guide/g2a.jpg','sites/guide/g3.jpg','sites/guide/g4.jpg','sites/guide/g5.jpg','sites/guide/g6.jpg','sites/guide/g7.jpg','sites/guide/g8.jpg','sites/guide/g9.jpg','sites/guide/g10.jpg','sites/guide/g11.jpg','sites/guide/g12.jpg','sites/guide/g14.jpg','sites/guide/g15.jpg'];
 const FONT_HOSTS = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)$/;
 
