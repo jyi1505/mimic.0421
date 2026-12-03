@@ -1370,6 +1370,7 @@ body.intro-on,body.booting{background:#050a1c!important}
 .pwb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;padding:2px 0 0}
 .pwb.e{height:18px}
 .pbar{margin:0 3px;border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));color:#fff;display:flex;align-items:center;padding:0 8px;min-width:0;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000),0 4px 8px color-mix(in srgb,var(--c) 30%,transparent)}
+.pbar.ev{background:repeating-linear-gradient(135deg,var(--c) 0 9px,color-mix(in srgb,var(--c) 62%,#fff) 9px 18px)}
 .pbar b{font-size:12px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .pbar.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}.pbar.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .mrg{gap:2px 4px}
@@ -3374,7 +3375,7 @@ function renderMonth(){
   /* --- 계획 달력: 칸 안에 막대 --- */
   const idx=monIdx(y,m), inPlan=idx>=0&&idx<=11;
   const MPc=(P().mp&&P().mp[ym])||{}, items=[];
-  Object.keys(MPc).forEach(cid=>{ const c=state.courses.find(x=>x.id===cid); if(!c) return; const o=MPc[cid], a=Math.max(1,Math.min(dim,o.a)), b=Math.max(a,Math.min(dim,o.b)); items.push({sj:c.subject,st:stageOf(c),c,c0:a,c1:b+1}); });
+  Object.keys(MPc).forEach(cid=>{ const c=state.courses.find(x=>x.id===cid); if(!c) return; const o=MPc[cid], a=Math.max(1,Math.min(dim,o.a)), b=Math.max(a,Math.min(dim,o.b)); items.push({sj:c.subject,st:stageOf(c),c,c0:a,c1:b+1,ev:o.s===2}); });
   items.sort((p,q)=>p.c0-q.c0||SUBJ_ORDER.indexOf(p.sj)-SUBJ_ORDER.indexOf(q.sj));
   if(ui.mpsel&&!state.courses.some(x=>x.id===ui.mpsel)) ui.mpsel=null;
   const weeks=Math.ceil((off+dim)/7); let wk='';
@@ -3385,7 +3386,7 @@ function renderMonth(){
       dcs+=`<button class="pwc${k===today?' today':''}${k===sk?' sel':''}${wd===0?' su':wd===6?' sa':''}" data-cal="${k}"><b>${dn}</b>${T.length?`<small>할 일 ${T.length}</small>`:''}</button>`; }
     const segs=items.filter(it=>it.c1>lo&&it.c0<=hi).map(it=>({it,a:Math.max(it.c0,lo)-d0,b:Math.min(it.c1-1,hi)-d0,cl:it.c0<lo,cr:it.c1-1>hi}));
     const lanes=[]; segs.forEach(sg=>{ let L=lanes.findIndex(e=>e<sg.a); if(L<0){ L=lanes.length; lanes.push(-1); } lanes[L]=sg.b; sg.l=L; });
-    const bars=segs.map(sg=>`<div class="pbar${sg.cl?' cl':''}${sg.cr?' cr':''}${ui.mpsel===sg.it.c.id?' sel':''}" data-mpb="${sg.it.c.id}" style="--c:${sjc(sg.it.sj)};grid-column:${sg.a+1}/${sg.b+2};grid-row:${sg.l+1}" title="${esc(sg.it.c.name)}"><b>${esc(sg.it.c.name)}</b></div>`).join('');
+    const bars=segs.map(sg=>`<div class="pbar${sg.cl?' cl':''}${sg.cr?' cr':''}${sg.it.ev?' ev':''}${ui.mpsel===sg.it.c.id?' sel':''}" data-mpb="${sg.it.c.id}" style="--c:${sjc(sg.it.sj)};grid-column:${sg.a+1}/${sg.b+2};grid-row:${sg.l+1}" title="${esc(sg.it.c.name)}"><b>${sg.it.ev?'격일 · ':''}${esc(sg.it.c.name)}</b></div>`).join('');
     wk+=`<div class="pw" data-d0="${d0}" data-dim="${dim}"><div class="pwd">${dcs}</div>${lanes.length?`<div class="pwb" style="grid-template-rows:repeat(${lanes.length},26px)">${bars}</div>`:'<div class="pwb e"></div>'}</div>`;
   }
   const planNote=items.length?'':`<div class="dpe">📌 이 달에 올린 강좌가 아직 없어! 위에서 강좌를 고른 뒤 달력의 날짜를 눌러봐. 어렵다면 ✨ 추천 배치를 눌러도 돼!</div>`;
@@ -3435,38 +3436,45 @@ function winOf(c){
   return {a:p.a,b:p.b};
 }
 function mpClass(c,idx){ const w=winOf(c); if(!w) return 'none'; if(idx<w.a) return 'future'; if(idx>w.b) return 'late'; return 'now'; }
+const MP_EVEN=['영어','통합과학','통합사회','한국사'];
+/* 아직 시기 전이어도 미리 해도 되는 강좌: 기출(3달 안) · 국어(2달 안) */
+function mpEarly(c,idx){ if(mpClass(c,idx)!=='future') return false; const w=winOf(c), g=w.a-idx; return (stageOf(c)==='기출'&&g<=3)||(c.subject==='국어'&&g<=2); }
 function mpDays(c,idx,dim){
+  if(mpClass(c,idx)==='future'){ const w=winOf(c), W=(WORK[stageOf(c)||'기타']||30)*(1-(+c.progress||0)/100); return Math.max(8,Math.min(dim,Math.ceil(W/Math.max(1,w.b-w.a+1)))); }
   const w=winOf(c), W=(WORK[stageOf(c)||'기타']||30)*(1-(+c.progress||0)/100), late=idx>w.b, left=late?3:Math.max(1,w.b-idx+1);
   let d=Math.ceil(W/left); if(late) d=Math.min(d,12); return Math.max(4,Math.min(dim,d));
 }
 function mpRec(y,m){
   /* 번갈아 병행 + 그 달 분량만큼만: 한 과목 동시 2개까지, 하루 부담(가중치 합) 5.6 이하 */
   effPlan(); const dim=new Date(y,m+1,0).getDate(), ym=y+'-'+pad2(m+1), idx=monIdx(y,m);
-  const CAP={'국어':2,'수학':2}, capOf=sj=>CAP[sj]||1, W={'국어':1,'수학':1}, wOf=sj=>W[sj]||.4, MAXD=5.6;
+  const CAP={'국어':2,'수학':2,'영어':2}, capOf=sj=>CAP[sj]||1, W={'국어':1,'수학':1}, wOf=sj=>W[sj]||.4, MAXD=5.6;
   const rank=c=>{ if(c.subject==='국어'){ const i=KOR_PRI.indexOf(subOf(c)); return i<0?9:i; } return subIdx(c); };
-  const CL={now:0,late:1}, load=Array(dim+2).fill(0), out={};
+  const CL={now:0,late:1}, clOf=c=>(mpClass(c,idx) in CL)?CL[mpClass(c,idx)]:2, load=Array(dim+2).fill(0), out={};
   MP_PRI.forEach(sj=>{
-    const L=state.courses.filter(c=>c.subject===sj&&c.status!=='완료'&&mpClass(c,idx) in CL).sort((a,b)=>CL[mpClass(a,idx)]-CL[mpClass(b,idx)]||((b.status==='진행 중')-(a.status==='진행 중'))||(PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b)))||rank(a)-rank(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4);
+    const L=state.courses.filter(c=>c.subject===sj&&c.status!=='완료'&&(mpClass(c,idx) in CL||mpEarly(c,idx))).sort((a,b)=>clOf(a)-clOf(b)||((b.status==='진행 중')-(a.status==='진행 중'))||(PLAN_STAGES.indexOf(stageOf(a))-PLAN_STAGES.indexOf(stageOf(b)))||rank(a)-rank(b)||(a.name||'').localeCompare(b.name||'')).slice(0,4);
     if(!L.length) return;
     const k=Math.min(capOf(sj),L.length), free=Array(k).fill(1), w=wOf(sj);
     L.forEach(c=>{
       let li=0; for(let q=1;q<k;q++) if(free[q]<free[li]) li=q;
-      const d=mpDays(c,idx,dim); let st=(li%2&&free[li]===1)?Math.max(1,dim-d+1):free[li];
-      for(;st<=dim;st++){ const en=Math.min(dim,st+d-1); let ok=true; for(let x=st;x<=en;x++) if(load[x]+w>MAXD+.01){ ok=false; break; } if(ok) break; }
+      const ev=MP_EVEN.indexOf(sj)>=0, ww=ev?w/2:w;      /* 영어·탐구는 매일 다 할 수 없어서 격일(하루 걸러 하루) */
+      let d=mpDays(c,idx,dim); if(ev) d=Math.min(dim,d*2); let st=(li%2&&free[li]===1)?Math.max(1,dim-d+1):free[li];
+      for(;st<=dim;st++){ const en=Math.min(dim,st+d-1); let ok=true; for(let x=st;x<=en;x++) if(load[x]+ww>MAXD+.01){ ok=false; break; } if(ok) break; }
       if(st>dim) return;
-      const en=Math.min(dim,st+d-1); for(let x=st;x<=en;x++) load[x]+=w;
-      out[c.id]={a:st,b:en}; free[li]=en+1;
+      const en=Math.min(dim,st+d-1); for(let x=st;x<=en;x++) load[x]+=ww;
+      out[c.id]=ev?{a:st,b:en,s:2}:{a:st,b:en}; free[li]=en+1;
     });
   });
   (P().mp=P().mp||{})[ym]=out; ui.mpsel=null;
 }
 function mpWhy(y,m,n){
   effPlan(); const idx=monIdx(y,m), MPc=(P().mp||{})[y+'-'+pad2(m+1)]||{}, rows=state.courses.filter(c=>c.status!=='완료');
-  const fut=rows.filter(c=>mpClass(c,idx)==='future'), late=rows.filter(c=>mpClass(c,idx)==='late'&&!MPc[c.id]), none=rows.filter(c=>mpClass(c,idx)==='none'), cap=rows.filter(c=>mpClass(c,idx)==='now'&&!MPc[c.id]), lateIn=rows.filter(c=>mpClass(c,idx)==='late'&&MPc[c.id]);
+  const fut=rows.filter(c=>mpClass(c,idx)==='future'&&!MPc[c.id]), early=rows.filter(c=>mpClass(c,idx)==='future'&&MPc[c.id]), evn=rows.filter(c=>MPc[c.id]&&MPc[c.id].s===2), late=rows.filter(c=>mpClass(c,idx)==='late'&&!MPc[c.id]), none=rows.filter(c=>mpClass(c,idx)==='none'), cap=rows.filter(c=>mpClass(c,idx)==='now'&&!MPc[c.id]), lateIn=rows.filter(c=>mpClass(c,idx)==='late'&&MPc[c.id]);
   const nm=L=>L.map(c=>esc(c.name)).join(', ');
   const fw=c=>{ const w=winOf(c); return esc(c.name)+' ('+monOf(w.a)+'~)'; };
-  if(!n&&!fut.length&&!late.length&&!none.length) return '';
+  if(!n&&!fut.length&&!late.length&&!none.length&&!early.length) return '';
   return '<div class="dpe mpwhy">🧠 <b>이렇게 짰어</b> · 강사 커리큘럼에 적힌 시기(오픈·예정 월)와 단계별 시기를 같이 보고, <b>이 달에 들을 강좌만</b> 올렸어. 남은 분량을 남은 달 수로 나눠서 길이를 정했고, 같은 과목은 하나 끝내고 넘어가지 않고 <b>번갈아 같이</b> 가게 했어 (국어는 독서와 작문 + 문학). 합격생 후기에서 공통으로 나오는 방식이야 — 국어는 매일 조금씩 감 유지, 수학이 가장 큰 비중, 영어·탐구는 가볍게 꾸준히.'
+   +(early.length?'<br>🏃 시기 전이지만 미리 해도 되는 기출·국어는 같이 올렸어: '+nm(early):'')
+   +(evn.length?'<br>📆 영어·탐구는 매일 하기 어려워서 <b>격일(하루 걸러 하루)</b>로 잡았어: '+nm(evn):'')
    +(lateIn.length?'<br>⚠️ 시기가 지났는데 아직 안 끝난 강좌는 가볍게 이어가도록 짧게 넣었어: '+nm(lateIn):'')
    +(cap.length?'<br>📌 한 과목에서 동시에 가는 건 2개까지로 맞춰서 이번 달엔 뺐어: '+nm(cap):'')
    +(fut.length?'<br>⏳ 아직 때가 아닌 강좌: '+fut.map(fw).join(', '):'')
@@ -3484,7 +3492,7 @@ function mpWhy(y,m,n){
     const {ym,dim}=info(), cur=((P().mp=P().mp||{})[ym]=P().mp[ym]||{}), cid=ui.mpsel; if(!cid) return;
     let a=Math.min(g.a,g.b), b=Math.max(g.a,g.b);
     if(!g.mv){ const o=cur[cid], len=o?(o.b-o.a+1):7; b=Math.min(dim,a+len-1); }
-    cur[cid]={a,b}; save(); render(); };
+    cur[cid]=Object.assign({},cur[cid],{a,b}); save(); render(); };
   M.addEventListener('pointerup',end); M.addEventListener('pointercancel',end);
 })();
 function planCtl(){
