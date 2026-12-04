@@ -1803,6 +1803,12 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 .blt .bgx svg,.bxit .bgx svg,.bxs .bgx svg,.nbd .bgx svg{filter:none!important}
 .blt tr.off .bn,.blt tr.off .bh span{filter:none!important;opacity:1;color:#8993b3}
 .blt tr.off.sp .bn{color:#e6e9f3}
+/* v123: 잠긴 배지 줄은 전부 회색빛 */
+.blt tr.off:not(.sp):not(.blg) .bn,.blt tr.off:not(.blg) .bn,.blt tr.off.sp .bn{filter:grayscale(1) brightness(1.04)!important;opacity:.92!important;color:#fff}
+.blt tr.off:not(.blg) .bn small{color:#f1f2f6}
+.blt tr.off:not(.blg) .bi{background:radial-gradient(circle at 50% 42%,#e3e5ec,#c9ccd8)!important;box-shadow:none!important}
+.blt tr.off:not(.blg) .bh{background:linear-gradient(90deg,#e8eaf0,#f4f5f9)!important}
+.blt tr.off:not(.blg) .bi svg,.blt tr.off:not(.blg) .bi img{filter:grayscale(1)!important}
 .bxit:not(.on) .bxp{filter:none;opacity:.7}
 .bgx:not(.on) i{filter:none;opacity:.7}
 .vfrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
