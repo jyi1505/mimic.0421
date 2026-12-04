@@ -1804,7 +1804,11 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 .blt tr.off .bn,.blt tr.off .bh span{filter:none!important;opacity:1;color:#8993b3}
 .blt tr.off.sp .bn{color:#e6e9f3}
 /* v123: 잠긴 배지 줄은 전부 회색빛 */
-.blt tr.off:not(.sp):not(.blg) .bn,.blt tr.off:not(.blg) .bn,.blt tr.off.sp .bn{filter:grayscale(1) brightness(1.04)!important;opacity:.92!important;color:#fff}
+.blt tr.off:not(.sp):not(.blg) .bn,.blt tr.off:not(.blg) .bn,.blt tr.off.sp .bn{filter:none!important;opacity:1!important;color:#fff;background:linear-gradient(135deg,#b4b8c4,#80869a)!important}
+.blt tr.off:not(.blg) .bn::before{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)!important;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 50%,rgba(0,0,0,.12))!important}
+.blt tr.off:not(.blg) .bn::after{background:none!important;animation:none!important}
+.blt tr.off:not(.blg) .bn .rr{background:rgba(255,255,255,.3)!important;color:#fff!important;box-shadow:none!important}
+.blt tr.off:not(.blg) .bn b{text-shadow:0 1px 2px rgba(0,0,0,.3)!important}
 .blt tr.off:not(.blg) .bn small{color:#f1f2f6}
 .blt tr.off:not(.blg) .bi{background:radial-gradient(circle at 50% 42%,#e3e5ec,#c9ccd8)!important;box-shadow:none!important}
 .blt tr.off:not(.blg) .bh{background:linear-gradient(90deg,#e8eaf0,#f4f5f9)!important}
