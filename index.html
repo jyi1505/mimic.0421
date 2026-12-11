@@ -105,6 +105,19 @@ details.subsec .subbody{padding:2px 14px 14px;background:rgba(20,40,90,.025)}
 @keyframes nbup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes nbspark{0%{transform:rotate(var(--a)) translateX(0) scale(0);opacity:1}18%{opacity:1;transform:rotate(var(--a)) translateX(calc(var(--r)*.45)) scale(1.1)}100%{transform:rotate(var(--a)) translateX(var(--r)) scale(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.nbray,.nbsp s,.nbshine::after,.nbglow,.nbbadge{animation:none!important}}
+
+/* 폰 차단 안내: 패드 전용 */
+#padOnly{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#0b1a4a,#143a7a 55%,#0b6b5c);color:#fff;text-align:center;font-family:inherit}
+#padOnly[hidden]{display:none}
+#padOnly .pob{max-width:360px;display:grid;gap:14px}
+#padOnly .poi{font-size:44px;letter-spacing:.1em}
+#padOnly h2{font-size:26px;font-weight:900;letter-spacing:-.02em}
+#padOnly p{font-size:15.5px;line-height:1.6;color:#dbe6ff}
+#padOnly p b{color:#ffe27a}
+#padOnly .pos{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+#padOnly button{border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:900;background:#ffe27a;color:#3a2b00;cursor:pointer}
+#padOnly small{min-height:1.4em;color:#bff0d2;font-weight:700}
+html.padonly body>*:not(#padOnly):not(script){display:none!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -1878,6 +1891,20 @@ body[data-view=plan] .wrap>main{padding-top:calc(env(safe-area-inset-top) + 12px
 <style id="deco10">.fit.tc .fin{animation:none!important}.fit.tc .fin::before{display:none!important}</style>
 </head>
 <body class="booting intro-on">
+<div id="padOnly" hidden><div class="pob"><div class="poi">📱 ✖ → 📲</div><h2>패드에서만 열려요</h2><p>메가맥은 <b>아이패드·갤럭시탭 같은 태블릿 전용</b>이에요.<br>폰은 화면이 좁아서 글씨와 표가 잘려 보여서 열 수 없게 했어요.</p><p class="pos">이 링크를 <b>패드의 사파리·크롬</b>에서 다시 열어줘!</p><button type="button" id="padCopy">🔗 링크 복사하기</button><small id="padMsg"></small></div></div>
+<script>
+(function(){ try{
+  var m=Math.min(screen.width||0,screen.height||0), w=Math.min(window.innerWidth||0,window.innerHeight||0);
+  var phone=(m>0&&m<600)||(m===0&&w>0&&w<600&&/Mobi|iPhone|Android/i.test(navigator.userAgent));
+  if(!phone) return;
+  document.documentElement.classList.add('padonly');
+  var o=document.getElementById('padOnly'); o.hidden=false;
+  document.getElementById('padCopy').onclick=function(){ var u=location.origin+location.pathname, g=document.getElementById('padMsg');
+    function ok(){ g.textContent='복사했어! 패드에서 붙여넣어 열어줘 ✅'; }
+    function fb(){ try{ var t=document.createElement('textarea'); t.value=u; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); ok(); }catch(e){ g.textContent=u; } }
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok,fb); else fb(); };
+}catch(e){} })();
+</script>
 <div id="boot" role="status" aria-label="로딩중"><span class="bln a"></span><span class="bln b"></span>
 <div class="bgl" id="bgA"></div><div class="bgl" id="bgB"></div><div id="bq"></div>
 <div class="bw"><span class="bs"></span><span class="bs s2"></span><span class="bd"></span><img data-src="sites/sq-mega.png" data-n="메가스터디" data-k="#07205f,#2f6bff" alt=""><img data-src="sites/sq-mimac.png" data-n="대성마이맥" data-k="#0a1838,#6c8cff" alt=""><img data-src="sites/sq-etoos.png" data-n="이투스" data-k="#05383e,#12b5c0" alt=""><img data-src="sites/sq-sidae.png" data-n="시대인재" data-k="#0d1424,#8da2c8" alt=""></div>
